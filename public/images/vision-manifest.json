@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T13:15:29.992Z",
+  "assets": {
+    "/images/artist-sketching-stencil.png": {
+      "path": "/images/artist-sketching-stencil.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#070206",
+        "#0c0713",
+        "#120616",
+        "#6a3934",
+        "#281618"
+      ],
+      "contentDescription": "In a dim room with pink and blue lighting, a person's hands hold a stylus and draw a black line-art tattoo design on a tablet screen resting on their lap; a seated person is visible beside them.",
+      "subjectTags": [
+        "tattoo",
+        "sketching",
+        "tablet",
+        "stylus",
+        "hands",
+        "dim-lighting"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-22T13:15:29.992Z",
+      "sourceEtag": "7676bab5f0db375eb62a3ae13a41baa5"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-22T13:15:29.992Z"
+  }
+}

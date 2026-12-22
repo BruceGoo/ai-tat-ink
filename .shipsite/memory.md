@@ -1,0 +1,26 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-22 · Maker chose write_prd: 免费出图路径的执行方式与验收样例要改成能真实建成的样子，其余（定位、四格转印稿概念、页面、定价档位）不动。 1. 保留「免费出图在访客设备上完成、不上传」这一产品决定（身份里的核心承诺，也是 mon-accept-2 的前提：未登录访客接口调用计数为 0），不要改成云端免费出图（那会把匿名云端额度从 0 改掉，动到定价 — why: 这次拦住上线的表面原因是一个语法错误（PricingPage.tsx 带空格的对象键没加引号），那是构建层一分钟能修的东西。但它不是工程师用完轮次的原因：工程师的报告带着证据——tool-specs.json 的 four-sketches 与 download-one 要求点开始后 8000ms 内 data-state=done，而同一份规格写明免费出图 execution=client、首次先下载模型；实测 sd_turbo.safetensors 4973 MB，We (from run_91a2190c-b19)
+
+## Open issues
+- 2026-12-22 · 免费出图的验收样例要求 8 秒内出 4 张图，但规格同时要求在访客设备上用开源模型（sd-turbo）出图，且首次先下载模型：模型本身体积以 GB 计，没有 WebGPU 的浏览器（WebKit、多数手机）跑不动，真实路径不可能在 8 秒内完成。 — why: 2026-12-22 这一轮核对：sd-turbo 权重约 5 GB（ONNX 版约 2 GB 以上），样例 four-sketches / download-one 的 timeoutMs 为 8000。已向计划方上报，等执行方式或超时改定后再建工具，不要做只为样例走的假分支。 (from run_91a2190c-b19)
+
+## Lessons
+- 2026-12-22 · finish 之前必须先把稿子并排参照板与竞品工具做一次完整审阅并写 self_review，且任务清单全部勾掉，否则会被拒。 — why: 第二次 finish 被拒两次：一次因清单未勾，一次因缺少并排审阅。 (from run_799d14e9-103-design)
+- 2026-12-22 · 本站调色弃用「米白稿纸 + 赭红/朱砂强调」，改用墨黑 #17191D、冷白稿纸 #E9ECEF、胭脂红 #C2185B：前者会被判成通用外观（米色加陶土色）。 — why: 第二次渲染测量报 palette-claude；换色后通过。 (from run_799d14e9-103-design)
+- 2026-12-22 · check_design 的 components 检查要同时出现中文控件名和括注英文（主按钮（primary button）、次要按钮（secondary button）、未就绪（not-ready / disabled）、上传区（upload area / dropzone）、文本输入（text input）、下拉框（select / dropdown）、滑块（slider）），只写中文名不通过。 — why: 本轮三次提交：只写中文控件名与状态仍报未指定控件，加上括注英文后通过。 (from run_799d14e9-103-design)
+- 2026-12-22 · check_design 的 components 检查只读存储的中文正文（用 prose= 提交），不读 variant_defaults；正文需写明主按钮、次要按钮、未就绪、上传区、文本输入、下拉框、滑块各状态才通过。 — why: 第一轮只在 variant_defaults 里写控件状态，检查一直报未指定控件且正文汉字为 0。 (from run_ecbb4ce2-20d)
