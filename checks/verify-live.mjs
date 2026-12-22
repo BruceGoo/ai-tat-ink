@@ -75,10 +75,9 @@ async function home(browser, ctxOpts, label, phone) {
   const gpu = await page.evaluate(async () => { try { return Boolean(navigator.gpu) && (await navigator.gpu.requestAdapter()) !== null; } catch { return false; } });
   const msg = ((await page.locator("[data-tool-output]").innerText()) || "").replace(/\s+/g, " ").slice(0, 120);
   if (!gpu) {
-    // A browser without WebGPU cannot run the on-device model: the tool must say so plainly and stay usable.
-    add(`${label}: no WebGPU says so`, state === "unsupported" && /WebGPU|显卡|设备|浏览器/.test(msg) && imgs === 0, `state=${state} webgpu=${gpu} "${msg}"`);
-    await overflowCheck(page, `${label} unsupported`);
-    await ctx.close(); return;
+    // A browser without WebGPU runs the simplified mode: 4 sheets drawn in the browser, and the tool says they are not model output.
+    const eng = await root.getAttribute("data-engine");
+    add(`${label}: no WebGPU runs simplified mode`, state === "success" && imgs === 4 && count === "4" && eng === "cpu" && /简化|示意/.test(msg), `state=${state} engine=${eng} images=${imgs} "${msg}"`);
   }
   add(`${label}: run`, state === "success" && imgs === 4 && count === "4", `state=${state} images=${imgs} "${msg}"`);
   if (state !== "success") { await ctx.close(); return; }
