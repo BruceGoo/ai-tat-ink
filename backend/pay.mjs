@@ -3,11 +3,11 @@
 import { json, fail, readJson, requireUser, getSession, hex, now } from "./util.mjs";
 
 export const TIERS = {
-  pro_month: { tier: "pro", period: "month", amount: 9.99, credits: 150, intro: 4.99, name: "专业版" },
-  pro_year: { tier: "pro", period: "year", amount: 99.99, credits: 150, name: "专业版 年付" },
-  studio_month: { tier: "studio", period: "month", amount: 19.99, credits: 400, name: "工作室版" },
-  studio_year: { tier: "studio", period: "year", amount: 199.99, credits: 400, name: "工作室版 年付" },
-  pack_40: { tier: "pack", period: "once", amount: 6.99, credits: 40, name: "40 次出图包" },
+  pro_month: { tier: "pro", period: "month", amount: 9.99, credits: 300, intro: 7.99, name: "专业版" },
+  pro_year: { tier: "pro", period: "year", amount: 99.9, credits: 300, name: "专业版 年付" },
+  studio_month: { tier: "studio", period: "month", amount: 19.99, credits: 800, name: "工作室版" },
+  studio_year: { tier: "studio", period: "year", amount: 199.9, credits: 800, name: "工作室版 年付" },
+  pack_40: { tier: "pack", period: "once", amount: 4.99, credits: 40, name: "40 次出图包" },
   pack_160: { tier: "pack", period: "once", amount: 19.99, credits: 160, name: "160 次出图包" },
 };
 

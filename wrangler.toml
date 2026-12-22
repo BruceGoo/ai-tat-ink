@@ -50,6 +50,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_7c4e6096-7a0"
 NEXT_PUBLIC_SITE_URL = "https://prj-7c4e6096-7a0-ai-tat-ink.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -80,6 +81,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_7c4e6096-7a0"
 NEXT_PUBLIC_SITE_URL = "https://prj-7c4e6096-7a0-ai-tat-ink.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 

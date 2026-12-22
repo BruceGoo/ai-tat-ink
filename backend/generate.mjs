@@ -1,7 +1,7 @@
 // AI 纹身生成 参考 Tat Ink: metered cloud generation (Replicate), signed-in buyers only.
 import { json, fail, readJson, requireUser, hex, now } from "./util.mjs";
 
-export const CLOUD_CREDITS_PER_MONTH = { pro: 150, studio: 400 };
+export const CLOUD_CREDITS_PER_MONTH = { pro: 300, studio: 800 };
 
 export function tierOf(plan) {
   if (!plan) return "free";

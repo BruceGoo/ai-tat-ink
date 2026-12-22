@@ -8,24 +8,9 @@ export { json, hex, sha, HttpError, fail, readJson } from "./util.mjs";
 export function siteOrigin(request, env) { return env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin; }
 const acceptsHtml = (request) => /text\/html/i.test(request.headers.get("accept") || "");
 
+import { getSession, requireUser, cookiesOf, now, SESSION_COOKIE } from "./util.mjs";
+export { getSession, requireUser } from "./util.mjs";
 // ---- session ----
-export async function getSession(request, env) {
-  const token = cookiesOf(request)[SESSION_COOKIE];
-  if (!token || token.length > 128) return null;
-  const hash = await sha(token);
-  const row = await env.DB.prepare("SELECT s.user_id AS userId, s.expires_at AS expiresAt, u.email AS email FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?").bind(hash).first();
-  if (!row) return null;
-  if (new Date(row.expiresAt).getTime() < Date.now()) {
-    await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(hash).run();
-    return null;
-  }
-  return { userId: row.userId, email: row.email };
-}
-export async function requireUser(request, env) {
-  const session = await getSession(request, env);
-  if (!session) fail(401, "auth_required");
-  return session;
-}
 export async function createSession(env, userId, days = 30) {
   const token = hex(32);
   await env.DB.prepare("DELETE FROM sessions WHERE expires_at < ?").bind(now()).run();
@@ -167,6 +152,29 @@ async function contact(request, env) {
   return json({ ok: true, stored: true, id });
 }
 
+// The kit's session events (SiteEvents). Aggregate mode (the site's runtimePrivacy): one anonymous
+// count per event, no sid kept. trial_task is server-only (trial-task.mjs writes it).
+async function siteEvents(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405, { allow: "POST" });
+  let body;
+  try { body = await readJson(request); } catch (e) { if (e instanceof HttpError) return json({ error: e.error }, e.status); throw e; }
+  const name = String(body?.name || "").replace(/[^a-z0-9_]/gi, "").slice(0, 64);
+  if (!name) return json({ error: "bad_name" }, 400);
+  if (name === "trial_task") return json({ error: "forbidden" }, 403);
+  const page = String(body?.path || "/").slice(0, 200);
+  const raw = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const props = {};
+  for (const [k, v] of Object.entries(raw).slice(0, 40)) {
+    if (k === "sid" || k === "attempt_id" || k === "session_id") continue; // never retained in aggregate mode
+    if (v === null || ["string", "number", "boolean"].includes(typeof v)) props[k.slice(0, 64)] = typeof v === "string" ? v.slice(0, 200) : v;
+  }
+  if (env.SHIPSITE_EVENT_VERSION) props.site_version_id = String(env.SHIPSITE_EVENT_VERSION).slice(0, 80);
+  const id = "evt_" + hex(16);
+  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, '')")
+    .bind(id, name, page, JSON.stringify(props), now()).run();
+  return json({ ok: true });
+}
+
 // ---- router ----
 export async function handleApi(request, env, ctx) {
   const url = new URL(request.url);
@@ -174,6 +182,7 @@ export async function handleApi(request, env, ctx) {
   if (!path.startsWith("/api/")) return null;
   const method = request.method;
   try {
+    if (path === "/api/_site/events") return await siteEvents(request, env);
     if (path === "/api/_site/contact") return await contact(request, env);
     if (path === "/api/auth/config") return await authConfig(env);
     if (path === "/api/auth/google/start") return await authStart(request, env);

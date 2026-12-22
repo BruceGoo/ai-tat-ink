@@ -30,19 +30,19 @@ export default function ContactForm() {
   }
 
   return (
-    <form data-shipsite-contact onSubmit={submit} className="ss-stack" noValidate={false}>
-      <div className="ss-field">
-        <label className="ss-field-label" htmlFor={`${id}-name`}>称呼</label>
-        <div className="ss-field-control"><input id={`${id}-name`} name="name" autoComplete="name" required maxLength={80} /></div>
-      </div>
-      <div className="ss-field">
-        <label className="ss-field-label" htmlFor={`${id}-email`}>回复到这个邮箱</label>
-        <div className="ss-field-control"><input id={`${id}-email`} type="email" name="email" autoComplete="email" required /></div>
-      </div>
-      <div className="ss-field">
-        <label className="ss-field-label" htmlFor={`${id}-message`}>想说的话</label>
-        <div className="ss-field-control"><textarea id={`${id}-message`} name="message" rows={6} required maxLength={4000} /></div>
-      </div>
+    <form data-shipsite-contact onSubmit={submit} className="ss-stack ss-contact" noValidate={false}>
+      <label className="ss-field">
+        <span className="ss-field-label">称呼</span>
+        <input id={`${id}-name`} name="name" autoComplete="name" required maxLength={80} />
+      </label>
+      <label className="ss-field">
+        <span className="ss-field-label">回复到这个邮箱</span>
+        <input id={`${id}-email`} type="email" name="email" autoComplete="email" required />
+      </label>
+      <label className="ss-field">
+        <span className="ss-field-label">想说的话</span>
+        <textarea id={`${id}-message`} name="message" rows={6} required maxLength={4000} />
+      </label>
       <PrimaryAction type="submit" disabled={sending}>{sending ? "正在发送…" : "发送留言"}</PrimaryAction>
       <p data-shipsite-status role="status" aria-live="polite">{status}</p>
     </form>

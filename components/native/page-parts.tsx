@@ -1,8 +1,7 @@
-"use client";
-
 // AI 纹身生成 参考 Tat Ink: the parts every native page shares (header, footer, copy sections).
 import type { ReactNode } from "react";
-import { Brand, Cards, Closing, Faq, Footer, Header, Points, Section, inline } from "../Layout";
+import { Cards, Closing, Faq, Points, Section, inline } from "../Layout";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import home from "../../content/home.json";
 
@@ -29,6 +28,11 @@ const paragraphs = (text?: string) => (text ? text.split(/\n{2,}/).filter((t) =>
 
 export function Copy({ text }: { text?: string }) {
   return <>{paragraphs(text).map((t, i) => <p key={i}>{inline(t)}</p>)}</>;
+}
+
+/** Copy set inside the kit's lead <p>: block spans, never a nested paragraph. */
+export function Lead({ text }: { text?: string }) {
+  return <>{paragraphs(text).map((t, i) => <span key={i} className="ss-lead-p">{inline(t)}</span>)}</>;
 }
 
 function CopyTable({ table }: { table: CopyTable }) {
@@ -86,36 +90,22 @@ export function FaqSection({ faq, id = "faq", title = "常见问题" }: { faq?: 
 }
 
 /** The page's one back-to-the-tool action: a filled link to the home page's tool. */
-export function ToolLink({ children }: { children?: ReactNode }) {
-  return <a className="ss-primary" href="/#tattoo-sketch">{children ?? (home as { ctas?: { label: string }[] }).ctas?.[0]?.label ?? "生成我的纹身草图"}</a>;
+export function ToolLink({ children, anchor }: { children?: ReactNode; anchor?: string }) {
+  return <a className="ss-primary" href={anchor ?? "/#tattoo-sketch"}>{children ?? (home as { ctas?: { label: string }[] }).ctas?.[0]?.label ?? "生成我的纹身草图"}</a>;
 }
 
-export function ClosingSection({ title, line }: { title: string; line?: string }) {
-  return <Closing id="closing" title={title} line={line} action={<ToolLink />} />;
+export function ClosingSection({ title, line, id, anchor }: { title: string; line?: string; id?: string; anchor?: string }) {
+  return <Closing id={id ?? "closing"} title={title} line={line} action={<ToolLink anchor={anchor} />} />;
 }
 
-const SHORT = { "/refund/": "退款与退订", "/contact/": "联系我们", "/privacy/": "隐私政策", "/terms/": "服务条款", "/cookies/": "Cookie 政策", "/pricing/": "套餐与价格" };
-
-/** Header and footer of every page: the brand, the plan's nav links, every page in the footer. No sign-in (free-first launch). */
+/** Header and footer of every page: the brand, the plan's nav links, every page in the footer. */
 export function Chrome({ config, children }: { config: NativeRouteProps["config"]; children: ReactNode }) {
-  const links = config.nav.map((n) => <a key={n.href} href={n.href}>{n.label}</a>);
-  const groups = config.footerGroups?.length ? config.footerGroups : [];
-  const listed = new Set(groups.flatMap((g) => g.links.map((l) => l.href)));
-  const rest = config.routes.filter((r) => r.path !== "/" && !listed.has(r.path));
-  const columns = [...groups, ...(rest.length ? [{ label: "本站", links: rest.map((r) => ({ label: SHORT[r.path as keyof typeof SHORT] ?? r.title, href: r.path })) }] : [])];
   return (
     <>
       <a className="ss-skip" href="#main">跳到正文</a>
-      <Header brand={<Brand name={config.brandName} />} links={links} menuLabel="菜单" />
+      <SiteHeader config={config} />
       {children}
-      <Footer smallprint={config.footerNote ? <span>{config.footerNote}</span> : undefined}>
-        {columns.map((g) => (
-          <div className="ss-footer-col" key={g.label}>
-            <h2>{g.label}</h2>
-            <ul>{g.links.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul>
-          </div>
-        ))}
-      </Footer>
+      <SiteFooter config={config} />
     </>
   );
 }

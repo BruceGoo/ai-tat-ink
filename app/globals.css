@@ -50,3 +50,34 @@
 .ss-sketch img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .ss-sketch figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-block-start: 6px; font-size: .875rem; }
 .ss-progress progress { width: 100%; }
+/* Reading text stays at the body step: a card, a list item or a table cell never drops below it. */
+.ss-card, .ss-card :is(p, li), .ss-points li, .ss-scroll td, .ss-scroll th { font-size: var(--step-0, 1rem); }
+
+/* One tool surface: the root is the page's main object, the kit's frame sits inside it. */
+.ss-tool-root { display: block; }
+/* Questions: one style on every page, separated by space, no drawn rules. */
+.ss-faq, .ss-faq-list { display: grid; gap: var(--flow-space, 12px); }
+.ss-faq details, .ss-faq-item, .ss-faq summary { border: 0; outline: 0; background: none; box-shadow: none; }
+.ss-faq details { padding: var(--pad, 12px) 0; }
+.ss-faq summary { cursor: pointer; font-weight: 600; font-size: 1.0625rem; padding-block: 6px; min-height: 44px; display: flex; align-items: center; }
+.ss-faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.ss-faq details[open] { background: var(--surface-alt); padding-inline: var(--pad, 12px); border-radius: var(--radius-panel, 12px); }
+/* Contact: the form and its labels on the page ground. */
+.ss-contact-form { background: var(--surface); color: var(--text); padding: var(--pad, 12px); border-radius: var(--radius-panel, 12px); }
+.ss-contact-form label { display: grid; gap: 6px; margin-block-end: var(--flow-space, 12px); color: var(--text); font-weight: 500; }
+.ss-contact-form input, .ss-contact-form textarea { color: var(--text); background: var(--background); min-height: 44px; padding: 10px 12px; }
+.ss-contact-form ::placeholder { color: var(--text-muted); }
+.ss-contact-form [data-shipsite-status]:empty { display: none; }
+
+/* Contact form: its fields sit on the page's own ground, so the ink follows the page ink. */
+.ss-contact .ss-field { color: var(--text); }
+.ss-contact .ss-field-label { color: var(--text); }
+
+/* Reading text is never under 16px: the kit's step-0 is 0.9rem on some pages. */
+:where(.ss-section, .ss-container, .ss-faq) :where(p, li, dd, dt) { font-size: max(1rem, 100%); line-height: 1.6; }
+
+/* Running text is never under 16px (step--1 is 14.4px on a wide screen). */
+:where(.ss-section) :where(.ss-body p, .ss-body li, .ss-faq-a, .ss-copy p, .ss-copy li) { font-size: max(1rem, 1em); }
+
+.ss-lead-p { display: block; }
+.ss-lead-p + .ss-lead-p { margin-top: 0.6em; }
