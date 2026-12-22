@@ -8,7 +8,7 @@ type Config = NativeRouteProps["config"];
 const SHORT: Record<string, string> = { "/refund/": "退款与退订", "/contact/": "联系我们", "/privacy/": "隐私政策", "/terms/": "服务条款", "/cookies/": "Cookie 政策", "/pricing/": "价格与套餐" };
 
 /** One desktop row: the mark and its wordmark on the left, the plan's links grouped beside it. */
-export function SiteHeader({ config }: { config: Config }) {
+export function SiteHeader({ config, currentPath: _currentPath }: { config: Config; currentPath?: string }) {
   const raw = (usePathname() ?? "/").replace(/\/+$/, "") || "/";
   const current = raw.endsWith("/index") ? raw.slice(0, -5) || "/" : raw;
   const links = config.nav.map((n) => {

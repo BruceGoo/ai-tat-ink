@@ -137,24 +137,24 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
   const partLabel = (p: string) => t(`placement.${p}`);
 
   const input = (
-    <form onSubmit={run} className="ss-stack" data-tool-input>
+    <form onSubmit={run} className="ss-stack">
       <Field label={t("ideaLabel")} htmlFor={`${id}-idea`}>
-        <textarea id={`${id}-idea`} name="idea" rows={3} required maxLength={300} placeholder={t("ideaPlaceholder")} value={idea} onChange={(e) => setIdea(e.target.value)} />
+        <textarea id={`${id}-idea`} name="idea" data-tool-input="idea" rows={3} required maxLength={300} placeholder={t("ideaPlaceholder")} value={idea} onChange={(e) => setIdea(e.target.value)} />
       </Field>
       <Fields columns={2}>
         <Field label={t("styleLabel")} htmlFor={`${id}-style`}>
-          <select id={`${id}-style`} name="style" value={style} onChange={(e) => setStyle(e.target.value)}>
+          <select id={`${id}-style`} name="style" data-tool-input="style" value={style} onChange={(e) => setStyle(e.target.value)}>
             {SKETCH_STYLES.map((s) => <option key={s.id} value={s.id}>{styleLabel(s.id)}</option>)}
           </select>
         </Field>
         <Field label={t("placementLabel")} htmlFor={`${id}-part`}>
-          <select id={`${id}-part`} name="placement" value={placement} onChange={(e) => setPlacement(e.target.value)}>
+          <select id={`${id}-part`} name="placement" data-tool-input="placement" value={placement} onChange={(e) => setPlacement(e.target.value)}>
             {PLACEMENTS.map((p) => <option key={p} value={p}>{partLabel(p)}</option>)}
           </select>
         </Field>
       </Fields>
       <PrimaryAction type="submit" disabled={!idea.trim()} hint={idea.trim() ? undefined : t("startNotReady")}>
-        {busy ? t("busy") : t("start")}
+        {busy ? t("busy") : idea.trim() ? t("start") : t("startNotReady")}
       </PrimaryAction>
       {busy ? <button type="button" className="ss-secondary" onClick={stop}>{t("stop")}</button> : null}
     </form>

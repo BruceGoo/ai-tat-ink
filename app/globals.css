@@ -81,3 +81,7 @@
 
 .ss-lead-p { display: block; }
 .ss-lead-p + .ss-lead-p { margin-top: 0.6em; }
+
+/* Skip link: out of the flow and off the eye until it takes focus, never at the screen edge. */
+.ss-skip { position: absolute; left: 24px; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ss-skip:focus { width: auto; height: auto; clip-path: none; z-index: 100; left: 24px; top: 12px; padding: 10px 16px; border-radius: 8px; background: var(--color-ink, #17191D); color: #fff; font-size: 1rem; }
