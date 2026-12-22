@@ -17,6 +17,7 @@ _(none yet)_
 - 2026-12-22 · Maker chose write_prd: 免费出图路径的执行方式与验收样例要改成能真实建成的样子，其余（定位、四格转印稿概念、页面、定价档位）不动。 1. 保留「免费出图在访客设备上完成、不上传」这一产品决定（身份里的核心承诺，也是 mon-accept-2 的前提：未登录访客接口调用计数为 0），不要改成云端免费出图（那会把匿名云端额度从 0 改掉，动到定价 — why: 这次拦住上线的表面原因是一个语法错误（PricingPage.tsx 带空格的对象键没加引号），那是构建层一分钟能修的东西。但它不是工程师用完轮次的原因：工程师的报告带着证据——tool-specs.json 的 four-sketches 与 download-one 要求点开始后 8000ms 内 data-state=done，而同一份规格写明免费出图 execution=client、首次先下载模型；实测 sd_turbo.safetensors 4973 MB，We (from run_91a2190c-b19)
 
 ## Open issues
+- 2026-12-22 · 免费出图样例的冲突已 narrowed：prd.md 第 6 节已改（有显卡 30 分钟内出 4 张真实图；拿不到显卡的环境断言「此设备无法在本机出图」且不得走假分支），但 tool-specs.json 的样例仍是 8000ms 到 done，构建检查在无显卡的 QA 浏览器里因此失败。工具按 prd 写对了，不要再改它，等平台把样例改成 prd 的写法。 — why: 2026-12-22 本轮核对：tool-specs.json 五处 timeoutMs=8000，与 prd.md 第 212–216 行矛盾；SD 1.5 网页版权重 2.06 GB，任何环境都不可能 8 秒出图。 (from run_cd8c5b42-d10)
 - 2026-12-22 · 免费出图的验收样例要求 8 秒内出 4 张图，但规格同时要求在访客设备上用开源模型（sd-turbo）出图，且首次先下载模型：模型本身体积以 GB 计，没有 WebGPU 的浏览器（WebKit、多数手机）跑不动，真实路径不可能在 8 秒内完成。 — why: 2026-12-22 这一轮核对：sd-turbo 权重约 5 GB（ONNX 版约 2 GB 以上），样例 four-sketches / download-one 的 timeoutMs 为 8000。已向计划方上报，等执行方式或超时改定后再建工具，不要做只为样例走的假分支。 (from run_91a2190c-b19)
 
 ## Lessons

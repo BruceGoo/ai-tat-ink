@@ -191,7 +191,13 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
   ) : (
     <div className="ss-sketches" data-sketch-grid data-state={stage} data-count={0} ref={outputRef} data-tool-output>
       {stage === "unsupported" ? (
-        <p className="ss-hint" role="alert">{t("unsupported")}</p>
+        <>
+          <p className="ss-hint" role="alert">{t("unsupported")}</p>
+          <div className="ss-sketch-tools" role="group" aria-label={t("unsupportedActions")}>
+            <a className="ss-secondary" href="#how-it-works">{t("unsupportedHow")}</a>
+            <a className="ss-secondary" href="/pricing/">{t("unsupportedCloud")}</a>
+          </div>
+        </>
       ) : stage === "error" ? (
         <p className="ss-hint" role="alert">
           {error.startsWith("no_adapter") ? t("noAdapter") : error === "weights_failed" || error === "runtime_load_failed" ? t("loadFailed") : t("runFailed")}
