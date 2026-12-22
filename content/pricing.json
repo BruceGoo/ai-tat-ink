@@ -1,0 +1,285 @@
+{
+  "title": "AI 纹身生成 参考 Tat Ink 套餐与价格：云端高清出图套餐",
+  "description": "AI 纹身生成器套餐与价格：免费版在你自己的设备上出图，不注册；专业版与工作室版按月提供云端高清出图次数，另有永不过期的出图包。",
+  "h1": "AI 纹身生成器套餐与价格",
+  "heroText": "这些套餐写给想把纹身图案从草图推进到线稿的人：反复比较方案的个人、要给客人出高清下载稿的纹身师，以及按月接单的工作室。免费的设备出图一直都在，先在[首页](/)试过，再决定要不要为更清晰的云端出图付费。",
+  "ctas": [
+    {
+      "label": "订阅专业版",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "订阅工作室版",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "购买 40 次出图包",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack_40",
+      "provider": "stripe"
+    },
+    {
+      "label": "购买 160 次出图包",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack_160",
+      "provider": "stripe"
+    },
+    {
+      "label": "订阅专业版（年付）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro_yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "订阅工作室版（年付）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio_yearly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "选择你的套餐",
+      "body": "每个付费套餐买的都是同一样东西：更清晰的云端出图，分辨率 1024px 以上，可以高清下载。区别只在次数和计费方式。",
+      "items": [
+        {
+          "title": "免费版",
+          "body": "$0。在你自己的设备上出 4 张 512×512 的纹身草图，不需要注册，也不计次数，文件不会上传。"
+        },
+        {
+          "title": "专业版",
+          "body": "新客户首月 $4.99，之后 $9.99/月，仅限首次购买。每月 150 次云端出图，适合一个月内定下一两个图案的人。"
+        },
+        {
+          "title": "专业版 年付",
+          "body": "折合 $8.33/月，比按月省 17%，每年一次付 $99.99。额度同为每月 150 次。"
+        },
+        {
+          "title": "工作室版",
+          "body": "$19.99/月。每月 400 次云端出图，适合同时给多位客人出图、常做遮盖纹身方案的工作室。"
+        },
+        {
+          "title": "工作室版 年付",
+          "body": "折合 $16.67/月，比按月省 17%，每年一次付 $199.99。额度同为每月 400 次。"
+        },
+        {
+          "title": "40 次出图包",
+          "body": "$6.99，一次付清，40 次云端出图，永不过期。只想做一次（例如一枚传统纹身的清晰版本）时选它。"
+        },
+        {
+          "title": "160 次出图包",
+          "body": "$19.99，一次付清，160 次云端出图，永不过期，比买四个小包划算。"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "套餐区别一览",
+      "body": "先看这张表，再回到上面的卡片下单。",
+      "table": {
+        "caption": "各套餐的价格、额度与规则",
+        "columns": [
+          "套餐",
+          "价格",
+          "云端出图",
+          "额度规则",
+          "计费"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "免费版",
+              "$0",
+              "无（设备出图）",
+              "不计次数",
+              "无需付款"
+            ]
+          },
+          {
+            "cells": [
+              "专业版",
+              "$9.99/月（首月 $4.99）",
+              "每月 150 次",
+              "每月重置",
+              "按月续费"
+            ]
+          },
+          {
+            "cells": [
+              "专业版 年付",
+              "$99.99/年",
+              "每月 150 次",
+              "每月重置",
+              "一年一次"
+            ]
+          },
+          {
+            "cells": [
+              "工作室版",
+              "$19.99/月",
+              "每月 400 次",
+              "每月重置",
+              "按月续费"
+            ]
+          },
+          {
+            "cells": [
+              "工作室版 年付",
+              "$199.99/年",
+              "每月 400 次",
+              "每月重置",
+              "一年一次"
+            ]
+          },
+          {
+            "cells": [
+              "40 次出图包",
+              "$6.99 一次",
+              "40 次",
+              "不过期",
+              "一次付清"
+            ]
+          },
+          {
+            "cells": [
+              "160 次出图包",
+              "$19.99 一次",
+              "160 次",
+              "不过期",
+              "一次付清"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "计费常见问题",
+      "body": "下单前最常被问到的几件事。付款经 Stripe 安全处理。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "云端出图有免费试用吗？",
+      "answer": "没有。云端出图只在付费套餐和出图包里提供，没有免费试用或赠送次数。想先看看效果，用首页的设备出图即可，它免费、不需要注册。"
+    },
+    {
+      "question": "这个月的云端出图用完了怎么办？",
+      "answer": "页面会直接告诉你本月额度已用完，不会给出假结果。你可以等下个月额度重置，换额度更多的套餐，或者买一个不过期的出图包；期间的设备出图照常可用。"
+    },
+    {
+      "question": "怎么退订？退订后还能用吗？",
+      "answer": "在账号的订阅管理里退订，随时可以操作，不需要联系任何人。退订后不会再次扣费，已付周期内剩下的出图次数仍可继续用到周期结束。"
+    },
+    {
+      "question": "可以退款吗？",
+      "answer": "可以提出申请，我们按订单逐笔核对后答复。具体条件、要提供的信息和处理流程见[退款与退订说明](/refund/)。"
+    },
+    {
+      "question": "出图包的次数会过期吗？",
+      "answer": "不会。出图包的次数一次付清后长期有效，不按月清零，也不受订阅退订影响。"
+    },
+    {
+      "question": "账单或扣款有问题找谁？",
+      "answer": "通过[联系我们](/contact/)页的表单写信，附上购买时用的邮箱和扣款日期，我们会对照订单记录答复。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "套餐与价格",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "Product",
+        "name": "专业版",
+        "description": "每月 150 次云端纹身出图，分辨率 1024px 以上，可高清下载。",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI 纹身生成 参考 Tat Ink"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "9.99",
+          "priceCurrency": "USD"
+        },
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "Product",
+        "name": "工作室版",
+        "description": "每月 400 次云端纹身出图，分辨率 1024px 以上，可高清下载。",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI 纹身生成 参考 Tat Ink"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "19.99",
+          "priceCurrency": "USD"
+        },
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "云端出图有免费试用吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "没有。云端出图只在付费套餐和出图包里提供，没有免费试用或赠送次数。想先看看效果，用首页的设备出图即可，它免费、不需要注册。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "怎么退订？退订后还能用吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在账号的订阅管理里退订，随时可以操作，不需要联系任何人。退订后不会再次扣费，已付周期内剩下的出图次数仍可继续用到周期结束。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "出图包的次数会过期吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。出图包的次数一次付清后长期有效，不按月清零，也不受订阅退订影响。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

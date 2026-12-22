@@ -1,0 +1,16 @@
+{
+  "name": "AI 纹身生成 参考 Tat Ink",
+  "short_name": "AI 纹身生成 参考 Tat Ink",
+  "description": "在浏览器里把你的纹身想法变成图，不注册即可出图、改图、试戴并下载，中文界面，手机也能用。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0f262e",
+  "theme_color": "#0f262e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

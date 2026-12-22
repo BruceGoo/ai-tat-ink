@@ -1,0 +1,82 @@
+{
+  "title": "AI 纹身生成 参考 Tat Ink：Cookie 政策",
+  "description": "AI 纹身生成 参考 Tat Ink 使用哪些 Cookie 和本地存储：登录状态、付费出图的结算过程和你的同意记录。免费纹身草图工具本身不依赖 Cookie，提示词和参考图也不会写进 Cookie。",
+  "h1": "AI 纹身生成 参考 Tat Ink Cookie 政策",
+  "heroText": "本页说明本站在你的浏览器中保存了什么、为什么保存，以及你如何控制它。免费的纹身草图生成完全在你的设备上完成，即使你禁用 Cookie 也照常可用；只有登录、付费和管理你的同意记录时，本站才需要保存少量数据。",
+  "ctas": [
+    {
+      "label": "生成纹身草图",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "阅读隐私政策",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-use",
+      "title": "本站使用的 Cookie 与本地存储",
+      "body": "本站不投放广告，也没有第三方广告追踪。用到的存储只有下面几类。",
+      "items": [
+        {
+          "title": "登录会话",
+          "body": "记住你已登录的账号，让你在购买后能使用付费出图。"
+        },
+        {
+          "title": "结算过程",
+          "body": "在支付时识别你选择的套餐或出图包。"
+        },
+        {
+          "title": "同意记录",
+          "body": "记住你对 Cookie 的选择，避免每次访问都被重复询问。"
+        }
+      ]
+    },
+    {
+      "id": "not-in-cookies",
+      "title": "哪些内容不会进入 Cookie",
+      "body": "你在工具里写下的提示词、选的纹身部位和任何参考图，都不会保存为 Cookie。免费出图时，这些输入只留在你的设备上。",
+      "items": [
+        {
+          "title": "云端出图的输入",
+          "body": "付费的云端出图需要把提示词发送到本站服务器，这是完成生成所必需的传输，与 Cookie 无关，处理方式见[隐私政策](/privacy/)。"
+        },
+        {
+          "title": "参考图",
+          "body": "你带到工具里的参考图不会写入浏览器 Cookie，也不会经 Cookie 传给任何第三方。"
+        }
+      ]
+    },
+    {
+      "id": "third-parties",
+      "title": "支付服务商",
+      "body": "购买付费计划时，你会被带到主流支付服务商的结算页面。该服务商可能按自己的政策在它的域名下保存 Cookie，本站无法控制，请参阅其自身的 Cookie 说明。"
+    },
+    {
+      "id": "your-controls",
+      "title": "如何管理或删除",
+      "body": "你可以随时在浏览器设置中查看、阻止或删除 Cookie 和本地存储。拒绝必需的登录 Cookie 不影响免费出图，但会导致无法保持登录和使用付费计划。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "AI 纹身生成 参考 Tat Ink",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Cookie 政策",
+        "item": "https://site.example/cookies/"
+      }
+    ]
+  }
+}
