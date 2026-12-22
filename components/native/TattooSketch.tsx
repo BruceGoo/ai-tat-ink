@@ -85,10 +85,11 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
 
   async function run(e: FormEvent) {
     e.preventDefault();
-    if (!idea.trim() || running.current) return;
+    if (running.current) return;
+    if (!idea.trim()) { document.getElementById(`${id}-idea`)?.focus(); return; }
     running.current = true;
     setStage("downloading");
-    setProgress({ stage: "runtime", label: t("checkingDevice"), percent: null });
+    setProgress({ stage: "weights", label: t("checkingDevice"), percent: null });
     const device = await deviceSupport();
     if (device === "none") { running.current = false; setStage("unsupported"); setError(""); return; }
     abort.current?.abort();
@@ -153,7 +154,7 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
           </select>
         </Field>
       </Fields>
-      <PrimaryAction type="submit" disabled={!idea.trim()} hint={idea.trim() ? undefined : t("startNotReady")}>
+      <PrimaryAction type="submit" data-tool-primary aria-disabled={!idea.trim() || undefined} hint={idea.trim() ? undefined : t("startNotReady")}>
         {busy ? t("busy") : idea.trim() ? t("start") : t("startNotReady")}
       </PrimaryAction>
       {busy ? <button type="button" className="ss-secondary" onClick={stop}>{t("stop")}</button> : null}
