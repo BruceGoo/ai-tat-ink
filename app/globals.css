@@ -85,3 +85,7 @@
 /* Skip link: out of the flow and off the eye until it takes focus, never at the screen edge. */
 .ss-skip { position: absolute; left: 24px; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ss-skip:focus { width: auto; height: auto; clip-path: none; z-index: 100; left: 24px; top: 12px; padding: 10px 16px; border-radius: 8px; background: var(--color-ink, #17191D); color: #fff; font-size: 1rem; }
+
+/* 主按钮（primary button）未就绪（not-ready / disabled）：同色同形，只降对比，按下即指向空输入 */
+.ss-primary.ss-not-ready{opacity:.55;cursor:pointer}
+.ss-primary.ss-not-ready:hover{opacity:.75}

@@ -154,7 +154,7 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
           </select>
         </Field>
       </Fields>
-      <PrimaryAction type="submit" data-tool-primary aria-disabled={!idea.trim() || undefined} hint={idea.trim() ? undefined : t("startNotReady")}>
+      <PrimaryAction type="submit" data-tool-primary className={idea.trim() ? undefined : "ss-not-ready"}>
         {busy ? t("busy") : idea.trim() ? t("start") : t("startNotReady")}
       </PrimaryAction>
       {busy ? <button type="button" className="ss-secondary" onClick={stop}>{t("stop")}</button> : null}
