@@ -11,6 +11,7 @@ export type CopyTable = { caption?: string; columns?: string[]; rows?: { cells?:
 export type CopySection = {
   id?: string; title?: string; lead?: string; body?: string; note?: string;
   items?: CopyItem[]; steps?: CopyItem[]; table?: CopyTable; plan?: string;
+  image?: { src: string; alt: string; caption?: string; width: number; height: number };
 };
 export type CopyPage = {
   title?: string; h1?: string; heroText?: string; description?: string;
@@ -58,6 +59,16 @@ export function CopySectionView({ section, level = 2 }: { section: CopySection; 
     <Section id={section.id} title={title} level={level}>
       <Copy text={section.body} />
       {section.table ? <CopyTable table={section.table} /> : null}
+      {section.image ? (
+        <figure className="ss-figure">
+          <picture>
+            <source type="image/avif" srcSet={`${section.image.src}.w480.avif 480w, ${section.image.src}.w960.avif 960w, ${section.image.src}.w1440.avif 1440w`} sizes="(max-width: 600px) 100vw, 720px" />
+            <source type="image/webp" srcSet={`${section.image.src}.w480.webp 480w, ${section.image.src}.w960.webp 960w, ${section.image.src}.w1440.webp 1440w`} sizes="(max-width: 600px) 100vw, 720px" />
+            <img src={`${section.image.src}.w960.webp`} alt={section.image.alt} width={section.image.width} height={section.image.height} loading="lazy" decoding="async" />
+          </picture>
+          {section.image.caption ? <figcaption>{section.image.caption}</figcaption> : null}
+        </figure>
+      ) : null}
       {section.steps?.length ? (
         <Points ordered items={section.steps.map((s) => ({ title: s.title, text: s.body ?? s.text }))} />
       ) : null}
