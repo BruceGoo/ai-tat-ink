@@ -43,3 +43,10 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* AI 纹身生成 参考 Tat Ink: the four sketches, two by two, downloads under each (TattooSketch). */
+.ss-sketches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--flow-space, 12px); }
+.ss-sketch { margin: 0; }
+.ss-sketch img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.ss-sketch figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-block-start: 6px; font-size: .875rem; }
+.ss-progress progress { width: 100%; }
