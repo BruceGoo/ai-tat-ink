@@ -89,3 +89,9 @@
 /* 主按钮（primary button）未就绪（not-ready / disabled）：同色同形，只降对比，按下即指向空输入 */
 .ss-primary.ss-not-ready{opacity:.55;cursor:pointer}
 .ss-primary.ss-not-ready:hover{opacity:.75}
+
+/* A copy section's own picture: sits with the text in the reading column, never wider than it. */
+.ss-body > .ss-flow > .ss-figure { margin: var(--space-m, 24px) 0 0; padding: 0; border: 0; max-inline-size: var(--ss-measure); }
+.ss-body > .ss-flow > .ss-figure > picture { display: block; }
+.ss-body > .ss-flow > .ss-figure > picture > img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius, 12px); }
+.ss-body > .ss-flow > .ss-figure > figcaption { margin-top: var(--space-2xs, 8px); font-size: max(0.875rem, 1em); color: color-mix(in srgb, currentColor 70%, transparent); }

@@ -647,8 +647,3 @@ main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-con
     }
   }
 }
-
-/* A copy section's own picture: sits with the text, never wider than the page's reading column. */
-.ss-section-body > .ss-flow > .ss-figure:has(> picture) { margin: 0; padding: 0; border: 0; max-inline-size: 720px; }
-.ss-section-body > .ss-flow > .ss-figure:has(> picture) img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius, 12px); }
-.ss-section-body > .ss-flow > .ss-figure:has(> picture) figcaption { margin-block-start: var(--space-2xs); font-size: 0.85em; color: color-mix(in srgb, currentColor 70%, transparent); }
