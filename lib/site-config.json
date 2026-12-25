@@ -1114,6 +1114,7 @@
     }
   ],
   "footerNote": "本站由站长独立运营，与 Tat.Ink、BlackInk AI、TattoosAI 等没有任何关联；生成的草图仅供个人参考，不是转印稿。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1121,7 +1122,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-GWL32FB87L"
   },

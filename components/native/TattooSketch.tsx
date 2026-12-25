@@ -143,7 +143,9 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
     const a = document.createElement("a");
     a.href = what === "stencil" ? sketch.stencil : sketch.url;
     a.download = `tattoo-sketch-${sketch.id}${what === "stencil" ? "-stencil" : ""}.png`;
+    document.body.append(a);
     a.click();
+    a.remove();
   };
 
   const busy = stage === "downloading" || stage === "running";
@@ -195,8 +197,8 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
           <figure className="ss-sketch" key={s.id}>
             <img src={view === "stencil" ? s.stencil : s.url} alt={t("sketchAlt").replace("{n}", String(s.id)).replace("{idea}", idea.trim())} width={512} height={512} data-sketch={s.id} />
             <figcaption>
-              <button type="button" className="ss-secondary" onClick={() => download(s, "sketch")}>{t("download")}</button>
-              <button type="button" className="ss-secondary" onClick={() => download(s, "stencil")}>{t("downloadStencil")}</button>
+              <button type="button" className="ss-secondary" data-shipsite-export="sketch" onClick={() => download(s, "sketch")}>{t("download")}</button>
+              <button type="button" className="ss-secondary" data-shipsite-export="stencil" onClick={() => download(s, "stencil")}>{t("downloadStencil")}</button>
             </figcaption>
           </figure>
         ))}

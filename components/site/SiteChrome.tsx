@@ -21,12 +21,25 @@ export function SiteHeader({ config, currentPath: _currentPath }: { config: Conf
 
 /** Every page of the site, in its groups, then the smallprint. */
 export function SiteFooter({ config }: { config: Config }) {
+  const raw = (usePathname() ?? "/").replace(/\/+$/, "") || "/";
+  const current = raw.endsWith("/index") ? raw.slice(0, -5) || "/" : raw;
   const groups = (config.footerGroups ?? []).map((g) => ({ label: g.title ?? (g as { label?: string }).label ?? "", links: g.links }));
   const listed = new Set(groups.flatMap((g) => g.links.map((l) => l.href)));
   const rest = config.routes.filter((r) => r.path !== "/" && !listed.has(r.path));
   const columns = [...groups, ...(rest.length ? [{ label: "本站", links: rest.map((r) => ({ label: SHORT[r.path] ?? r.title, href: r.path })) }] : [])];
+  // show_last_updated: the page's own lastModified, else the newest one the
+  // site records — one shared marker in the footer smallprint.
+  const routeFor = (path: string) => config.routes.find((r) => ((r.path ?? "/").replace(/\/+$/, "") || "/") === path);
+  const isDate = (value: unknown): value is string => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+  const date = isDate(routeFor(current)?.lastModified)
+    ? routeFor(current)?.lastModified
+    : config.routes.map((r) => r.lastModified).filter(isDate).sort().at(-1);
+  const updated = date ? `${Number(date.slice(5, 7))}月${Number(date.slice(8, 10))}日` : null;
   return (
-    <Footer smallprint={config.footerNote ? <span>{config.footerNote}</span> : undefined}>
+    <Footer smallprint={<>
+      {config.footerNote ? <span>{config.footerNote}</span> : null}
+      {date && updated ? <span className="ss-footer-updated">最后更新：<time dateTime={date}>{`${date.slice(0, 4)}年${updated}`}</time></span> : null}
+    </>}>
       {columns.map((g) => (
         <div className="ss-footer-col" key={g.label}>
           <h2>{g.label}</h2>
