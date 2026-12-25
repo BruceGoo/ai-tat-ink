@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import { AnalyticsLoader } from "@/components/AnalyticsLoader";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -14,5 +15,13 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  // The loader renders nothing and is mounted exactly once: on a production
+  // build it appends the owner's analyticsTags (GA4 and friends) to <head>,
+  // inside the body PageRenderer lays out.
+  return (
+    <>
+      {children}
+      <AnalyticsLoader />
+    </>
+  );
 }
