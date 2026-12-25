@@ -16,8 +16,7 @@ export function SiteHeader({ config, currentPath: _currentPath }: { config: Conf
     const active = href === "/" ? current === "/" : current === href || current.startsWith(href + "/");
     return <a key={href} href={n.href} {...(active ? { "aria-current": "page" as const } : {})}>{n.label}</a>;
   });
-  const mark = config.brandLogo ? <img className="ss-mark" src={config.brandLogo} alt="" width={28} height={28} /> : null;
-  return <Header brand={<>{mark}<Brand name={config.brandName} /></>} links={links} menuLabel="菜单" />;
+  return <Header brand={<Brand name={config.brandName} logo={config.brandLogo} />} links={links} menuLabel="菜单" />;
 }
 
 /** Every page of the site, in its groups, then the smallprint. */

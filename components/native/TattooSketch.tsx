@@ -5,7 +5,6 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "../Layout";
 import { SdEngine, deviceSupport, type Progress } from "@/lib/sd-engine";
-import { renderFallbackSketch } from "@/lib/sketch-fallback";
 
 export const SKETCH_STYLES = [
   { id: "ink", en: "fine line single needle tattoo design" },
@@ -23,7 +22,7 @@ const VARIANTS = ["", "symmetrical composition", "small and compact composition"
 const NEGATIVE = "photo, photograph, realistic skin, color, blurry, text, letters, watermark, deformed, cropped, human, body";
 const COUNT = 4;
 
-type Stage = "idle" | "downloading" | "running" | "done" | "error";
+type Stage = "idle" | "downloading" | "running" | "done" | "unsupported" | "error";
 type Sketch = { id: number; url: string; stencil: string; prompt: string };
 type Strings = Record<string, string>;
 
@@ -63,7 +62,6 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
   const [current, setCurrent] = useState(1);
   const [sketches, setSketches] = useState<Sketch[]>([]);
   const [view, setView] = useState<"sketch" | "stencil">("sketch");
-  const [engineKind, setEngineKind] = useState<"webgpu" | "cpu">("webgpu");
   const engine = useRef<SdEngine | null>(null);
   const abort = useRef<AbortController | null>(null);
   const running = useRef(false);
@@ -85,6 +83,11 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
     if (p.stage === "weights") setStage("downloading");
   }, []);
 
+  // A device without WebGPU cannot run the model locally: say so plainly, draw nothing.
+  const showUnsupported = useCallback(() => {
+    setSketches([]); setError(""); setProgress(null); setStage("unsupported");
+  }, []);
+
   async function run(e: FormEvent) {
     e.preventDefault();
     if (running.current) return;
@@ -93,10 +96,10 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
     setProgress({ stage: "weights", label: t("checkingDevice"), percent: null });
     const device = await deviceSupport();
     if (device === "none") {
-      try { await runCpu(); } catch (err) { setError(err instanceof Error && err.message ? err.message : "run_failed"); setStage("error"); running.current = false; }
+      showUnsupported();
+      running.current = false;
       return;
     }
-    setEngineKind("webgpu");
     abort.current?.abort();
     abort.current = new AbortController();
     const signal = abort.current.signal;
@@ -124,47 +127,13 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
       const code = err instanceof Error ? err.message : "";
       if (code !== "aborted") {
         if (code.startsWith("no_adapter")) {
-          try { await runCpu(); } catch (err2) { setError(err2 instanceof Error && err2.message ? err2.message : "run_failed"); setStage("error"); }
+          showUnsupported();
           return;
         }
         setError(code || "run_failed"); setStage("error");
       }
     } finally {
       running.current = false;
-    }
-  }
-
-  // The simplified mode: a browser-drawn示意线稿 for devices without WebGPU.
-  async function runCpu() {
-    setEngineKind("cpu");
-    abort.current?.abort();
-    abort.current = new AbortController();
-    const signal = abort.current.signal;
-    setSketches([]);
-    setError("");
-    setCurrent(1);
-    setStage("running");
-    try {
-      const en = SKETCH_STYLES.find((s) => s.id === style)?.en ?? style;
-      const out: Sketch[] = [];
-      for (let n = 1; n <= COUNT; n++) {
-        setCurrent(n);
-        setProgress({ stage: "run", label: "cpu", percent: Math.round(((n - 1) / COUNT) * 100) });
-        await new Promise((r) => setTimeout(r, 350));
-        if (signal.aborted) return;
-        const prompt = promptFor(n);
-        const url = renderFallbackSketch({ idea: idea.trim(), style, placement, variant: n, label: `${styleLabel(style)} · ${partLabel(placement)}` });
-        const stencil = await toStencil(url);
-        out.push({ id: n, url, stencil, prompt });
-        setSketches([...out]);
-        setCurrent(n + 1);
-      }
-      if (signal.aborted) return;
-      setStage("done");
-      setProgress({ stage: "run", label: "cpu", percent: 100 });
-      requestAnimationFrame(() => outputRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
-    } catch (err) {
-      if (!(err instanceof Error && err.message === "aborted")) throw err;
     }
   }
 
@@ -211,7 +180,6 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
     if (p.stage === "runtime") return t("loadingRuntime");
     if (p.stage === "weights") return t("downloading") + (p.percent != null ? ` ${p.percent}%` : "");
     if (p.stage === "compile") return t("compiling");
-    if (p.label === "cpu") return t("drawingCpu").replace("{n}", String(n)) + (p.percent != null && p.percent < 100 ? ` ${p.percent}%` : "");
     return t("drawing").replace("{n}", String(n)) + (p.percent != null ? ` ${p.percent}%` : "");
   };
 
@@ -221,7 +189,7 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
         <button type="button" className={`ss-chip${view === "sketch" ? " is-on" : ""}`} aria-pressed={view === "sketch"} onClick={() => setView("sketch")}>{t("viewSketch")}</button>
         <button type="button" className={`ss-chip${view === "stencil" ? " is-on" : ""}`} aria-pressed={view === "stencil"} onClick={() => setView("stencil")}>{t("viewStencil")}</button>
       </div>
-      <p className="ss-hint">{stage === "done" ? (engineKind === "cpu" ? t("cpuDoneHint") : t("doneHint")) : engineKind === "cpu" ? t("cpuPartialHint") : t("partialHint")}</p>
+      <p className="ss-hint">{stage === "done" ? t("doneHint") : t("partialHint")}</p>
       <div className="ss-sketch-row">
         {sketches.map((s) => (
           <figure className="ss-sketch" key={s.id}>
@@ -236,9 +204,14 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
     </div>
   ) : (
     <div className="ss-sketches" data-sketch-grid data-state={stage} data-count={0} ref={outputRef} data-tool-output>
-      {stage === "error" ? (
+      {stage === "unsupported" ? (
+        <div className="ss-hint" role="status">
+          <p><strong>{t("unsupported")}</strong></p>
+          <a className="ss-secondary" href="/pricing/">{t("unsupportedLink")}</a>
+        </div>
+      ) : stage === "error" ? (
         <p className="ss-hint" role="alert">
-          {error.startsWith("no_adapter") ? t("noAdapter") : error === "weights_failed" || error === "runtime_load_failed" ? t("loadFailed") : t("runFailed")}
+          {error === "weights_failed" || error === "runtime_load_failed" ? t("loadFailed") : t("runFailed")}
         </p>
       ) : stage === "downloading" || stage === "running" ? (
         <div className="ss-progress" role="status" aria-live="polite">
@@ -250,7 +223,7 @@ export default function TattooSketch({ strings }: { strings: Strings }) {
   );
 
   return (
-    <div className="ss-tool-root" data-tool-root data-capability="four-sketches" data-operation="four-sketches" data-engine={engineKind} data-state={frameState} data-error={error || undefined} data-task-reason={stage === "error" ? error || "run_failed" : undefined}>
+    <div className="ss-tool-root" data-tool-root data-capability="four-sketches" data-operation="four-sketches" data-engine="webgpu" data-state={frameState} data-error={error || undefined} data-task-reason={stage === "error" ? error || "run_failed" : undefined}>
     <ToolFrame id="tattoo-sketch" label={t("frameLabel")} input={input} result={result} state={frameState} error={error || undefined}>
       {busy && sketches.length ? (
         <div className="ss-progress" role="status" aria-live="polite">
