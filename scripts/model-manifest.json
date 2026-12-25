@@ -1,0 +1,48 @@
+{
+ "version": "mlc-web-sd-v1-5",
+ "bases": [
+  "https://websd.mlc.ai/dist"
+ ],
+ "weights": {
+  "url": "https://www.modelscope.cn/models/mlc-ai/web-sd/resolve/master/web-sd-shards-v1-5/",
+  "manifest": "ndarray-cache.json",
+  "sha256": "d1342c49efdffbc8569012fb0b71c8977dc45fc5052b44cb624bcb0b23ecf464"
+ },
+ "files": [
+  {
+   "path": "tvmjs.bundle.js",
+   "sha256": "e1011f5396409949916684052f222fe9fec664dcc12581f7b1c42bd1aa101d84",
+   "bytes": 229230
+  },
+  {
+   "path": "tvmjs_runtime.wasi.js",
+   "sha256": "6d8b0462d1cc321366da177cd66270a0096f300c51d5665ec33b28892eac869b",
+   "bytes": 86438
+  },
+  {
+   "path": "tokenizers-wasm/tokenizers_wasm.js",
+   "sha256": "990884e498f85ee0d5b1048bbad3c24e9fca783f44cd4bf6c53a132fcd357ada",
+   "bytes": 12338
+  },
+  {
+   "path": "tokenizers-wasm/tokenizers_wasm_bg.wasm",
+   "sha256": "3276c4e687b345041671482187a198318cd65091202472880c723ab342a094b6",
+   "bytes": 1524065
+  },
+  {
+   "path": "stable_diffusion_webgpu.wasm",
+   "sha256": "96701349271283b892162ca05f6c9d6344f2d9b1097c7ec123f081a694200730",
+   "bytes": 8921143
+  },
+  {
+   "path": "scheduler_dpm_solver_multistep_consts.json",
+   "sha256": "14e38e8ea600b32955f564f0ddd45f63b926fbdb52b6c74a231a0ba2b87ca98b",
+   "bytes": 2244
+  },
+  {
+   "path": "scheduler_pndm_consts.json",
+   "sha256": "07f45d25a71b33f6995d04520ed0f46284bde8cee52d18faf4636edda50dc21a",
+   "bytes": 3498
+  }
+ ]
+}

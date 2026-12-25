@@ -1,0 +1,87 @@
+{
+  "title": "AI 纹身生成 参考 Tat Ink｜服务条款",
+  "description": "AI 纹身生成 参考 Tat Ink 的服务条款：免费本机草图与付费云端出图的约定、使用规则、退款与责任范围。",
+  "h1": "AI 纹身生成 参考 Tat Ink 服务条款",
+  "heroText": "这里是 AI 纹身生成 参考 Tat Ink 的服务条款。本站由站长个人独立运营，你使用本站即表示同意以下约定。",
+  "ctas": [
+    {
+      "label": "查看价格与套餐",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "联系站长",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "service-scope",
+      "title": "服务内容",
+      "body": "本站提供纹身草图的生成服务，分为两条路径。",
+      "items": [
+        {
+          "title": "免费本机出图",
+          "body": "写一句纹身想法并选风格与纹身部位（例如黑灰纹身、极简纹身，放在小臂或脚踝）后，4 张 512×512 的草图在你的设备上生成，不注册、不限次数，图片不会上传。"
+        },
+        {
+          "title": "付费云端出图",
+          "body": "需要更干净、可直接给纹身师看的图时，云端出图按付费套餐的额度提供，额度与价格以[价格页](/pricing/)为准。"
+        }
+      ]
+    },
+    {
+      "id": "usage-rules",
+      "title": "使用规则",
+      "body": "生成草图所需的提示词和参考图由你提供，你需保证对它们有使用权。",
+      "items": [
+        {
+          "title": "素材权利",
+          "body": "不要上传你不拥有或未经许可的参考图，也不要生成侵犯他人肖像、商标或隐私的内容。"
+        },
+        {
+          "title": "草图的用途",
+          "body": "生成的草图是设计起点，不是可直接刺入皮肤的医疗建议；最终纹身由持证纹身师完成。"
+        },
+        {
+          "title": "禁止行为",
+          "body": "不得转售或批量抓取本站服务，不得干扰服务的正常运行。"
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "付费与退款",
+      "body": "付费方案通过结算页购买，价格与每月额度见[价格页](/pricing/)。取消与退款的规则见[退款与退订说明](/refund/)。"
+    },
+    {
+      "id": "liability",
+      "title": "责任与第三方",
+      "body": "我们不保证生成的草图一定符合你的预期，草图是否采用由你自行决定。云端出图会把你的输入发送到服务器，数据如何处理见[隐私政策](/privacy/)。"
+    },
+    {
+      "id": "independence",
+      "title": "独立声明",
+      "body": "本站与 Tat.Ink、BlackInk AI、TattoosAI 等平台及其商标持有人没有任何关联，也未获其背书。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "服务条款",
+        "item": "https://site.example/terms/"
+      }
+    ]
+  }
+}

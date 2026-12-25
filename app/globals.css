@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+/* AI 纹身生成 参考 Tat Ink: the four sketches, two by two, downloads under each (TattooSketch). */
+.ss-sketches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--flow-space, 12px); }
+.ss-sketch { margin: 0; }
+.ss-sketch img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.ss-sketch figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-block-start: 6px; font-size: .875rem; }
+.ss-progress progress { width: 100%; }
+/* Reading text stays at the body step: a card, a list item or a table cell never drops below it. */
+.ss-card, .ss-card :is(p, li), .ss-points li, .ss-scroll td, .ss-scroll th { font-size: var(--step-0, 1rem); }
+
+/* One tool surface: the root is the page's main object, the kit's frame sits inside it. */
+.ss-tool-root { display: block; }
+/* Questions: one style on every page, separated by space, no drawn rules. */
+.ss-faq, .ss-faq-list { display: grid; gap: var(--flow-space, 12px); }
+.ss-faq details, .ss-faq-item, .ss-faq summary { border: 0; outline: 0; background: none; box-shadow: none; }
+.ss-faq details { padding: var(--pad, 12px) 0; }
+.ss-faq summary { cursor: pointer; font-weight: 600; font-size: 1.0625rem; padding-block: 6px; min-height: 44px; display: flex; align-items: center; }
+.ss-faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.ss-faq details[open] { background: var(--surface-alt); padding-inline: var(--pad, 12px); border-radius: var(--radius-panel, 12px); }
+/* Contact: the form and its labels on the page ground. */
+.ss-contact-form { background: var(--surface); color: var(--text); padding: var(--pad, 12px); border-radius: var(--radius-panel, 12px); }
+.ss-contact-form label { display: grid; gap: 6px; margin-block-end: var(--flow-space, 12px); color: var(--text); font-weight: 500; }
+.ss-contact-form input, .ss-contact-form textarea { color: var(--text); background: var(--background); min-height: 44px; padding: 10px 12px; }
+.ss-contact-form ::placeholder { color: var(--text-muted); }
+.ss-contact-form [data-shipsite-status]:empty { display: none; }
+
+/* Contact form: its fields sit on the page's own ground, so the ink follows the page ink. */
+.ss-contact .ss-field { color: var(--text); }
+.ss-contact .ss-field-label { color: var(--text); }
+
+/* Reading text is never under 16px: the kit's step-0 is 0.9rem on some pages. */
+:where(.ss-section, .ss-container, .ss-faq) :where(p, li, dd, dt) { font-size: max(1rem, 100%); line-height: 1.6; }
+
+/* Running text is never under 16px (step--1 is 14.4px on a wide screen). */
+:where(.ss-section) :where(.ss-body p, .ss-body li, .ss-faq-a, .ss-copy p, .ss-copy li) { font-size: max(1rem, 1em); }
+
+.ss-lead-p { display: block; }
+.ss-lead-p + .ss-lead-p { margin-top: 0.6em; }
+
+/* Skip link: out of the flow and off the eye until it takes focus, never at the screen edge. */
+.ss-skip { position: absolute; left: 24px; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ss-skip:focus { width: auto; height: auto; clip-path: none; z-index: 100; left: 24px; top: 12px; padding: 10px 16px; border-radius: 8px; background: var(--color-ink, #17191D); color: #fff; font-size: 1rem; }
+
+/* 主按钮（primary button）未就绪（not-ready / disabled）：同色同形，只降对比，按下即指向空输入 */
+.ss-primary.ss-not-ready{opacity:.55;cursor:pointer}
+.ss-primary.ss-not-ready:hover{opacity:.75}
+
+/* A copy section's own picture: sits with the text in the reading column, never wider than it. */
+.ss-body > .ss-flow > .ss-figure { margin: var(--space-m, 24px) 0 0; padding: 0; border: 0; max-inline-size: var(--ss-measure); }
+.ss-body > .ss-flow > .ss-figure > picture { display: block; }
+.ss-body > .ss-flow > .ss-figure > picture > img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius, 12px); }
+.ss-body > .ss-flow > .ss-figure > figcaption { margin-top: var(--space-2xs, 8px); font-size: max(0.875rem, 1em); color: color-mix(in srgb, currentColor 70%, transparent); }

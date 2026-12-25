@@ -1,0 +1,16 @@
+{
+  "name": "AI 纹身生成 参考 Tat Ink",
+  "short_name": "AI 纹身生成 参考 Tat Ink",
+  "description": "免费在线 AI 纹身生成：输入想法、选风格部位，在自己的设备上出 4 张纹身草图，在照片上试戴，一键转线稿下载，不用注册。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#17191d",
+  "theme_color": "#17191d",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
