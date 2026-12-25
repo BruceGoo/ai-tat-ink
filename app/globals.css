@@ -85,6 +85,17 @@
 /* Reading text is never under 16px: the kit's step-0 is 0.9rem on some pages. */
 :where(.ss-section, .ss-container, .ss-faq) :where(p, li, dd, dt) { font-size: max(1rem, 100%); line-height: 1.6; }
 
+/* The kit's CJK reading measure (36em) runs Chinese body copy at ~32 characters
+   a line, under the 45–75 design floor: this site reads in Simplified Chinese,
+   so its measure is 50em (~50 characters a line, inside the floor). */
+/* The kit declares --ss-measure on EVERY element with zero specificity
+   (:where(:lang(zh)) matches through inherited lang), so an inherited value from
+   html/body never reaches the elements that consume it: the override repeats per
+   element at a higher specificity than the kit's (0,0,0). 50em ≈ 50 CJK chars/line
+   (target 45–75); :root keeps it for --ss-lines. */
+html:where([lang^="zh"]),
+html[lang^="zh"] :where(*) { --ss-measure: 50em; }
+
 /* Running text is never under 16px (step--1 is 14.4px on a wide screen). */
 :where(.ss-section) :where(.ss-body p, .ss-body li, .ss-faq-a, .ss-copy p, .ss-copy li) { font-size: max(1rem, 1em); }
 
