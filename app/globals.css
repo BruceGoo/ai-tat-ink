@@ -104,3 +104,9 @@
 .ss-body > .ss-flow > .ss-figure > picture { display: block; }
 .ss-body > .ss-flow > .ss-figure > picture > img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius, 12px); }
 .ss-body > .ss-flow > .ss-figure > figcaption { margin-top: var(--space-2xs, 8px); font-size: max(0.875rem, 1em); color: color-mix(in srgb, currentColor 70%, transparent); }
+
+/* Pricing cards: one plan a row (the kit's auto-fit squeezes four cards to
+   ~199px, 12 characters a line), and the terms column capped so its lines
+   stay inside the 45–75 character measure. */
+.plans-wide .ss-plans { grid-template-columns: minmax(0, 1fr); }
+.plans-wide .ss-plan-terms { max-inline-size: 54em; }
