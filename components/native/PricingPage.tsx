@@ -21,7 +21,7 @@ function PlanSection({ section }: { section: CopySection }) {
     const p = PRICE[i.title ?? ""] ?? { amount: "" };
     return (
       <PlanCard key={i.title} name={i.title} price={p.amount} period={p.period} terms={i.body} billing={p.billing}
-        action={i.title === "免费版" ? <ToolLink>免费用设备出图</ToolLink> : <p className="ss-hint">即将开通，今天暂不能购买</p>}>
+        action={i.title === "免费版" ? <ToolLink>免费用设备出图</ToolLink> : undefined}>
       </PlanCard>
     );
   };
