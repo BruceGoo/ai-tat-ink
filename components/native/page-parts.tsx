@@ -44,7 +44,7 @@ function CopyTable({ table }: { table: CopyTable }) {
       <thead><tr>{columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
       <tbody>
         {(table.rows ?? []).map((row, i) => (
-          <tr key={i}>{(row.cells ?? []).map((cell, j) => (j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>))}</tr>
+          <tr key={i}>{(row.cells ?? []).map((cell, j) => (j === 0 ? <th key={j} scope="row">{inline(cell)}</th> : <td key={j}>{inline(cell)}</td>))}</tr>
         ))}
       </tbody>
       {table.lastCheckedAt ? <tfoot><tr><td colSpan={columns.length || 1}>核对日期：{table.lastCheckedAt}</td></tr></tfoot> : null}

@@ -28,8 +28,10 @@ function PlanSection({ section }: { section: CopySection }) {
   return (
     <Section id={section.id} title={section.title}>
       <Copy text={section.body} />
-      <Plans periods={{ month: "按月", year: "按年" }}>{recurring.map(card)}</Plans>
-      <Plans>{once.map(card)}</Plans>
+      {/* Two cards a row keeps the terms at a readable measure (45+ characters
+          a line); the kit's default auto-fit squeezes four cards to ~199px. */}
+      <Plans className="plans-wide" periods={{ month: "按月", year: "按年" }}>{recurring.map(card)}</Plans>
+      <Plans className="plans-wide">{once.map(card)}</Plans>
     </Section>
   );
 }
