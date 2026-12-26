@@ -211,6 +211,17 @@
       "copyContractRef": "copy:8193c9c38493e56f398844490950852695827ff259364b32adf43e4766a696c0",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/styles/",
+      "contentKey": "styles",
+      "role": "guide",
+      "title": "纹身风格指南：传统、写实、线条、水彩、日式、黑灰详解",
+      "description": "传统、写实、线条、水彩、日式、黑灰等主流纹身风格逐一讲清：每种风格长什么样、适合纹在哪个部位、给 AI 的提示词该怎么写。看完选中心仪的风格，用站内 AI 纹身生成器当场试出该风格的草图，不满意就改一句重出，扎针前先看准。",
+      "index": true,
+      "navLabel": "纹身风格",
+      "lastModified": "2026-12-26",
+      "canonical": "/styles/"
     }
   ],
   "nav": [
@@ -221,6 +232,10 @@
     {
       "label": "价格与套餐",
       "href": "/pricing/"
+    },
+    {
+      "label": "纹身风格",
+      "href": "/styles/"
     }
   ],
   "navGroups": [],
@@ -1084,6 +1099,10 @@
         {
           "label": "价格与套餐",
           "href": "/pricing/"
+        },
+        {
+          "label": "纹身风格",
+          "href": "/styles/"
         },
         {
           "label": "联系我们",

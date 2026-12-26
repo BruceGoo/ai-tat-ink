@@ -32,6 +32,7 @@ export type NativeRouteProps = {
 
 import HomePage from "./HomePage";
 import PricingPage from "./PricingPage";
+import StylesPage from "./StylesPage";
 import RefundPage from "./RefundPage";
 import ContactPage from "./ContactPage";
 import PrivacyPage from "./PrivacyPage";
@@ -41,6 +42,7 @@ import CookiesPage from "./CookiesPage";
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/pricing/": PricingPage,
+  "/styles/": StylesPage,
   "/refund/": RefundPage,
   "/contact/": ContactPage,
   "/privacy/": PrivacyPage,
