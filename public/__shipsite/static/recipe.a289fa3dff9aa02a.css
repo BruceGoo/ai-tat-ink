@@ -1,0 +1,20 @@
+:root{--background:#17191D;--surface:#232730;--surface-alt:#FFFFFF;--paper:#E9ECEF;--text:#F2F4F7;--ink:#17191D;--ink-quiet:#52565E;--accent:#D02D66;--on-accent:#FFFFFF;--secondary:#A9B0BA;--line:#3A3E45;--field-edge:#6B7078;--radius:14px;--radius-ctl:8px}
+html{background:var(--background);color:var(--text)}
+body{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.8}
+h1,h2,h3{font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-weight:600;color:var(--text);text-wrap:balance}
+.ss-tool{background:var(--paper);color:var(--ink);--text:var(--ink);--secondary:var(--ink-quiet)}
+.ss-tool :is(h1,h2,h3){color:var(--ink)}
+button.ss-primary{min-height:52px;border:0;border-radius:var(--radius-ctl);background:var(--accent);color:var(--on-accent);font:inherit;font-weight:500;transition:background 150ms ease}
+button.ss-primary:hover{background:#B72256}
+button.ss-primary:active{background:#9C1B47}
+button.ss-primary[aria-disabled="true"]{background:#E7BCCB;color:#5A1130;cursor:not-allowed}
+.ss-tool input,.ss-tool select,.ss-tool textarea{background:var(--surface-alt);color:var(--ink);border:1.5px solid var(--field-edge);border-radius:var(--radius-ctl);min-height:48px;padding:10px 12px;font:inherit;appearance:none}
+.ss-tool :is(input,select,textarea):hover{border-color:var(--accent)}
+.ss-tool :is(input,select,textarea):focus-visible{border-color:var(--accent);outline:3px solid rgba(208,45,102,.35);outline-offset:1px}
+.ss-tool select{background-image:none;background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+.ss-tool input[type=range]{accent-color:var(--accent);border:0;padding:0}
+input[type=file]::file-selector-button{min-height:44px;border:1.5px solid var(--ink);border-radius:var(--radius-ctl);background:var(--paper);color:var(--ink);font:inherit;margin-right:12px;cursor:pointer}
+:is(a,button,select,textarea,input,summary):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer a,nav a{color:var(--text)}
+footer a:hover,nav a:hover{color:#FFFFFF}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

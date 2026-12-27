@@ -45,4 +45,17 @@ export async function requireUser(request, env) {
   return session;
 }
 
+// One visitor identity for everything the Worker stores (generate.mjs, pay.mjs, designs):
+// a signed-in user's id, else the ss_anon cookie. Returns the Set-Cookie to attach when a
+// fresh anonymous visitor was just assigned.
+const ANON_COOKIE = "ss_anon";
+export async function visitorOf(request, env) {
+  const session = await getSession(request, env);
+  if (session?.userId) return { userId: session.userId, kind: "user", anonCookie: null };
+  const existing = cookiesOf(request)[ANON_COOKIE];
+  if (/^[a-f0-9]{16}$/.test(existing || "")) return { userId: existing, kind: "anon", anonCookie: null };
+  const fresh = hex(16);
+  return { userId: fresh, kind: "anon", anonCookie: `${ANON_COOKIE}=${fresh}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000` };
+}
+
 export { now, SESSION_COOKIE, cookiesOf };

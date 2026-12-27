@@ -1086,7 +1086,7 @@
             "target": "[data-sketch-grid]",
             "attr": "data-state",
             "value": "done",
-            "timeoutMs": 8000
+            "timeoutMs": 240000
           },
           {
             "do": "assert-count",
@@ -1102,22 +1102,15 @@
         ]
       },
       {
-        "id": "unsupported-device",
-        "given": {
-          "idea": "一朵樱花"
-        },
+        "id": "idea-required",
+        "given": {},
         "expect": [
           {
             "kind": "contains",
-            "value": "此设备无法在本机出图"
+            "value": "先写下"
           }
         ],
         "actions": [
-          {
-            "do": "type",
-            "target": "[data-tool-input=\"idea\"]",
-            "text": "一朵樱花"
-          },
           {
             "do": "click",
             "target": "@primary"
@@ -1133,9 +1126,9 @@
         "expectedState": "error"
       }
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "生成在访客设备上用开源模型完成，想法不上传；首次点击后才开始下载模型，无 WebGPU 的设备明确提示不支持，不做云端假分支。"
+    "execution": "server",
+    "privacy": "server-anonymous",
+    "privacyNote": "生成在站点服务器完成：想法文本匿名发送用于出图（不与账户绑定），图片保留 7 天可回看；未登录每天 1 次，登录后每月 30 次。"
   },
   {
     "id": "cover-up-sketches",

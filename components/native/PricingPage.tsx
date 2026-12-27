@@ -1,86 +1,218 @@
-// AI 纹身生成 参考 Tat Ink: plans and prices. The site launches free first, so paid plans are
-// shown with nothing to buy today; the free plan links back to the tool.
-import { Faq, PlanCard, Plans, Section } from "../Layout";
+// AI 纹身生成 参考 Tat Ink: 价格与套餐。
+// 四栏并排（免费、标准、专业、次数包）；月付/年付切换在标题下，两套价格块都在
+// HTML 里、切换只换显示；每个付费栏只有一条结账链接，随所选周期换档。
+"use client";
+
+import { useEffect, useState } from "react";
+import { Section, inline } from "../Layout";
+import {
+  Chrome,
+  Copy,
+  CopySectionView,
+  FaqSection,
+  copyOf,
+  type CopySection,
+} from "./page-parts";
 import type { NativeRouteProps } from "./registry";
-import { Chrome, Lead, Copy, CopySections, ToolLink, copyOf, type CopyItem, type CopySection } from "./page-parts";
 
-const PRICE: Record<string, { amount: string; period?: string; billing?: "month" | "year" }> = {
-  "免费版": { amount: "$0" },
-  "专业版": { amount: "$9.99", period: "/月", billing: "month" },
-  "专业版（年付）": { amount: "$99.90", period: "/年", billing: "year" },
-  "工作室版": { amount: "$19.99", period: "/月", billing: "month" },
-  "工作室版（年付）": { amount: "$199.90", period: "/年", billing: "year" },
-  "单次包 40 张": { amount: "$4.99", period: "/次" },
-};
+type Period = "month" | "year";
 
-// 各档云端出图额度（数字来自下方各档卡片正文）：给套餐文字段一个可落脚的图表。
-const QUOTA = [
-  { name: "专业版", label: "300 张 / 月", count: 300 },
-  { name: "工作室版", label: "800 张 / 月", count: 800 },
-  { name: "单次包 40 张", label: "40 张，不过期", count: 40 },
-];
+// 站长的销售暂停中（publicSalesAllowed=false）：页面只按合同展示档位与价格，
+// 不渲染任何结账按钮；恢复售卖后在此加回带 data-shipsite-checkout 的结账链接。
 
-function QuotaChart() {
-  const max = Math.max(...QUOTA.map((q) => q.count));
+function PeriodBlock({
+  product,
+  show,
+  big,
+  unit,
+  was,
+  note,
+  body,
+}: {
+  product?: string;
+  show: boolean;
+  big: string;
+  unit?: string;
+  was?: string;
+  note?: string;
+  body?: string;
+}) {
   return (
-    <div className="quota-chart">
-      <p className="quota-chart-title">各档云端出图额度</p>
-      <ul>
-        {QUOTA.map((q) => (
-          <li key={q.name}>
-            <span>{q.name}</span>
-            <span className="quota-track">
-              <span className="quota-bar" style={{ inlineSize: `${(q.count / max) * 100}%` }} />
-            </span>
-            <span className="quota-count">{q.label}</span>
-          </li>
-        ))}
-      </ul>
+    <div
+      className="ss-plan-period"
+      data-shipsite-plan-option
+      data-product={product}
+      hidden={product ? !show : undefined}
+    >
+      <p className="ss-price-line">
+        <span className="ss-price-big">
+          {big}
+          {unit ? <span className="ss-price-unit">{unit}</span> : null}
+        </span>
+        {was ? <s className="ss-price-was">{was}</s> : null}
+      </p>
+      {note ? <p className="ss-price-note">{note}</p> : null}
+      <Copy text={body} />
     </div>
   );
 }
 
-function PlanSection({ section }: { section: CopySection }) {
+function PlansSection({ section }: { section: CopySection }) {
+  const [period, setPeriod] = useState<Period>("month");
   const items = section.items ?? [];
-  // The approved list order is kept exactly; the grid is split in half so the
-  // quota chart lands mid-stretch, within a screen of the paid plans.
-  const half = Math.ceil(items.length / 2);
-  const first = items.slice(0, half);
-  const rest = items.slice(half);
-  const card = (i: CopyItem) => {
-    const p = PRICE[i.title ?? ""] ?? { amount: "" };
-    return (
-      <PlanCard key={i.title} name={i.title} price={p.amount} period={p.period} terms={i.body} billing={p.billing}
-        action={i.title === "免费版" ? <ToolLink>免费用设备出图</ToolLink> : undefined}>
-      </PlanCard>
-    );
-  };
+  const find = (t: string) => items.find((i) => i.title === t);
+  const free = find("免费");
+  const stdMonth = find("标准 · 月付");
+  const stdYear = find("标准 · 年付");
+  const proMonth = find("专业 · 月付");
+  const proYear = find("专业 · 年付");
+  const pack = find("次数包 · 60 次");
+
+  return (
+    <Section id={section.id} title={section.title}>
+      {/* 月付/年付切换在标题下：切换后各档大字价格与按钮同步更新。 */}
+      <div className="ss-billing" role="group" aria-label="计费周期">
+        <button type="button" aria-pressed={period === "month"} onClick={() => setPeriod("month")}>
+          月付
+        </button>
+        <button type="button" aria-pressed={period === "year"} onClick={() => setPeriod("year")}>
+          年付 · 省 21%
+        </button>
+      </div>
+      <Copy text={section.body} />
+      <div className="ss-price-grid">
+        <article className="ss-price-card">
+          <h3 className="ss-plan-head">免费</h3>
+          <PeriodBlock big="$0" show body={free?.body} />
+          <a className="ss-plan-cta ss-cta-ghost" href="/">用免费额度先试一张</a>
+        </article>
+
+        <article className="ss-price-card ss-price-card--rec">
+          <h3 className="ss-plan-head">
+            标准 <span className="ss-chip">推荐</span>
+          </h3>
+          <PeriodBlock
+            product="standard"
+            show={period === "month"}
+            big="$5.99"
+            was="$11.99"
+            note="之后 $11.99/月"
+            body={stdMonth?.body}
+          />
+          <PeriodBlock
+            product="standard_yearly"
+            show={period === "year"}
+            big="$9.50"
+            unit="/月"
+            note="按 $114 一次性支付年费"
+            body={stdYear?.body}
+          />
+          <p className="ss-note">售卖暂停中，恢复后可在此订阅</p>
+          <p className="ss-save-line" aria-live="polite">
+            {period === "month" ? "首月省 $6.00（新客）" : "相比按月付省 $29.88/年"}
+          </p>
+        </article>
+
+        <article className="ss-price-card">
+          <h3 className="ss-plan-head">专业</h3>
+          <PeriodBlock product="pro" show={period === "month"} big="$23.99" unit="/月" body={proMonth?.body} />
+          <PeriodBlock
+            product="pro_yearly"
+            show={period === "year"}
+            big="$19.00"
+            unit="/月"
+            note="按 $228 一次性支付年费"
+            body={proYear?.body}
+          />
+          <p className="ss-note">售卖暂停中，恢复后可在此订阅</p>
+          <p className="ss-save-line" aria-live="polite">
+            {period === "month" ? "无首月优惠" : "相比按月付省 $59.88/年"}
+          </p>
+        </article>
+
+        <article className="ss-price-card">
+          <h3 className="ss-plan-head">次数包</h3>
+          <PeriodBlock
+            product="credits_60"
+            show
+            big="$12.90"
+            note="60 次 · ≈$0.215/次 · 一次付清"
+            body={pack?.body}
+          />
+          <p className="ss-note">售卖暂停中，恢复后可在此购买</p>
+          <p className="ss-save-line">不自动续费</p>
+        </article>
+      </div>
+    </Section>
+  );
+}
+
+// 档位差异一览：真表格，推荐行（标准）着色，核对日期用 <time> 放在表旁一次。
+function CompareSection({ section }: { section: CopySection }) {
+  const t = section.table;
+  if (!t) return <CopySectionView section={section} />;
   return (
     <Section id={section.id} title={section.title}>
       <Copy text={section.body} />
-      {/* Two cards a row keeps the terms at a readable measure (45+ characters
-          a line); the kit's default auto-fit squeezes four cards to ~199px. */}
-      <Plans className="plans-wide">{first.map(card)}</Plans>
-      <QuotaChart />
-      <Plans className="plans-wide">{rest.map(card)}</Plans>
+      <table>
+        {t.caption ? <caption>{t.caption}</caption> : null}
+        <thead>
+          <tr>{(t.columns ?? []).map((c) => <th key={c} scope="col">{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {(t.rows ?? []).map((row, i) => (
+            <tr key={i} className={(row.cells ?? [])[0] === "标准" ? "ss-row-rec" : undefined}>
+              {(row.cells ?? []).map((cell, j) =>
+                j === 0 ? (
+                  <th key={j} scope="row">{inline(cell)}</th>
+                ) : (
+                  <td key={j}>{inline(cell)}</td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {t.lastCheckedAt ? (
+        <p className="ss-table-note">
+          核对日期：<time dateTime={t.lastCheckedAt}>{t.lastCheckedAt}</time>
+        </p>
+      ) : null}
     </Section>
   );
 }
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const page = copyOf(content);
-  const planSection = page.sections?.find((s) => s.id === "plans");
+  // 结账被后端 303 送回时（销售暂停 / 支付未接通 / 访客取消），给一句人话。
+  const [notice, setNotice] = useState("");
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get("checkout");
+    if (v === "unavailable") {
+      setNotice("结账暂时无法完成：站点销售暂未开启或支付尚未接通。你可以先用免费额度出一张，或稍后再来订阅。");
+    } else if (v === "cancelled") {
+      setNotice("已取消结账，未扣款。你的免费额度不受影响。");
+    }
+  }, []);
+
+  const renderSection = (s: CopySection) => {
+    if (s.id === "plans") return <PlansSection key={s.id} section={s} />;
+    if (s.id === "comparison") return <CompareSection key={s.id} section={s} />;
+    return <CopySectionView key={s.id} section={s} />;
+  };
+
   return (
     <Chrome config={config}>
       <main id="main">
-        <Section id="top" title={page.h1} level={1} lead={<Lead text={page.heroText} />}>
-          <p><ToolLink>先免费出 4 张草图</ToolLink></p>
+        <Section id="top" title={page.h1} level={1}>
+          {notice ? (
+            <p className="ss-notice" role="status">
+              {notice}
+            </p>
+          ) : null}
         </Section>
-        {planSection ? <PlanSection section={planSection} /> : null}
-        <CopySections sections={page.sections} skip={["plans", "faq"]} />
-        <Section id="faq" title={page.sections?.find((s) => s.id === "faq")?.title ?? "常见问题"} lead={<Lead text={page.sections?.find((s) => s.id === "faq")?.body} />}>
-          <Faq items={(page.faq ?? []).map((q, i) => ({ key: String(i), question: q.question ?? "", answer: q.answer ?? "" }))} />
-        </Section>
+        {(page.sections ?? []).map(renderSection)}
+        <FaqSection faq={page.faq} id="faq" title="常见问题" />
       </main>
     </Chrome>
   );

@@ -44,11 +44,11 @@
   --radius-control: var(--radius-control);
 }
 
-/* AI 纹身生成 参考 Tat Ink: the four sketches, two by two, downloads under each (TattooSketch). */
+/* AI 纹身生成 参考 Tat Ink: the four designs / cover-up sketches, two by two, downloads under each. */
 .ss-sketches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--flow-space, 12px); }
 .ss-sketch { margin: 0; }
 .ss-sketch img { display: block; width: 100%; height: auto; border-radius: 6px; }
-.ss-sketch figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-block-start: 6px; font-size: .875rem; }
+.ss-sketch figcaption { display: flex; justify-content: flex-start; align-items: center; gap: 8px; margin-block-start: 6px; font-size: .875rem; }
 .ss-progress progress { width: 100%; }
 /* Reading text stays at the body step: a card, a list item or a table cell never drops below it. */
 .ss-card, .ss-card :is(p, li), .ss-points li, .ss-scroll td, .ss-scroll th { font-size: var(--step-0, 1rem); }
@@ -61,9 +61,17 @@
 
 /* Section pages' h1 is a display heading, not body-adjacent text: the kit's step-5 display step. */
 .ss-section h1 { font-size: var(--step-5); }
-
 /* One tool surface: the root is the page's main object, the kit's frame sits inside it. */
 .ss-tool-root { display: block; }
+/* Band sections paint the light surface full-bleed: their ink follows the paper, not the page. */
+.ss-section.ss-band { color: var(--ink); --text: var(--ink); --secondary: var(--ink-quiet); }
+.ss-band a:not([class]) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.ss-band .ss-quiet-link { color: var(--ink); }
+.ss-band .ss-quiet-link:hover { color: var(--accent); }
+/* Tool input side: separate controls keep a visible vertical gap, edges never touch. */
+.ss-tool-input { display: grid; gap: var(--ss-related, 12px); align-content: start; min-width: 0; }
+/* The idea field spans the full row; style and placement pair beside each other under it. */
+.ss-field-span { grid-column: 1 / -1; }
 /* Questions: one style on every page, separated by space, no drawn rules. */
 .ss-faq, .ss-faq-list { display: grid; gap: var(--flow-space, 12px); }
 .ss-faq details, .ss-faq-item, .ss-faq summary { border: 0; outline: 0; background: none; box-shadow: none; }
@@ -71,23 +79,23 @@
 .ss-faq summary { cursor: pointer; font-weight: 600; font-size: 1.0625rem; padding-block: 6px; min-height: 44px; display: flex; align-items: center; }
 .ss-faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .ss-faq details[open] { background: var(--surface-alt); padding-inline: var(--pad, 12px); border-radius: var(--radius-panel, 12px); }
-/* Contact: the form and its labels on the page ground. */
-.ss-contact-form { background: var(--surface); color: var(--text); padding: var(--pad, 12px); border-radius: var(--radius-panel, 12px); }
-.ss-contact-form label { display: grid; gap: 6px; margin-block-end: var(--flow-space, 12px); color: var(--text); font-weight: 500; }
-.ss-contact-form input, .ss-contact-form textarea { color: var(--text); background: var(--background); min-height: 44px; padding: 10px 12px; }
-.ss-contact-form ::placeholder { color: var(--text-muted); }
-.ss-contact-form [data-shipsite-status]:empty { display: none; }
 
-/* Contact form: its fields sit on the page's own ground, so the ink follows the page ink. */
-.ss-contact .ss-field { color: var(--text); }
-.ss-contact .ss-field-label { color: var(--text); }
+/* Contact: the form is one light cold-white panel on the dark page ground, ink text inside. */
+.ss-form-panel { background: var(--paper); color: var(--ink); padding: 24px; border-radius: 16px; --text: var(--ink); --secondary: var(--ink-quiet); min-width: 0; }
+.ss-form-panel label { display: grid; gap: 6px; margin-block-end: var(--flow-space, 12px); color: var(--ink); font-weight: 500; }
+.ss-form-panel input, .ss-form-panel textarea { color: var(--ink); background: var(--surface-alt); border: 1.5px solid var(--field-edge); border-radius: var(--radius-ctl, 8px); min-height: 44px; padding: 10px 12px; font: inherit; width: 100%; }
+.ss-form-panel ::placeholder { color: var(--ink-quiet); }
+.ss-form-panel [data-shipsite-status]:empty { display: none; }
+.ss-form-panel button[type="submit"] { min-height: 48px; padding: 10px 18px; border: 0; border-radius: var(--radius-ctl, 8px); background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 500; cursor: pointer; }
+.ss-form-panel button[type="submit"]:hover { background: #B72256; }
+.ss-form-panel button[type="submit"]:active { background: #9C1B47; }
+
+/* Contact form: its fields sit on the light panel, so the ink follows the panel ink. */
+.ss-contact .ss-field { color: var(--ink); }
 
 /* Reading text is never under 16px: the kit's step-0 is 0.9rem on some pages. */
 :where(.ss-section, .ss-container, .ss-faq) :where(p, li, dd, dt) { font-size: max(1rem, 100%); line-height: 1.6; }
 
-/* The kit's CJK reading measure (36em) runs Chinese body copy at ~32 characters
-   a line, under the 45–75 design floor: this site reads in Simplified Chinese,
-   so its measure is 50em (~50 characters a line, inside the floor). */
 /* The kit declares --ss-measure on EVERY element with zero specificity
    (:where(:lang(zh)) matches through inherited lang), so an inherited value from
    html/body never reaches the elements that consume it: the override repeats per
@@ -131,3 +139,122 @@ html[lang^="zh"] :where(*) { --ss-measure: 50em; }
 .quota-track { display: block; }
 .quota-bar { display: block; block-size: 14px; min-inline-size: 6px; border-radius: 7px; background: var(--accent); }
 .quota-count { font-size: 0.9375rem; white-space: nowrap; }
+
+/* === 工具区（AI 设计生成、遮盖草图、上身预览共用） === */
+/* 下拉框 appearance:none 之后由本站画出箭头（更高的特异度压过模板的 background-image:none） */
+.ss-tool-root .ss-tool select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 22px) calc(50% + 2px), calc(100% - 16px) calc(50% + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* 运行状态：阶段一行 + 一条总进度条 + 已等秒数 */
+.ss-run { display: grid; gap: 8px; }
+.ss-run .ss-stage { margin: 0; font-weight: 600; color: var(--ink); }
+.ss-progress { block-size: 10px; border: 1px solid var(--field-edge); border-radius: 5px; background: var(--surface-alt); overflow: hidden; }
+.ss-progress-bar { display: block; block-size: 100%; background: var(--accent); transition: width 0.4s ease; }
+.ss-quiet { margin: 0; color: var(--ink-quiet); font-size: max(0.9375rem, 1em); }
+.ss-quota-line { margin: 8px 0 0; color: var(--ink-quiet); font-size: max(0.9375rem, 1em); }
+
+/* 错误：出现在触发它的控件旁，ink 文字 + 胭脂红左边线 */
+.ss-error-line { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--accent); border-radius: 4px; background: color-mix(in srgb, var(--accent) 8%, var(--surface-alt)); color: var(--ink); }
+
+/* 结果里的下载：安静的带下划线文字链接，可点区域 ≥32px */
+.ss-dl { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 2px; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.ss-dl:hover { color: var(--accent); }
+.ss-dl:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* 遮盖草图与上身预览的画布 */
+.ss-sketch canvas { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--surface-alt); }
+.ss-canvas-box { display: grid; gap: 8px; justify-items: start; }
+.ss-canvas-box canvas { display: block; max-inline-size: 100%; height: auto; border-radius: var(--radius-ctl, 8px); background: var(--surface-alt); border: 1px solid var(--field-edge); touch-action: none; cursor: grab; }
+.ss-canvas-box canvas:active { cursor: grabbing; }
+.ss-canvas-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* 结果区的主下载（合成预览）：实心主色，锚点与主按钮同形同态 */
+a.ss-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border: 0; border-radius: var(--radius-ctl); background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 500; text-decoration: none; transition: background 150ms ease; }
+a.ss-primary:hover { background: #B72256; }
+a.ss-primary:active { background: #9C1B47; }
+
+/* 稿纸相框：show-your-artist 的配图——10px 冷白纸边、右偏转 1.5 度、右下一段胭脂红刻线 */
+.ss-paper-frame { position: relative; display: block; max-inline-size: 320px; margin: var(--ss-group, 32px) auto 0; padding: 10px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 4px; transform: rotate(1.5deg); }
+.ss-paper-frame img { display: block; width: 100%; height: auto; }
+.ss-paper-frame::after { content: ""; position: absolute; inset-block-end: 6px; inset-inline-end: 12px; inline-size: 36px; block-size: 3px; background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .ss-paper-frame { transform: none; } }
+
+/* Paired columns: prose beside its aside (7/5), one column on small screens. */
+.ss-duo { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: start; }
+.ss-duo > * { min-width: 0; }
+.ss-duo-84 { grid-template-columns: 8fr 4fr; }
+.ss-aside-sticky { position: sticky; top: 24px; }
+.ss-style-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ss-style-card { position: relative; }
+.ss-style-card::after { content: ""; position: absolute; top: 10px; right: 10px; width: 16px; height: 16px; border-top: 2px solid rgba(194, 24, 91, 0.55); border-right: 2px solid rgba(194, 24, 91, 0.55); }
+.ss-style-card .ss-quiet-link { margin-top: 8px; }
+.ss-contact-aside { min-width: 0; display: grid; gap: 24px; }
+.ss-legal-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-m, 16px); }
+/* Phone drawer and dropdown menu sit on the light surface: scope their text to the light-paper inks. */
+.ss-header-drop, .ss-header-drawer { background: var(--paper); --text: var(--ink); --secondary: var(--ink-quiet); color: var(--ink); }
+.ss-header-drop a:hover, .ss-header-drawer a:hover { color: var(--accent); }
+.ss-plan { background: var(--paper); --text: var(--ink); --secondary: var(--ink-quiet); color: var(--ink); }
+.ss-plan :is(h1,h2,h3,h4) { color: var(--ink); }
+@media (max-width: 900px) { .ss-duo { grid-template-columns: 1fr; gap: 24px; } }
+
+/* Home drawing: style list as prose, try-on guide as a flat card, quota as a panel. */
+.ss-style-list { margin: 12px 0 0; padding: 0 0 0 1.25em; display: grid; gap: 10px; }
+.ss-style-list li { color: var(--text); min-width: 0; }
+.ss-guide-card { background: var(--paper); color: var(--ink); padding: 20px; border-radius: 12px; }
+.ss-guide-card h2 { margin: 0 0 8px; }
+.ss-panel { background: var(--paper); color: var(--ink); padding: 20px 24px; border-radius: 12px; }
+.ss-close-actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.ss-quiet-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; min-height: 24px; display: inline-flex; align-items: center; }
+.ss-quiet-link:hover { color: var(--accent); }
+
+/* === 定价页：四栏并排（免费、标准、专业、次数包），月付/年付切换在标题下 === */
+/* 档位是填充面（比页面底一档），不画 1px 描边；推荐档（标准）用胭脂红描边 + 冷白面板。 */
+.ss-price-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: var(--ss-group, 32px); }
+.ss-price-card { position: relative; display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: var(--radius, 14px); background: #1F232A; color: var(--text); }
+.ss-price-card--rec { background: var(--surface-alt); color: var(--ink); border: 2px solid var(--accent); }
+.ss-plan-head { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.125rem; }
+.ss-plan-head h3, h3.ss-plan-head { margin: 0; color: inherit; }
+.ss-chip { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #F7DFE9; color: #8F1D45; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.ss-price-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 0; }
+.ss-price-big { font-size: clamp(1.875rem, 2.2vw, 2.25rem); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.ss-price-unit { font-size: 0.5em; font-weight: 600; margin-left: 1px; }
+.ss-price-card :is(.ss-price-note, .ss-save-line) { margin: 0; font-size: 0.875rem; }
+.ss-price-card :is(.ss-price-note, .ss-save-line, .ss-price-was, .ss-plan-period p) { color: #A9B0BA; }
+.ss-price-card--rec :is(.ss-price-note, .ss-save-line, .ss-price-was, .ss-plan-period p) { color: #52565E; }
+.ss-price-was { font-variant-numeric: tabular-nums; }
+/* 档位按钮：同尺寸（52px 高）；实心主色只在推荐档，其余为描边次按钮。 */
+.ss-plan-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 18px; border-radius: var(--radius-ctl, 8px); font: inherit; font-weight: 500; text-align: center; text-decoration: none; }
+.ss-price-card a.ss-primary { margin-top: 4px; }
+.ss-cta-ghost { min-height: 52px; padding: 10px 18px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--field-edge); border-radius: var(--radius-ctl, 8px); background: transparent; color: var(--text); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; }
+.ss-cta-ghost:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.06); color: #FFFFFF; }
+.ss-cta-ghost:active { background: rgba(255, 255, 255, 0.12); }
+.ss-cta-ghost:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* 月付/年付切换：标题下的分段控件，选中即实心主色。 */
+.ss-billing { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--radius-ctl, 8px); background: #1F232A; }
+.ss-billing button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 5px; background: transparent; color: var(--text); font: inherit; font-weight: 500; cursor: pointer; }
+.ss-billing button:hover { background: rgba(255, 255, 255, 0.08); }
+.ss-billing button:active { background: rgba(255, 255, 255, 0.14); }
+.ss-billing button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.ss-billing button[aria-pressed="true"]:hover { background: #B72256; }
+/* 结账送回本页的人话状态行，与对比表的核对日期。 */
+.ss-notice { margin: 0; padding: 10px 14px; border-left: 3px solid var(--accent); border-radius: 4px; background: rgba(208, 45, 102, 0.1); color: var(--text); }
+.ss-table-note { margin: var(--space-2xs, 8px) 0 0; font-size: 0.875rem; color: #A9B0BA; }
+.ss-row-rec th, .ss-row-rec td { background: rgba(208, 45, 102, 0.12); }
+@media (max-width: 1200px) { .ss-price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .ss-price-grid { grid-template-columns: 1fr; }
+  .ss-billing { display: flex; }
+  .ss-billing button { flex: 1; }
+}
+
+/* Root grounds are compatible (dark page, dark raised surface): the kit overlays
+   that read --surface directly (Paywall cards, AccountArea menu) get a ground
+   their own --text clears. The deliberately light panels — the paper ground of
+   the design — carry their own --paper background and their ink text below. */
+.ss-price-card--rec, .ss-faq details[open], .ss-guide-card, .ss-panel { --text: var(--ink); --secondary: var(--ink-quiet); color: var(--ink); }
+.ss-price-card--rec :is(h1,h2,h3,h4), .ss-guide-card :is(h1,h2,h3,h4), .ss-panel :is(h1,h2,h3,h4) { color: var(--ink); }

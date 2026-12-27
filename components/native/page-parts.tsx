@@ -47,7 +47,7 @@ function CopyTable({ table }: { table: CopyTable }) {
           <tr key={i}>{(row.cells ?? []).map((cell, j) => (j === 0 ? <th key={j} scope="row">{inline(cell)}</th> : <td key={j}>{inline(cell)}</td>))}</tr>
         ))}
       </tbody>
-      {table.lastCheckedAt ? <tfoot><tr><td colSpan={columns.length || 1}>核对日期：{table.lastCheckedAt}</td></tr></tfoot> : null}
+      {table.lastCheckedAt ? <tfoot><tr><td colSpan={columns.length || 1}>核对日期：<time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time></td></tr></tfoot> : null}
     </table>
   );
 }
@@ -62,9 +62,17 @@ export function CopySectionView({ section, level = 2 }: { section: CopySection; 
       {section.image ? (
         <figure className="ss-figure">
           <picture>
-            <source type="image/avif" srcSet={`${section.image.src}.w480.avif 480w, ${section.image.src}.w960.avif 960w, ${section.image.src}.w1440.avif 1440w`} sizes="(max-width: 600px) 100vw, 720px" />
-            <source type="image/webp" srcSet={`${section.image.src}.w480.webp 480w, ${section.image.src}.w960.webp 960w, ${section.image.src}.w1440.webp 1440w`} sizes="(max-width: 600px) 100vw, 720px" />
-            <img src={`${section.image.src}.w960.webp`} alt={section.image.alt} width={section.image.width} height={section.image.height} loading="lazy" decoding="async" />
+            {(() => {
+              // Variants live under /images/derived/ as <stem>.w480.avif etc.
+              const stem = section.image.src.replace(/\.[a-z0-9]+$/i, "").replace("/images/", "/images/derived/");
+              return (
+                <>
+                  <source type="image/avif" srcSet={`${stem}.w480.avif 480w, ${stem}.w960.avif 960w, ${stem}.w1440.avif 1440w`} sizes="(max-width: 600px) 100vw, 720px" />
+                  <source type="image/webp" srcSet={`${stem}.w480.webp 480w, ${stem}.w960.webp 960w, ${stem}.w1440.webp 1440w`} sizes="(max-width: 600px) 100vw, 720px" />
+                </>
+              );
+            })()}
+            <img src={section.image.src} alt={section.image.alt} width={section.image.width} height={section.image.height} loading="lazy" decoding="async" />
           </picture>
           {section.image.caption ? <figcaption>{section.image.caption}</figcaption> : null}
         </figure>
