@@ -185,8 +185,17 @@ a.ss-primary:active { background: #9C1B47; }
 @media (prefers-reduced-motion: reduce) { .ss-paper-frame { transform: none; } }
 
 /* Paired columns: prose beside its aside (7/5), one column on small screens. */
-.ss-duo { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: start; }
+.ss-duo {
+  /* On the page's own lines: the duo spans feature..content, so its blocks share
+     the content edge the sections' containers use (Key Finder alignment, 2026-12). */
+  grid-column: feature-start / content-end;
+  display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: start;
+}
 .ss-duo > * { min-width: 0; }
+/* Sections nested in the duo must not redraw the kit's own lines: the container
+   fills the duo's cell instead of re-centering inside it. */
+.ss-duo > .ss-section { display: block; }
+.ss-duo > .ss-section > .ss-container { inline-size: auto; margin-inline: 0; min-inline-size: 0; }
 .ss-duo-84 { grid-template-columns: 8fr 4fr; }
 .ss-aside-sticky { position: sticky; top: 24px; }
 .ss-style-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

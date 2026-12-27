@@ -18,7 +18,7 @@ import type { NativeRouteProps } from "./registry";
 type Period = "month" | "year";
 
 // 站长的销售暂停中（publicSalesAllowed=false）：页面只按合同展示档位与价格，
-// 不渲染任何结账按钮；恢复售卖后在此加回带 data-shipsite-checkout 的结账链接。
+// 不渲染任何结账按钮；恢复售卖后按合同档位各加一条结账链接。
 
 function PeriodBlock({
   product,

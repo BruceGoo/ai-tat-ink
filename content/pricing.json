@@ -8,46 +8,6 @@
       "label": "用免费额度先试一张",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "订阅标准 · 月付",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "standard",
-      "provider": "stripe"
-    },
-    {
-      "label": "订阅标准 · 年付",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "standard_yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "订阅专业 · 月付",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "订阅专业 · 年付",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro_yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "购买次数包 · 60 次",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "credits_60",
-      "provider": "stripe"
     }
   ],
   "sections": [

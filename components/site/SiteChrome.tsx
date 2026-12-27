@@ -1,9 +1,8 @@
-// AI 纹身生成 参考 Tat Ink: the shared header and footer. The account area sits at the
-// header's right end after the nav links; the phone drawer carries the same links.
+// AI 纹身生成 参考 Tat Ink: the shared header and footer. The phone drawer carries
+// the same links; the site launches free-first, so the header shows no account area.
 "use client";
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "../Layout";
-import { AccountArea } from "../AccountArea";
 import type { NativeRouteProps } from "../native/registry";
 
 type Config = NativeRouteProps["config"];
@@ -18,7 +17,7 @@ export function SiteHeader({ config, currentPath: _currentPath }: { config: Conf
     const active = href === "/" ? current === "/" : current === href || current.startsWith(href + "/");
     return <a key={href} href={n.href} {...(active ? { "aria-current": "page" as const } : {})}>{n.label}</a>;
   });
-  return <Header brand={<Brand name={config.brandName} logo={config.brandLogo} />} links={links} menuLabel="菜单" actions={<AccountArea />} />;
+  return <Header brand={<Brand name={config.brandName} logo={config.brandLogo} />} links={links} menuLabel="菜单" />;
 }
 
 /** Every page of the site, in its groups, then the smallprint. */
