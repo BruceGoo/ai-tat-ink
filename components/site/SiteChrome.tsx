@@ -5,7 +5,7 @@ import { Brand, Footer, Header } from "../Layout";
 import type { NativeRouteProps } from "../native/registry";
 
 type Config = NativeRouteProps["config"];
-const SHORT: Record<string, string> = { "/refund/": "退款与退订", "/contact/": "联系我们", "/privacy/": "隐私政策", "/terms/": "服务条款", "/cookies/": "Cookie 政策", "/pricing/": "价格与套餐" };
+const SHORT: Record<string, string> = { "/refund/": "退款政策", "/contact/": "联系我们", "/privacy/": "隐私政策", "/terms/": "使用条款", "/cookies/": "Cookie 说明", "/pricing/": "价格与套餐", "/styles/": "纹身风格库", "/tattoo-font-generator/": "纹身字体生成器", "/try-tattoo/": "纹身上身预览" };
 
 /** One desktop row: the mark and its wordmark on the left, the plan's links grouped beside it. */
 export function SiteHeader({ config, currentPath: _currentPath }: { config: Config; currentPath?: string }) {

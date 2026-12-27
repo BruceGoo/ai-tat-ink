@@ -1,73 +1,44 @@
 {
-  "title": "AI 纹身生成 参考 Tat Ink｜Cookie 政策",
-  "description": "AI 纹身生成 参考 Tat Ink 的 Cookie 政策：本站只用保持登录与付费方案所需的必要 Cookie，不放广告 Cookie。",
-  "h1": "AI 纹身生成 参考 Tat Ink Cookie 政策",
-  "heroText": "本站只用少量必要 Cookie。你继续使用本站，即表示同意下面说明的用法。",
+  "title": "Cookie 说明｜AI 纹身生成 参考 Tat Ink",
+  "description": "说明本站使用哪些 Cookie：只使用维持登录与订阅状态所必需的 Cookie，不用于广告跟踪，以及如何在浏览器中控制它们。",
+  "h1": "Cookie 说明",
+  "heroText": "",
   "ctas": [
     {
-      "label": "查看价格与套餐",
-      "href": "/pricing/",
+      "label": "查看隐私政策",
+      "href": "/privacy/",
       "primary": true
-    },
-    {
-      "label": "联系站长",
-      "href": "/contact/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "what-we-use",
-      "title": "本站使用的 Cookie",
-      "body": "以下 Cookie 只用于让站点正常工作。",
-      "items": [
-        {
-          "title": "登录状态",
-          "body": "购买付费云端出图方案后，登录 Cookie 让服务器认出你的账户并按额度出图。"
-        },
-        {
-          "title": "记住选择",
-          "body": "记住你在本站做过的选择（例如价格页上的计费周期），下次打开时沿用。"
-        }
-      ]
+      "title": "我们使用哪些 Cookie",
+      "body": "本站只使用维持基本功能所必需的 Cookie。它们的作用是：在你用 Google 登录后，跨页面保持登录状态，让剩余生成次数和订阅权益正确显示。本站不使用广告 Cookie，也不会为了向你投放广告而跟踪你在其他网站的活动。"
     },
     {
-      "id": "what-we-dont-use",
-      "title": "本站不使用的 Cookie",
-      "body": "本站不投放广告。",
-      "items": [
-        {
-          "title": "本机出图不依赖 Cookie",
-          "body": "免费草图在你的设备上生成，首次下载的模型文件存放在浏览器缓存里，不注册也不会留下 Cookie。"
-        },
-        {
-          "title": "提示词与参考图",
-          "body": "这些内容不会被写进 Cookie；云端出图时它们发往服务器，处理方式见[隐私政策](/privacy/)。"
-        }
-      ]
+      "id": "control",
+      "title": "如何控制 Cookie",
+      "body": "你可以在浏览器的设置中随时清除或阻止 Cookie。需要注意：阻止必需 Cookie 后，登录状态无法保持，你可能需要每次访问都重新登录才能使用已登录的免费额度。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "我可以不接受 Cookie 吗？",
+      "answer": "可以。在浏览器设置里清除或阻止 Cookie 即可，匿名访客每日的免费生成不受影响；只是登录状态将无法保持。"
     },
     {
-      "id": "managing",
-      "title": "如何管理 Cookie",
-      "body": "你可以在浏览器设置里清除 Cookie，这只会让你退出登录，已购买的方案与额度仍在账户里。价格、取消与退款见[价格页](/pricing/)和[退款与退订说明](/refund/)。"
+      "question": "你们会把 Cookie 数据分享给别人吗？",
+      "answer": "本站的 Cookie 只用于保持你自己的登录与订阅状态，不用于广告目的，也不出售。更完整的说明见隐私政策。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "首页",
-        "item": "https://site.example/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Cookie 政策",
-        "item": "https://site.example/cookies/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie 说明",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI 纹身生成 参考 Tat Ink"
+    }
   }
 }
