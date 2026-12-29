@@ -172,6 +172,28 @@ export function publicHostRedirect(request, env) {
   return url.href;
 }
 
+// Retired routes: paths that were planned but never built as pages (growth
+// records strat-2026-12-29-78c213a6 and strat-2026-12-29-2802c70a). Crawlers
+// still hold the URLs, so a 404 throws their crawl value away; each answers
+// 301 to its live equivalent, on the request's own host, so the mapping
+// works on the preview, the dev Worker and production alike. A trailing
+// slash does not matter; the query string survives.
+const RETIRED_ROUTES = new Map([
+  ["/try-tattoo", "/"],
+  ["/tattoo-font-generator", "/"],
+]);
+
+export function retiredRouteRedirectFor(requestUrl) {
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  let path = url.pathname;
+  while (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+  const target = RETIRED_ROUTES.get(path.toLowerCase());
+  if (!target) return null;
+  url.pathname = target;
+  return url.toString();
+}
+
 // Keep only public content-addressed styles at the edge. Never substitute a
 // different version for a replay, or cache the HTML of a missing asset.
 async function retainedStyle(request, response, env, ctx) {
@@ -205,6 +227,8 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const retired = retiredRouteRedirectFor(request.url);
+    if (retired) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: retired, "Cache-Control": "public, max-age=3600" } });
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
