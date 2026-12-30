@@ -49,7 +49,7 @@ const safeName = (phrase: string) =>
 export default function HuatiziLettering({ strings }: { strings: Strings }) {
   const t = (k: string) => strings[k];
   const id = useId();
-  const [phrase, setPhrase] = useState<string>("");
+  const [phrase, setPhrase] = useState<string>(t("samplePhrase"));
   const [font, setFont] = useState<string>("serif");
   const [size, setSize] = useState("64");
   const [spacing, setSpacing] = useState("0");
@@ -90,7 +90,7 @@ export default function HuatiziLettering({ strings }: { strings: Strings }) {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
       setRendered({
-        phrase: phrase.trim().slice(0, 60),
+        phrase: phrase.trim(),
         stack,
         size: Math.min(200, Math.max(24, Number(size) || 64)),
         spacing: Math.min(100, Math.max(-20, Number(spacing) || 0)),
@@ -145,15 +145,13 @@ export default function HuatiziLettering({ strings }: { strings: Strings }) {
           data-tool-input="phrase"
           type="text"
           aria-required="true"
-          aria-describedby={phrase.trim().length > 60 ? `${id}-phrase-note` : undefined}
+          maxLength={60}
           value={phrase}
           placeholder={t("phrasePlaceholder")}
           onChange={(e) => { setPhrase(e.target.value); setFieldError(""); }}
         />
         {fieldError ? <p className="ss-field-error" role="alert">{fieldError}</p> : null}
-        {phrase.trim().length > 60 ? <p className="ss-hint" id={`${id}-phrase-note`}>{t("phraseTrimNote")}</p> : null}
       </Field>
-      <button type="button" className="ss-textlink" onClick={() => { setPhrase(t("samplePhrase")); setFieldError(""); }}>{t("fillSampleLabel")}</button>
       <Field label={t("fontLabel")} htmlFor={`${id}-font`}>
         <select id={`${id}-font`} name="font" data-tool-input="font" value={font} onChange={(e) => setFont(e.target.value)}>
           {FONTS.map((f) => (
@@ -172,7 +170,6 @@ export default function HuatiziLettering({ strings }: { strings: Strings }) {
       <PrimaryAction
         type="submit"
         data-tool-primary
-        aria-disabled={phrase.trim() ? undefined : true}
         className={phrase.trim() ? undefined : "ss-not-ready"}
       >
         {phrase.trim() ? t("letteringStart") : t("letteringNotReady")}
@@ -187,7 +184,7 @@ export default function HuatiziLettering({ strings }: { strings: Strings }) {
       className="ss-tool-root"
       data-tool-root
       data-capability="huatizi-lettering"
-      data-operation="huatizi-lettering"
+      data-operation="tool-spec"
       data-engine="canvas"
       data-mode="lettering"
       data-state={rootState}

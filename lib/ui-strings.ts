@@ -57,9 +57,6 @@ const primary = {
   download: "下载这张",
   downloadStencil: "下载线稿",
   needIdeaError: "先写下你的纹身想法",
-  ideaTrimNote: "想法很长：生成只使用前 600 字，其余仍留在你的输入框里。",
-  phraseTrimNote: "短语较长：渲染只使用前 60 字，其余仍留在你的输入框里。",
-  fillSampleLabel: "填入示例",
   // Simplified line-art fallback (no WebGPU adapter): honest, labeled as such.
   fallbackNotice: "这台设备没有本机出图需要的网页显卡（WebGPU），已切换到简化线稿模式：下面 4 张是按你的想法绘制的简化示意线稿（非模型出图），可以直接下载带给纹身师讨论。",
   fallbackStage: "简化线稿模式：正在画第 {n} / 4 张…",
