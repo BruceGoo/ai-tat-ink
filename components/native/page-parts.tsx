@@ -4,6 +4,7 @@ import { Cards, Closing, Faq, Points, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import home from "../../content/home.json";
+import imageManifest from "../../lib/image-manifest.json";
 
 // The copy's section shape, read from content/*.json (wider than PageContent's index signature).
 export type CopyItem = { id?: string; title?: string; body?: string; question?: string; answer?: string; text?: string; cells?: string[] };
@@ -11,7 +12,7 @@ export type CopyTable = { caption?: string; columns?: string[]; rows?: { cells?:
 export type CopySection = {
   id?: string; title?: string; lead?: string; body?: string; note?: string;
   items?: CopyItem[]; steps?: CopyItem[]; table?: CopyTable; plan?: string;
-  image?: { src: string; alt: string; caption?: string; width: number; height: number };
+  image?: { src: string; alt: string; caption?: string; credit?: string; sourceUrl?: string; width: number; height: number };
 };
 export type CopyPage = {
   title?: string; h1?: string; heroText?: string; description?: string;
@@ -52,6 +53,39 @@ function CopyTable({ table }: { table: CopyTable }) {
   );
 }
 
+type CopyImage = NonNullable<CopySection["image"]>;
+type ManifestEntry = { variants?: { src: string; width: number; format: string }[] };
+
+/** The picture a section names: srcSet from lib/image-manifest.json (scripts/optimize-images.mjs writes
+ *  variants under /images/derived/), falling back to the original src when no variant exists. */
+function CopyFigure({ image }: { image: CopyImage }) {
+  const entry = (imageManifest as Record<string, ManifestEntry>)[image.src];
+  const byFormat = (format: string) =>
+    (entry?.variants ?? []).filter((v) => v.format === format).map((v) => `${v.src} ${v.width}w`).join(", ");
+  const avif = byFormat("avif");
+  const webp = byFormat("webp");
+  const fallback = entry?.variants?.find((v) => v.format === "webp")?.src ?? image.src;
+  return (
+    <figure className="ss-figure">
+      <picture>
+        {avif ? <source type="image/avif" srcSet={avif} sizes="(max-width: 600px) 100vw, 720px" /> : null}
+        {webp ? <source type="image/webp" srcSet={webp} sizes="(max-width: 600px) 100vw, 720px" /> : null}
+        <img src={fallback} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+      </picture>
+      {image.caption || image.credit ? (
+        <figcaption>
+          {image.caption ? <span>{image.caption}</span> : null}
+          {image.sourceUrl ? (
+            <> 图源：<a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">{image.credit ?? image.sourceUrl}</a></>
+          ) : image.credit ? (
+            <> 图源：{image.credit}</>
+          ) : null}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 /** One copy section in its own order: prose, a table, step list or item cards. */
 export function CopySectionView({ section, level = 2 }: { section: CopySection; level?: 2 | 3 }) {
   const title = section.title ?? section.lead;
@@ -59,16 +93,7 @@ export function CopySectionView({ section, level = 2 }: { section: CopySection; 
     <Section id={section.id} title={title} level={level}>
       <Copy text={section.body} />
       {section.table ? <CopyTable table={section.table} /> : null}
-      {section.image ? (
-        <figure className="ss-figure">
-          <picture>
-            <source type="image/avif" srcSet={`${section.image.src}.w480.avif 480w, ${section.image.src}.w960.avif 960w, ${section.image.src}.w1440.avif 1440w`} sizes="(max-width: 600px) 100vw, 720px" />
-            <source type="image/webp" srcSet={`${section.image.src}.w480.webp 480w, ${section.image.src}.w960.webp 960w, ${section.image.src}.w1440.webp 1440w`} sizes="(max-width: 600px) 100vw, 720px" />
-            <img src={`${section.image.src}.w960.webp`} alt={section.image.alt} width={section.image.width} height={section.image.height} loading="lazy" decoding="async" />
-          </picture>
-          {section.image.caption ? <figcaption>{section.image.caption}</figcaption> : null}
-        </figure>
-      ) : null}
+      {section.image ? <CopyFigure image={section.image} /> : null}
       {section.steps?.length ? (
         <Points ordered items={section.steps.map((s) => ({ title: s.title, text: s.body ?? s.text }))} />
       ) : null}

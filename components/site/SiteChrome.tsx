@@ -1,15 +1,12 @@
-// AI 纹身生成 参考 Tat Ink: the shared header and footer. The product has accounts
-// (Google sign-in), so the header's right end is the account area.
+// AI 纹身生成 参考 Tat Ink: the shared header and footer. The site launches free
+// first (no sign-in, nothing to buy), so the header's right end is just the menu.
 "use client";
 import { usePathname } from "next/navigation";
-import { AccountArea } from "../AccountArea";
 import { Brand, Footer, Header } from "../Layout";
 import type { NativeRouteProps } from "../native/registry";
 
 type Config = NativeRouteProps["config"];
 const SHORT: Record<string, string> = { "/refund/": "退款与退订", "/contact/": "联系我们", "/privacy/": "隐私政策", "/terms/": "服务条款", "/cookies/": "Cookie 政策", "/pricing/": "价格与套餐" };
-// The pricing contract's tier names, for the account area's plan line.
-const PLAN_NAMES: Record<string, string> = { free: "免费版", pro: "进阶版", pro_yearly: "进阶版（年付）", expert: "专业版", expert_yearly: "专业版（年付）", pass7: "7 日畅用卡" };
 
 /** One desktop row: the mark and its wordmark on the left, the plan's links grouped beside it. */
 export function SiteHeader({ config, currentPath: _currentPath }: { config: Config; currentPath?: string }) {
@@ -20,25 +17,10 @@ export function SiteHeader({ config, currentPath: _currentPath }: { config: Conf
     const active = href === "/" ? current === "/" : current === href || current.startsWith(href + "/");
     return <a key={href} href={n.href} {...(active ? { "aria-current": "page" as const } : {})}>{n.label}</a>;
   });
-  // One account area per width, at the row's right end; the kit's phone drawer
-  // keeps its own links column, so the control stays beside it at every width.
-  const account = config.runtimeRequirements?.requiresAuth ? (
-    <AccountArea
-      pricingHref="/pricing/"
-      planName={(id) => PLAN_NAMES[id] ?? id}
-      labels={{
-        signIn: "登录",
-        comingSoon: "登录功能即将上线",
-        signOut: "退出登录",
-        manage: "管理订阅",
-        upgrade: "升级",
-        account: "账号",
-        plan: (name) => `套餐：${name}`,
-        close: "关闭",
-      }}
-    />
-  ) : null;
-  return <Header brand={<Brand name={config.brandName} logo={config.brandLogo} />} links={links} actions={account} menuLabel="菜单" />;
+  // Free-first launch: no sign-in and nothing to buy, so the row's right end
+  // carries no account area. When the site starts selling, render the kit's
+  // <AccountArea /> here (layout="list" in the phone drawer), one per width.
+  return <Header brand={<Brand name={config.brandName} logo={config.brandLogo} />} links={links} actions={null} menuLabel="菜单" />;
 }
 
 /** Every page of the site, in its groups, then the smallprint. */

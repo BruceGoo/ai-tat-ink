@@ -8,53 +8,13 @@
       "label": "免费生成 4 张草图",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "订阅进阶版",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "订阅进阶版（年付）",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro_yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "订阅专业版",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "expert",
-      "provider": "stripe"
-    },
-    {
-      "label": "订阅专业版（年付）",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "expert_yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "购买 7 日畅用卡",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pass7",
-      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "方案卡片",
-      "body": "每种方案付什么、得到什么，都在下面的卡片里；结算货币为美元，支付由 Stripe 处理。账单上有疑问也可以[联系我们](/contact/)。",
+      "body": "每种方案付什么、得到什么，都在下面的卡片里。本站现在免费开放出图：付费方案即将开放购买，开放后按卡片上的价格结算，货币为美元。账单上有疑问也可以[联系我们](/contact/)。",
       "items": [
         {
           "title": "免费版",

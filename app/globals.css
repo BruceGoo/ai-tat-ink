@@ -109,6 +109,9 @@ html[lang^="zh"] :where(*) { --ss-measure: 50em; }
 /* 主按钮（primary button）未就绪（not-ready / disabled）：同色同形，只降对比，按下即指向空输入 */
 .ss-primary.ss-not-ready{opacity:.55;cursor:pointer;outline:1.5px solid var(--accent);outline-offset:0}
 .ss-primary.ss-not-ready:hover{opacity:.75}
+.ss-textlink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:24px}
+.ss-textlink:hover{color:var(--accent)}
+.ss-textlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* 稿纸工具面板（light paper panel）里的次要按钮：继承墨色，别用暗地的浅字。
    ss-tool scoped so the dark-ground secondary keeps the recipe's colours. */
@@ -158,6 +161,9 @@ html[lang^="zh"] :where(*) { --ss-measure: 50em; }
 .ss-body > .ss-flow > .ss-figure > picture { display: block; }
 .ss-body > .ss-flow > .ss-figure > picture > img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius, 12px); }
 .ss-body > .ss-flow > .ss-figure > figcaption { margin-top: var(--space-2xs, 8px); font-size: max(0.875rem, 1em); color: color-mix(in srgb, currentColor 70%, transparent); }
+
+/* 付费卡片里的“暂不可购买”行：页面地上的小字，左对齐，无边框无盒。 */
+.ss-plan-soon { display: block; margin-block-start: 8px; font-size: max(0.875rem, 1em); color: var(--muted); }
 
 /* Pricing cards: one plan a row (the kit's auto-fit squeezes four cards to
    ~199px, 12 characters a line), and the terms column capped so its lines

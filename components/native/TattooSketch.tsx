@@ -85,7 +85,7 @@ function download(url: string, name: string): void {
 export default function TattooSketch({ strings, variant = "home" }: { strings: Strings; variant?: "home" | "cover-up" }) {
   const t = (k: string): string => strings[k] ?? k;
   const id = useId();
-  const [idea, setIdea] = useState<string>(t("sampleIdea"));
+  const [idea, setIdea] = useState<string>("");
   const [style, setStyle] = useState("ink");
   const [placement, setPlacement] = useState("forearm");
   const [stage, setStage] = useState<Stage>("idle");
@@ -121,10 +121,14 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
     if (p.stage === "weights") setStage("downloading");
   }, []);
 
+  // Generation reads at most the first 600 characters — an honest, stated bound
+  // (the note under the field says so). The visitor's full text stays untouched.
+  const usedIdea = idea.trim().slice(0, 600);
+
   const promptFor = (n: number): string => {
     const s = SKETCH_STYLES.find((x) => x.id === style)?.en ?? "";
     const place = PLACEMENTS.find((x) => x.id === placement)?.id ?? "";
-    return `tattoo design on white background, ${idea.trim()}, ${s}, ${place} placement, ${VARIANTS[n]}`.replace(/\s+/g, " ").trim();
+    return `tattoo design on white background, ${usedIdea}, ${s}, ${place} placement, ${VARIANTS[n]}`.replace(/\s+/g, " ").trim();
   };
 
   // The honest fallback: no WebGPU here, so the simplified line-art mode draws the four
@@ -141,14 +145,14 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
       setProgress({ stage: "run", label: t("fallbackStage").replace("{n}", String(n)), percent: Math.round(((n - 1) / COUNT) * 100) });
       await new Promise((r) => setTimeout(r, 160));
       signal.throwIfAborted();
-      const url = renderFallbackSketch({ idea: idea.trim(), style, placement, variant: n, label: t("fallbackSheetLabel").replace("{n}", String(n)) });
+      const url = renderFallbackSketch({ idea: usedIdea, style, placement, variant: n, label: t("fallbackSheetLabel").replace("{n}", String(n)) });
       const stencil = await toStencil(url).catch(() => url);
       out.push({ id: n, url, stencil, prompt: "" });
       kept.current = out.length;
       setSketches([...out]);
       setProgress({ stage: "run", label: t("fallbackStage").replace("{n}", String(n)), percent: Math.round((n / COUNT) * 100) });
     }
-  }, [idea, style, placement, strings]);
+  }, [usedIdea, style, placement, strings]);
 
   async function run(e: FormEvent) {
     e.preventDefault();
@@ -257,12 +261,16 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
           data-tool-input="idea"
           rows={3}
           aria-required="true"
-          maxLength={300}
+          aria-describedby={idea.trim().length > 600 ? `${id}-idea-note` : undefined}
           placeholder={variant === "cover-up" ? t("ideaPlaceholderCover") : t("ideaPlaceholder")}
           value={idea}
           onChange={(e) => { setIdea(e.target.value); if (fieldError) setFieldError(""); }}
         />
         {fieldError ? <p className="ss-field-error" role="alert">{fieldError}</p> : null}
+        {idea.trim().length > 600 ? <p className="ss-hint" id={`${id}-idea-note`}>{t("ideaTrimNote")}</p> : null}
+        {variant !== "cover-up" ? (
+          <button type="button" className="ss-textlink" onClick={() => fillSample(t("sampleIdea"))}>{t("fillSampleLabel")}</button>
+        ) : null}
       </Field>
       <Fields columns={2}>
         <Field label={t("styleLabel")} htmlFor={`${id}-style`}>
@@ -279,6 +287,7 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
       <PrimaryAction
         type="submit"
         data-tool-primary
+        aria-disabled={idea.trim() ? undefined : true}
         className={idea.trim() ? undefined : "ss-not-ready"}
       >
         {busy ? t("busy") : idea.trim() ? t("start") : t("startNotReady")}
@@ -310,8 +319,9 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
             {sketches.map((s) => (
               <figure className="ss-sketch" key={s.id}>
                 <img
+                  data-sketch={s.id}
                   src={view === "stencil" ? s.stencil : s.url}
-                  alt={`${t("sketchAlt").replace("{n}", String(s.id)).replace("{idea}", idea.trim())} · ${view === "stencil" ? t("viewStencil") : t("viewSketch")}`}
+                  alt={`${t("sketchAlt").replace("{n}", String(s.id)).replace("{idea}", idea.trim().slice(0, 60))} · ${view === "stencil" ? t("viewStencil") : t("viewSketch")}`}
                   width={512}
                   height={512}
                   loading="lazy"
@@ -341,7 +351,7 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
       className="ss-tool-root"
       data-tool-root
       data-capability="four-sketches"
-      data-operation="tool-spec"
+      data-operation="four-sketches"
       data-mode="pattern"
       data-surface={variant}
       data-engine={engineKind ?? undefined}

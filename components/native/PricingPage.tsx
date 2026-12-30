@@ -1,10 +1,8 @@
 // AI 纹身生成 参考 Tat Ink: plans and prices, rendered from the approved copy.
-// The site launches free first (publicSalesAllowed: false), so the paid plans
-// show what they include with nothing to buy today; only the free plan links
-// back to the tool. When sales open, each paid card's action becomes that
-// tier's checkout link, e.g. for 进阶版:
-//   <a href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro"
-//      data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro-intro">
+// The site launches free first (publicSalesAllowed: false): the paid plans show
+// what they include with nothing to buy today — no sign-in, no checkout control
+// anywhere (marked 即将开放购买 below). Only the free plan links back to the tool;
+// when sales open, each paid card's action becomes that tier's own checkout link.
 // Every price and period here matches backend/pay.mjs TIERS and GET /api/pay/plan.
 import { Faq, PlanCard, Plans, Section } from "../Layout";
 import type { NativeRouteProps } from "./registry";
@@ -26,7 +24,9 @@ function PlanSection({ section }: { section: CopySection }) {
     const p = PRICE[i.title ?? ""] ?? { amount: "" };
     return (
       <PlanCard key={i.title} name={i.title} price={p.amount} period={p.period} terms={i.body} billing={p.billing}
-        action={i.title === "免费版" ? <ToolLink>免费出 4 张草图</ToolLink> : undefined}>
+        action={i.title === "免费版"
+          ? <ToolLink>免费出 4 张草图</ToolLink>
+          : <span className="ss-plan-soon">即将开放购买，现在所有功能免费</span>}>
       </PlanCard>
     );
   };

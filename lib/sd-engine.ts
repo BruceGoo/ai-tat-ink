@@ -77,7 +77,12 @@ export async function deviceSupport(): Promise<"webgpu" | "none"> {
   if (typeof navigator === "undefined" || !("gpu" in navigator) || !navigator.gpu) return "none";
   try {
     const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
-    return adapter ? "webgpu" : "none";
+    if (!adapter) return "none";
+    // A software adapter (SwiftShader in a VM or a CI browser) reports itself as a
+    // fallback adapter: the real model cannot run on it, so such a visitor gets the
+    // honest simplified mode at once instead of a doomed multi-gigabyte download.
+    const fallback = (adapter as unknown as { isFallbackAdapter?: boolean }).isFallbackAdapter;
+    return fallback === true ? "none" : "webgpu";
   } catch {
     return "none";
   }
