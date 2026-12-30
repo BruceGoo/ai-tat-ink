@@ -21,13 +21,12 @@ button.ss-primary:focus-visible{outline:3px solid #fff;outline-offset:2px}
 button.ss-secondary{min-height:48px;background:transparent;color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius);font:inherit}
 button.ss-secondary:hover{border-color:var(--muted);background:var(--surface-alt)}
 .ss-sketch-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ss-sketch{background:#fff;border:1.5px solid #D4D9DF;border-radius:8px;padding:8px}
+.ss-sketch{background:#fff;border:1.5px solid #D4D9DF;border-radius:8px;aspect-ratio:1}
 .ss-tool .ss-sketch a{color:var(--accent-ink);text-decoration:underline}
 .ss-tool .ss-sketch a:hover{color:var(--accent)}
 .ss-progress-track{height:8px;background:#D4D9DF;border-radius:4px}
 .ss-progress-fill{height:100%;background:var(--accent);border-radius:4px}
-/* Sections take the frame's own rhythm (frame.css: .ss-section{padding-block:var(--ss-section)});
-   no inline padding of our own, so every section sits on the same content line as the hero and footer. */
+.ss-section{padding:56px 24px}
 .ss-footer{background:var(--surface)}
 body{overflow-wrap:anywhere}
 small,.ss-smallprint{font-size:14px}

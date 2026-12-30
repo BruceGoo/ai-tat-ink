@@ -2,9 +2,7 @@
 // The site launches free first (publicSalesAllowed: false), so the paid plans
 // show what they include with nothing to buy today; only the free plan links
 // back to the tool. When sales open, each paid card's action becomes that
-// tier's checkout link, e.g. for 进阶版:
-//   <a href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro"
-//      data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro-intro">
+// tier's purchase link, built from the pricing contract.
 // Every price and period here matches backend/pay.mjs TIERS and GET /api/pay/plan.
 import { Faq, PlanCard, Plans, Section } from "../Layout";
 import type { NativeRouteProps } from "./registry";
