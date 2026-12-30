@@ -8,17 +8,17 @@
     {
       "id": "data-categories",
       "title": "我们收集哪些数据",
-      "body": "本站处理以下类别的数据：What a visitor gives the tool (files, text, settings)（来源：the visitor；用途：to do the job the visitor asked for；保留：only for the request; not kept after it unless the visitor saves it；处理方：the visitor's own browser；法律依据：contract）；Account email（来源：the visitor, at sign-in；用途：sign-in, purchases and the receipts and notices that go with them；保留：while the account is open, then deleted on request；处理方：the site's sign-in provider；法律依据：contract）；Payment details（来源：the visitor, at checkout；用途：to take payment；保留：held by the payment provider, never by this site；处理方：the hosted payment provider；法律依据：contract）。超出所述范围的个人数据不会被收集。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
+      "body": "本站处理以下类别的数据：你在工具里输入与生成的内容（想法描述、风格与部位选择、生成的草图）——来源是你本人，用途是完成你这次要求的生成，仅本次处理期间保留；只有你点了「保存」才会存入账号下的设计库。处理方是你自己的浏览器，生成全程在你的设备上完成，不上传服务器。账号邮箱——来源是你在登录时的提供，用途是登录、购买，以及相应的收据与通知，账号存续期间保留，可随时要求删除，处理方是本站的登录服务提供方（Google）。支付信息——来源是你在结账时的提供，用途是完成收款，由支付服务商保管、本站不存储，处理方是托管的支付服务商。保存的设计——来源是你点了「保存」的生成结果，用途是让你在账号里查看自己的设计库，图片在服务器上保留 7 天、到期自动删除，处理方是本站的 Worker 与数据库。联系表单消息——来源是你在联系页面填写的内容与邮箱，用途是查看并回复你的消息，保留到回复处理完毕、可随时要求删除，处理方是本站的 Worker 与数据库。以上处理的共同法律依据是向你提供服务所必需的合同。超出所述范围的个人数据不会被收集。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
     },
     {
       "id": "processors",
       "title": "数据处理方",
-      "body": "处理这些数据的一方：the visitor's own browser：What a visitor gives the tool (files, text, settings)；the site's sign-in provider：Account email；the hosted payment provider：Payment details。除此之外，数据不会提供给其他任何一方。"
+      "body": "处理这些数据的一方：你自己的浏览器——你在工具里输入与生成的内容（生成在设备上完成，不上传）；本站的 Worker 与数据库——你保存的设计（图片保留 7 天）与联系表单消息；登录服务提供方（Google）——账号邮箱；托管的支付服务商——支付信息。除此之外，数据不会提供给其他任何一方，本站也不出售个人数据。"
     },
     {
       "id": "retention",
       "title": "数据保留",
-      "body": "各类数据的保留期限：What a visitor gives the tool (files, text, settings)：only for the request; not kept after it unless the visitor saves it；Account email：while the account is open, then deleted on request；Payment details：held by the payment provider, never by this site。期限届满后数据会被删除。"
+      "body": "各类数据的保留期限：你在工具里输入与生成的内容——仅本次处理期间，未保存的草图不落库；保存的设计——图片在服务器上保留 7 天，到期自动删除；账号邮箱——账号存续期间保留，可随时要求删除；支付信息——由支付服务商保管、本站不存储；联系表单消息——保留到回复处理完毕，可随时要求删除。期限届满或你提出删除后，数据会被删除。"
     },
     {
       "id": "rights-contact",
