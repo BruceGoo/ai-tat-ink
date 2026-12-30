@@ -22,6 +22,7 @@ _(none yet)_
 - 2026-12-22 · 免费出图的验收样例要求 8 秒内出 4 张图，但规格同时要求在访客设备上用开源模型（sd-turbo）出图，且首次先下载模型：模型本身体积以 GB 计，没有 WebGPU 的浏览器（WebKit、多数手机）跑不动，真实路径不可能在 8 秒内完成。 — why: 2026-12-22 这一轮核对：sd-turbo 权重约 5 GB（ONNX 版约 2 GB 以上），样例 four-sketches / download-one 的 timeoutMs 为 8000。已向计划方上报，等执行方式或超时改定后再建工具，不要做只为样例走的假分支。 (from run_91a2190c-b19)
 
 ## Lessons
+- 2026-12-30 · 设计契约必须自带 components 规范段并写「Primary button」「Secondary button」英文词，否则 components 检查不通过；稿纸工具卡静止态不带 box-shadow、页眉页脚不画 1px 分隔线、未就绪主按钮要加 1.5px 胭脂红描边保 3:1。 — why: 本轮 check_design 与渲染测量各拦一次：components 缺项、design-tell:shadow、hairline、controls:contrast。 (from run_dd4d0e1e-011-design)
 - 2026-12-22 · finish 之前必须先把稿子并排参照板与竞品工具做一次完整审阅并写 self_review，且任务清单全部勾掉，否则会被拒。 — why: 第二次 finish 被拒两次：一次因清单未勾，一次因缺少并排审阅。 (from run_799d14e9-103-design)
 - 2026-12-22 · 本站调色弃用「米白稿纸 + 赭红/朱砂强调」，改用墨黑 #17191D、冷白稿纸 #E9ECEF、胭脂红 #C2185B：前者会被判成通用外观（米色加陶土色）。 — why: 第二次渲染测量报 palette-claude；换色后通过。 (from run_799d14e9-103-design)
 - 2026-12-22 · check_design 的 components 检查要同时出现中文控件名和括注英文（主按钮（primary button）、次要按钮（secondary button）、未就绪（not-ready / disabled）、上传区（upload area / dropzone）、文本输入（text input）、下拉框（select / dropdown）、滑块（slider）），只写中文名不通过。 — why: 本轮三次提交：只写中文控件名与状态仍报未指定控件，加上括注英文后通过。 (from run_799d14e9-103-design)

@@ -1,7 +1,13 @@
 {
   "available": [
     "/images/artist-sketching-stencil.png",
-    "/images/vision-manifest.json"
+    "/images/vision-manifest.json",
+    "/images/entities/plan-price.svg",
+    "/images/entities/plan-batch-count.svg",
+    "/images/entities/plan-export-px.svg",
+    "/images/entities/plan-download-format.svg",
+    "/images/entities/plan-commercial-license.svg",
+    "/images/entities/plan-intro-offer.svg"
   ],
   "missing": []
 }

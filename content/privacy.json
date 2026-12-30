@@ -1,54 +1,40 @@
 {
-  "title": "AI纹身生成 隐私政策｜AI 纹身生成 参考 Tat Ink",
-  "description": "AI 纹身生成 隐私政策：本机出图时你的想法不上传；云端出图会把输入发到本站服务器；表单留言存在本站后台；可随时申请删除。",
+  "title": "隐私政策 — AI 纹身生成 参考 Tat Ink",
+  "description": "AI 纹身生成 参考 Tat Ink 的隐私政策：数据实践、承诺与联系方式。",
   "h1": "隐私政策",
-  "heroText": "本站由站长个人独立运营，不出售访客数据。这个站点有两条出图路径，它们传出去的东西不一样：本机出图时，你输入的纹身想法留在你的设备上；云端出图时，输入会发到本站的服务器。",
-  "ctas": [
-    {
-      "label": "回首页用本机出图",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "本页说明 AI 纹身生成 参考 Tat Ink 的隐私政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
+  "ctas": [],
   "sections": [
     {
-      "id": "on-device",
-      "title": "本机出图",
-      "body": "首页的免费工具在你的设备上完成出图，纹身想法、所选风格和部位都不会上传，本站后台收不到这些内容。首次使用会从本站下载出图模型，之后的访问可能用到浏览器缓存，那也只存在你的设备上。"
+      "id": "data-categories",
+      "title": "我们收集哪些数据",
+      "body": "本站处理以下类别的数据：What a visitor gives the tool (files, text, settings)（来源：the visitor；用途：to do the job the visitor asked for；保留：only for the request; not kept after it unless the visitor saves it；处理方：the visitor's own browser；法律依据：contract）；Account email（来源：the visitor, at sign-in；用途：sign-in, purchases and the receipts and notices that go with them；保留：while the account is open, then deleted on request；处理方：the site's sign-in provider；法律依据：contract）；Payment details（来源：the visitor, at checkout；用途：to take payment；保留：held by the payment provider, never by this site；处理方：the hosted payment provider；法律依据：contract）。超出所述范围的个人数据不会被收集。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
     },
     {
-      "id": "account-purchase",
-      "title": "账户、云端出图与付款",
-      "body": "只有买了付费档才会有账户。",
-      "items": [
-        {
-          "title": "云端出图",
-          "body": "你输入的想法、风格和部位会发到本站服务器，用来生成图片并计入你的额度。"
-        },
-        {
-          "title": "登录",
-          "body": "用 Google 账号登录时，本站保存你的邮箱和昵称，用来识别订单。"
-        },
-        {
-          "title": "付款",
-          "body": "卡号由支付服务商处理并保存，本站只收到付款是否成功的通知和订单号。"
-        }
-      ]
+      "id": "processors",
+      "title": "数据处理方",
+      "body": "处理这些数据的一方：the visitor's own browser：What a visitor gives the tool (files, text, settings)；the site's sign-in provider：Account email；the hosted payment provider：Payment details。除此之外，数据不会提供给其他任何一方。"
     },
     {
-      "id": "messages",
-      "title": "表单留言",
-      "body": "你通过[联系我们](/contact/)写的信存在本站后台，只用来回复你，不用于营销。"
+      "id": "retention",
+      "title": "数据保留",
+      "body": "各类数据的保留期限：What a visitor gives the tool (files, text, settings)：only for the request; not kept after it unless the visitor saves it；Account email：while the account is open, then deleted on request；Payment details：held by the payment provider, never by this site。期限届满后数据会被删除。"
     },
     {
-      "id": "cookies-rights",
-      "title": "Cookie 与你的权利",
-      "body": "本站使用的 Cookie 列在 [Cookie 说明](/cookies/)里。你可以随时通过联系表单要求查看或删除本站保存的你的数据，删除账户不影响你按[退款与退订说明](/refund/)应得的退款；服务的完整规则见[服务条款](/terms/)。"
+      "id": "rights-contact",
+      "title": "你的权利",
+      "body": "你有权了解、更正或要求删除与你相关的数据。通过本站页面提供的联系渠道提出请求，运营者会在合理时限内回应。"
     },
     {
-      "id": "your-files",
-      "title": "你的文件",
-      "body": "通过云端处理的文件会上传到本站运营者自己的存储中。上传时开关默认打开：打开时，文件最多保留 7 天，仅用于测试和改进本工具的质量，不会提供给任何其他方，到期后自动删除并核实已删除；关闭时，文件在处理完成后立即删除。在你设备上运行的处理不会上传任何文件。本站只匿名记录每次处理的概况（如时长、格式、是否成功），不记录文件内容或文件名。"
+      "id": "non-affiliation",
+      "title": "非官方声明",
+      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "隐私政策",
+    "dateModified": "2026-12-30"
+  }
 }

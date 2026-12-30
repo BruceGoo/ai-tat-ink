@@ -1,73 +1,71 @@
 {
-  "title": "AI 纹身生成 参考 Tat Ink｜Cookie 政策",
-  "description": "AI 纹身生成 参考 Tat Ink 的 Cookie 政策：本站只用保持登录与付费方案所需的必要 Cookie，不放广告 Cookie。",
-  "h1": "AI 纹身生成 参考 Tat Ink Cookie 政策",
-  "heroText": "本站只用少量必要 Cookie。你继续使用本站，即表示同意下面说明的用法。",
+  "title": "Cookie 说明｜AI 纹身生成 参考 Tat Ink",
+  "description": "本站 Cookie 与本地存储说明：纹身生成在你设备上完成，不上传图片；记录哪些数据、如何清除，以及隐私政策入口。",
+  "h1": "Cookie 说明",
+  "heroText": "",
   "ctas": [
     {
-      "label": "查看价格与套餐",
-      "href": "/pricing/",
+      "label": "查看隐私政策",
+      "href": "/privacy/",
       "primary": true
     },
     {
-      "label": "联系站长",
+      "label": "联系我们",
       "href": "/contact/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-we-use",
-      "title": "本站使用的 Cookie",
-      "body": "以下 Cookie 只用于让站点正常工作。",
+      "id": "how-site-handles-data",
+      "title": "生成过程不经过服务器",
+      "body": "无论你生成简约线条纹身还是黑灰写实纹身，设计图都在你的设备上由浏览器内的模型算出，输入的想法与生成的草图不会上传到本站或第三方。因此本站不需要 Cookie 来记录你画了什么。",
       "items": [
         {
-          "title": "登录状态",
-          "body": "购买付费云端出图方案后，登录 Cookie 让服务器认出你的账户并按额度出图。"
+          "title": "不上传图片",
+          "body": "你输入的描述文字和生成的纹身图案只存在于当前页面，关闭页面后自动消失，站点服务器不保留副本。"
         },
         {
-          "title": "记住选择",
-          "body": "记住你在本站做过的选择（例如价格页上的计费周期），下次打开时沿用。"
+          "title": "无需登录",
+          "body": "使用免费生成功能不需要注册或登录，也就没有账号会话 Cookie。"
         }
       ]
     },
     {
-      "id": "what-we-dont-use",
-      "title": "本站不使用的 Cookie",
-      "body": "本站不投放广告。",
+      "id": "what-we-store",
+      "title": "本站会保留什么",
+      "body": "本站页面可能使用浏览器本地存储记住少量偏好，例如你上次选择的风格或花体字字体，方便下次打开时保持一致。这些数据只存在你自己的设备上，可随时清除。",
       "items": [
         {
-          "title": "本机出图不依赖 Cookie",
-          "body": "免费草图在你的设备上生成，首次下载的模型文件存放在浏览器缓存里，不注册也不会留下 Cookie。"
-        },
-        {
-          "title": "提示词与参考图",
-          "body": "这些内容不会被写进 Cookie；云端出图时它们发往服务器，处理方式见[隐私政策](/privacy/)。"
+          "title": "如何清除",
+          "body": "在浏览器设置里清除本站点的网站数据即可全部删除；清除后生成功能仍可正常使用，只是偏好会恢复默认。"
         }
       ]
     },
     {
-      "id": "managing",
-      "title": "如何管理 Cookie",
-      "body": "你可以在浏览器设置里清除 Cookie，这只会让你退出登录，已购买的方案与额度仍在账户里。价格、取消与退款见[价格页](/pricing/)和[退款与退订说明](/refund/)。"
+      "id": "analytics-and-third-parties",
+      "title": "统计与第三方",
+      "body": "为了解页面访问量，本站可能使用不追踪个人的匿名统计，这类统计不建立个人画像，也不与广告商共享。支付页面（如你购买会员）由支付服务商处理，其自身的 Cookie 政策见其官网说明。"
+    },
+    {
+      "id": "questions",
+      "title": "有疑问？",
+      "body": "如果你对本站的数据处理方式有任何疑问，欢迎通过联系页面告诉我们，我们会在几日内回复。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "关闭浏览器后我的纹身草图还在吗？",
+      "answer": "不在。草图和线稿只在当前页面上，想保留请在生成后立即下载高清图。关闭或刷新页面后描述与图片都会消失，服务器没有副本。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "首页",
-        "item": "https://site.example/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Cookie 政策",
-        "item": "https://site.example/cookies/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie 说明｜AI 纹身生成 参考 Tat Ink",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI 纹身生成 参考 Tat Ink"
+    }
   }
 }

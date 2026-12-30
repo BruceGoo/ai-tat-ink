@@ -1,6 +1,6 @@
 {
-  "title": "AI 纹身生成 参考 Tat Ink｜不注册先出 4 张草图，可试戴可转线稿",
-  "description": "免费在线 AI 纹身生成：输入想法、选风格部位，在自己的设备上出 4 张纹身草图，在照片上试戴，一键转线稿下载，不用注册。",
+  "title": "AI 纹身生成 参考 Tat Ink",
+  "description": "免注册免费的 AI 纹身设计工具：在浏览器里把想法变成 4 张纹身草图与线稿，直接下载带给纹身师。",
   "brandName": "AI 纹身生成 参考 Tat Ink",
   "domain": "ai-tat-ink.shipsite-preview.dev",
   "language": "zh",
@@ -9,12 +9,12 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "AI 纹身生成 参考 Tat Ink｜不注册，在本机免费出 4 张纹身草图",
-      "description": "AI 纹身生成：写下想法、选好纹身风格和部位，不注册就在你自己的设备上免费出 4 张纹身草图，想法不上传。需要较新的电脑浏览器，首次使用要下载模型。",
+      "title": "AI 纹身生成 参考 Tat Ink｜免费在线出 4 张草图与线稿",
+      "description": "AI 纹身生成参考 Tat Ink：免注册，在浏览器里把一句想法变成 4 张原创纹身草图与线稿，可下载带给纹身师；遮盖纹身与花体字纹身同样免费。",
       "index": true,
       "canonical": "/",
       "navLabel": "AI 纹身生成",
-      "role": "tool",
+      "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
       "publicExposure": true,
@@ -22,7 +22,7 @@
       "compositionIdOrTemplateFamily": "route:/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "7127babf591adee7413f15e2ee3f5bc833a87f684a54f7228e29feb2a58cc6e1",
+      "designIrHash": "bedc94bbdb489ef0c7099d3ff932b6b9c3ecd704b6478ae4a93802ffe7409c3e",
       "requiredStates": [
         "empty",
         "selected_or_uploaded",
@@ -40,18 +40,46 @@
         "download",
         "replace_or_reset"
       ],
-      "copyContractRef": "copy:78ab3c5def93107f32cfb35d2b54339f0d66c6c229a79ad575fbc330d8def4f8",
+      "copyContractRef": "copy:054fecd4a224771c4dd3aebeb77e9bae26743a3b04afac6a13a16ce132a3f7cc",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/cover-up/",
+      "contentKey": "cover-up",
+      "title": "遮盖纹身生成：免费出 4 张遮盖草图与线稿｜AI 纹身生成",
+      "description": "遮盖纹身生成工具：输入一句遮盖想法，选好风格，浏览器里免费生成 4 张遮盖纹身草图与线稿，可下载后带给纹身师沟通，无需注册。",
+      "index": true,
+      "canonical": "/cover-up/",
+      "navLabel": "遮盖纹身",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cover-up/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2d48623d1cf952b3e89ee91b5b267bb9cb0b382859e64f9ff53491acdca6ee78",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4d319eef25c0dc13681a9ec8332853862a80314fb889da144f2bf0adc424e974",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "AI 纹身生成 参考 Tat Ink｜价格与套餐",
-      "description": "AI 纹身生成器 价格与套餐：本机出草图始终免费、不注册；付费档按月买云端出图，另有不过期的单次包。随时退订。",
+      "title": "价格与会员方案｜AI 纹身生成 参考 Tat Ink",
+      "description": "生成器本身免费，每批出 4 张草图；进阶版每批 12 张、2048px 下载，专业版每批 36 张并含商用授权，另有 7 日畅用卡。",
       "index": true,
       "canonical": "/pricing/",
-      "navLabel": "价格与套餐",
+      "navLabel": "价格",
       "role": "pricing",
       "routeArchetype": "pricing",
       "indexPolicy": "index",
@@ -60,7 +88,7 @@
       "compositionIdOrTemplateFamily": "route:/pricing/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "c9c06bb8c3b39d03e976481fcd0cf9beaf423f0e4516467c9645bde495e0b630",
+      "designIrHash": "cea99e6182d53ed23fbc7586d3e0930ef43a875f0710e6808567d73ebda26a8e",
       "requiredStates": [
         "plans_ready",
         "checkout_unavailable_or_removed"
@@ -69,43 +97,43 @@
         "inspect_plan_limits",
         "select_plan_or_contact"
       ],
-      "copyContractRef": "copy:c7b5a6e5da53b3b716ab14ee2bddef473ddf622df507d33960fbe05fa7b900e3",
+      "copyContractRef": "copy:4975488cd264509cc02cabcac4c4de8ccfaf65e575ce81f70d97d72fee8ed8b8",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-30"
     },
     {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "AI 纹身生成 参考 Tat Ink｜退款与退订说明",
-      "description": "AI 纹身生成 付费档的退款与退订说明：订阅随时可退，不再扣款；14 天内未使用的订单可申请退款；单次包额度不过期。",
+      "path": "/styles/",
+      "contentKey": "styles",
+      "title": "AI 纹身生成 参考 Tat Ink｜纹身风格库",
+      "description": "纹身风格库：简约线条、黑灰写实、日式传统、水彩等纹身风格一次看懂，每条附提示词写法，用免费 AI 纹身生成器直接出 4 张草图。",
       "index": true,
-      "canonical": "/refund/",
-      "navLabel": "退款与退订",
-      "role": "legal",
-      "routeArchetype": "legal",
+      "canonical": "/styles/",
+      "navLabel": "纹身风格",
+      "role": "directory",
+      "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "publicExposure": true,
       "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
+      "compositionIdOrTemplateFamily": "route:/styles/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "7ae032584b3eb54722136e782410e7dc7a58515f6b2f0803f8eb316c0adab828",
+      "designIrHash": "288ec14de557aed61825a957862be430e2e14f7cf673276467c6ed0721423bcf",
       "requiredStates": [
         "ready"
       ],
       "requiredActions": [
-        "navigate_document",
-        "return_to_product"
+        "navigate_context",
+        "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:e45bde366fb05ab06e7ef24136675113e5caef2ac555ccc0cc766383b1f42b38",
+      "copyContractRef": "copy:27175cb03b0352e7f056058f8ca1ad1bde99774521f72b2db221da38a13f26ca",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "AI 纹身生成 参考 Tat Ink｜联系我们",
-      "description": "AI 纹身生成的问题、建议或退款申请：通过本页表单写信，说明你输入的内容和得到的结果，我们会逐封回复。",
+      "title": "联系我们｜AI 纹身生成 参考 Tat Ink",
+      "description": "通过页面上的表单给我们留言：结果问题、功能建议、账单疑问或隐私请求，写清必要信息即可。",
       "index": true,
       "canonical": "/contact/",
       "navLabel": "联系我们",
@@ -117,7 +145,7 @@
       "compositionIdOrTemplateFamily": "route:/contact/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "643ff356676b51642a31657992c35dae819613b5d1fb7da9636159499b93ac09",
+      "designIrHash": "2a00a284f966179a50d60201f95428213369455bf17d07a574dc9265445f41da",
       "requiredStates": [
         "ready"
       ],
@@ -125,15 +153,15 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:2be5d2e3d5078bf3baa27e751429e313c5c706b3388d710ae1e61b317c6caf21",
+      "copyContractRef": "copy:5e3fafa32c59aa840450346db99f61cfcdca7d10b838dfdb58373a3e9ca87e26",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "AI 纹身生成 参考 Tat Ink｜隐私政策",
-      "description": "AI 纹身生成 隐私政策：本机出图时你的想法不上传；云端出图会把输入发到本站服务器；表单留言存在本站后台；可随时申请删除。",
+      "title": "隐私政策｜AI 纹身生成 参考 Tat Ink",
+      "description": "本站隐私政策：设计在你的浏览器内生成、不上传服务器；表单留言仅用于回复；支付由第三方处理。",
       "index": true,
       "canonical": "/privacy/",
       "navLabel": "隐私政策",
@@ -145,7 +173,7 @@
       "compositionIdOrTemplateFamily": "route:/privacy/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "44c5b87ed869474fe1ce998fc2c28a80f48a66377fd4201a5e040c5369601ef0",
+      "designIrHash": "6e0d425d8e89c9145e6ac03f17d0f4b9ae5dd0fe5a3f1b8bee0ed1647ddd778b",
       "requiredStates": [
         "ready"
       ],
@@ -153,15 +181,15 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:c52d269aee6473ed240718dc372790451750f53d400c4a497706ff4aa9e864e4",
+      "copyContractRef": "copy:7927c67ea803e395a0c7bade268362d1aa0b20ae1aac723392b2d7bb25c9d592",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "AI 纹身生成 参考 Tat Ink｜服务条款",
-      "description": "AI 纹身生成 参考 Tat Ink 的服务条款：免费本机草图与付费云端出图的约定、使用规则、退款与责任范围。",
+      "title": "服务条款｜AI 纹身生成 参考 Tat Ink",
+      "description": "本站服务条款：免费浏览器内生成、订阅与付款、生成图案的使用权与免责说明。",
       "index": true,
       "canonical": "/terms/",
       "navLabel": "服务条款",
@@ -173,7 +201,7 @@
       "compositionIdOrTemplateFamily": "route:/terms/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "4f69e79488038ead0bef9b7c7690eb0b6048cb114737bba6b0b95565521c7f78",
+      "designIrHash": "20375de3777e767843dd5c2a7dfbe6bbd616d510f970a2f8bb9e7a398a066705",
       "requiredStates": [
         "ready"
       ],
@@ -181,18 +209,19 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:368c7ded3f96cad45eaa39cc928e0cbbabc49d59ba54b1c7e2f1e92dadc8d7e9",
+      "copyContractRef": "copy:bbbaf5fe70a4d0b3fae8edf1ab6ae93f75f019c6d9e388c49afe53d2246fb383",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/cookies/",
       "contentKey": "cookies",
-      "title": "AI 纹身生成 参考 Tat Ink｜Cookie 政策",
-      "description": "AI 纹身生成 参考 Tat Ink 的 Cookie 政策：本站只用保持登录与付费方案所需的必要 Cookie，不放广告 Cookie。",
+      "title": "Cookie 说明｜AI 纹身生成 参考 Tat Ink",
+      "description": "本站 Cookie 与本地存储说明：纹身生成在你设备上完成，不上传图片；记录哪些数据、如何清除，以及隐私政策入口。",
       "index": true,
       "canonical": "/cookies/",
-      "navLabel": "AI 纹身生成 参考 Tat Ink｜Cookie 政策",
+      "navLabel": "Cookie 说明",
+      "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "index",
       "publicExposure": true,
@@ -200,7 +229,7 @@
       "compositionIdOrTemplateFamily": "route:/cookies/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "00fd19b730b339472b470940522b19437fb52f768c468c3c4e6ca7eb08af0b7f",
+      "designIrHash": "d71c8f4805bf760ce93ca7a671baaea4142571053328674232146aaa0c2ecea7",
       "requiredStates": [
         "ready"
       ],
@@ -208,20 +237,37 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:8193c9c38493e56f398844490950852695827ff259364b32adf43e4766a696c0",
+      "copyContractRef": "copy:2eb670a09a887cf4ab49bffcf6ff502e65580b0359e100b425eacbc955d6ca82",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-30"
     },
     {
-      "path": "/styles/",
-      "contentKey": "styles",
-      "role": "guide",
-      "title": "纹身风格指南：传统、写实、线条、水彩、日式、黑灰详解",
-      "description": "传统、写实、线条、水彩、日式、黑灰等主流纹身风格逐一讲清：每种风格长什么样、适合纹在哪个部位、给 AI 的提示词该怎么写。看完选中心仪的风格，用站内 AI 纹身生成器当场试出该风格的草图，不满意就改一句重出，扎针前先看准。",
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "退款与退订｜AI 纹身生成 参考 Tat Ink",
+      "description": "会员与 7 日畅用卡的退款、取消规则：随时退订，当期可用到结束；如何取消续费、如何申请退款，联系入口与处理时效。",
       "index": true,
-      "navLabel": "纹身风格",
-      "lastModified": "2026-12-26",
-      "canonical": "/styles/"
+      "canonical": "/refund/",
+      "navLabel": "退款与退订",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bd620788204effa3bf181eea63c3c2e40127e2010c1a0f226eee2f10c9280c26",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:29caf1b0eb6097d4686889e8b67ff6b9f2c8f581f4fe63c8de1eb5fa2f7bdf53",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
     }
   ],
   "nav": [
@@ -230,89 +276,105 @@
       "href": "/"
     },
     {
-      "label": "价格与套餐",
+      "label": "价格",
       "href": "/pricing/"
-    },
-    {
-      "label": "纹身风格",
-      "href": "/styles/"
     }
   ],
-  "navGroups": [],
+  "navGroups": [
+    {
+      "label": "指南",
+      "items": [
+        {
+          "label": "遮盖纹身",
+          "href": "/cover-up/"
+        },
+        {
+          "label": "纹身风格",
+          "href": "/styles/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
     "background": "#17191d",
-    "surface": "#24272d",
-    "text": "#edeff2",
+    "surface": "#20242b",
+    "text": "#e9ecef",
     "accent": "#c2185b",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "页眉一行标题一张稿纸，下方单栏内容按疑问顺序排，段落约 36em 宽、旁有图或表时用分栏",
-    "navigationModel": "页眉左侧标志与站名，右侧三个链接成组；页脚按站点与法律两组列出全部页面",
-    "heroComposition": "一行标题下只有稿纸工具，工具上方没有别的；稿纸左输入右四格",
-    "radiusFamily": "稿纸与卡片 14px，按钮与字段 8px，格子 4px",
-    "buttonGeometry": "实心胭脂红矩形 48px 高、8px 角；次要操作是带下划线的文字",
-    "surfaceTreatment": "稿纸是冷白填充，卡片比地面亮一档，不描边叠盒",
-    "backgroundTexture": "没有纹理：平涂石墨墨",
-    "dataDisplay": "结果四格等大方形；价格为一个大数字带单位，表格真实",
-    "iconLanguage": "极少图标；需要的箭头和下载用 2px 墨线代码画",
-    "sectionSequence": [],
+    "layoutArchetype": "墨黑工作室地面上一张稿纸：工具页首屏是一张居中的冷白稿纸卡，其余页面是同一容器内的章节流。",
+    "navigationModel": "页眉品牌居左、四个链接成组居右；页脚按产品/内容/帮助/法律四组列出全部页面；每页结尾一个动作回到本页工具。",
+    "heroComposition": "一行紧凑标题当工具名，下方整张稿纸工具卡；标题下没有任何句子、徽章或图片。",
+    "radiusFamily": "稿纸卡 14px，输入与按钮 8px，草图格内 4px，内角随内边距递减。",
+    "buttonGeometry": "胭脂红实心圆角矩形 52px 高 8px 角；未就绪降对比保持色相；次要动作为下划线文字链接。",
+    "surfaceTreatment": "表面就是它的填充：稿纸卡冷白浮在墨黑上，章节带用一档灰黑，无描边无阴影。",
+    "backgroundTexture": "无纹理：墨黑平涂，像纹身店的工作台面。",
+    "dataDisplay": "草图以白底四格呈现；价格以档位卡与真实表格呈现，表格手机折成带标签的行卡。",
+    "iconLanguage": "几乎无图标：下载、展开用 1.5px 墨线符号代码绘制，红图钉是唯一装饰件。",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "huatizi",
+      "styles",
+      "cover-up",
+      "paid",
+      "why-here",
+      "closing",
+      "faq"
+    ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "四格结果逐张淡入上移 8px",
-      "进度条按阶段填充",
-      "问答展开高度过渡"
+      "草图逐格点亮：入场 240ms，依次 80ms 错峰，reduced-motion 直接显示",
+      "进度条与步骤签随生成推进，第一张草图先落",
+      "按钮按压加深不提亮"
     ],
-    "typeScale": 1.5,
+    "typeScale": 1.4,
     "headingWeight": 600,
     "headingCase": "none",
     "contentMeasure": 48,
     "maxWidth": 1200,
     "colors": {
       "background": "#17191d",
-      "surface": "#24272d",
-      "text": "#edeff2",
+      "surface": "#20242b",
+      "text": "#e9ecef",
       "accent": "#c2185b",
-      "secondary": "#aeb3ba",
+      "secondary": "#a3a9b3",
       "gradient": {
         "angle": 195,
         "from": "#2c1924",
         "to": "#4a1930"
       },
-      "font": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
-      "headingFont": "'Noto Serif SC', 'Songti SC', serif"
+      "font": "'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif",
+      "headingFont": "'Noto Serif SC','Songti SC','STSong',serif"
     },
     "variantDefaults": {
-      "hero": "一行标题读作工具的名字，没有导语、眉题和徽章",
-      "tool": "一张纸白稿纸，左侧输入与主按钮，右侧四格；运行前右侧不画",
-      "cards": "平涂面板，只有标题和一两句，无图标",
-      "faq": "点击展开的问题行，全站一种",
-      "table": "真实表格，表头墨色文字，推荐列着色",
-      "input": "纸白底 1.5px 墨边 8px 角 48px 高",
-      "select": "同字段家族，appearance:none 加代码画的下箭头",
-      "button": "胭脂红实心 48px 8px 角；未就绪降不透明度并改字；悬停加深、按下更深；焦点 2px 外框"
+      "hero": "一行紧凑标题，无眉题、徽章、导语、图片",
+      "cards": "平涂一档灰黑面板，标题加一句话，无图标无描边",
+      "faq": "问题行点击展开，全站一种样式",
+      "tool": "一张冷白稿纸卡承载整个闭环：左输入右四格结果，红图钉标部位"
     },
-    "aestheticDirection": "墨稿：石墨墨地面、纸白稿纸、朱砂一色，宋体标题黑体正文",
+    "aestheticDirection": "纹身师速写簿",
     "customDialect": {
       "space": {
-        "related": 1,
+        "related": 0.9,
         "group": 1,
-        "section": 1.2
+        "section": 1.1
       },
       "displayFloorBoost": 1.05,
       "textureOpacity": 0,
       "motion": {
         "duration": 1,
-        "distance": 0.5,
+        "distance": 1,
         "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "一组四张，先看再说。",
-      "lede": "写下想法，选风格和部位，在你自己的电脑上免费出 4 张纹身草图，想法不上传。"
+      "headline": "想法先上纸，再上皮肤",
+      "lede": "写下想法，免费出 4 张纹身草图与线稿，下载带去和纹身师谈。"
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -325,16 +387,11 @@
           "type": "nav"
         },
         {
-          "type": "hero",
-          "variant": "一行标题读作工具的名字，下面紧跟稿纸",
-          "source": "opening",
-          "emphasis": "lead"
-        },
-        {
           "type": "tool",
-          "variant": "墨稿稿纸：左侧想法输入、风格与部位两个下拉、朱砂主按钮；右侧四格，运行前不画，运行时逐格填充",
-          "mobilePresentation": "cards",
-          "capability": "four-sketches"
+          "variant": "稿纸四格：冷白稿纸卡，左输入右四格草图，红图钉标部位",
+          "source": "tool",
+          "capability": "four-sketches",
+          "motion": "结果逐格点亮，入场 240ms，prefers-reduced-motion 直接显示"
         },
         {
           "type": "row",
@@ -342,51 +399,11 @@
             {
               "type": "group",
               "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "opening",
-                  "emphasis": "quiet"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "actions",
-                  "source": "start-now"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
               "children": [
                 {
                   "type": "steps",
+                  "variant": "三步：写想法、选风格部位、下载带走，序号与正文同字号",
                   "source": "how-it-works"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "cards",
-                  "source": "styles"
                 }
               ]
             },
@@ -396,29 +413,37 @@
               "children": [
                 {
                   "type": "media",
-                  "source": "styles"
+                  "variant": "竖幅工作室照片，带小字图注",
+                  "source": "how-it-works"
                 }
               ]
             }
           ]
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "cards",
-                  "source": "limitations"
-                }
-              ]
-            }
-          ]
+          "type": "cards",
+          "variant": "四张风格卡：风格名、一句话特点、示例描述词，无图标",
+          "source": "styles",
+          "collapse": "stack"
+        },
+        {
+          "type": "cards",
+          "variant": "三档权益卡：免费、进阶、专业，免费档最响，规格小字",
+          "source": "paid",
+          "collapse": "stack"
+        },
+        {
+          "type": "prose",
+          "source": "why-here"
+        },
+        {
+          "type": "actions",
+          "variant": "一行链接回本页工具，用工具自己的动词",
+          "source": "closing"
         },
         {
           "type": "faq",
+          "variant": "问题行点击展开，全站一种样式",
           "source": "faq"
         },
         {
@@ -428,6 +453,44 @@
     }
   },
   "routeCompositions": {
+    "/cover-up/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "tool",
+            "variant": "同一张稿纸工具，占位与示例说遮盖语境：旧纹身描述+遮盖想法两个字段",
+            "source": "tool",
+            "collapse": "stack",
+            "capability": "four-sketches"
+          },
+          {
+            "type": "cards",
+            "variant": "遮盖思路卡：每张卡一个思路加一句怎么写描述词",
+            "source": "ideas",
+            "collapse": "stack"
+          },
+          {
+            "type": "prose",
+            "source": "scenarios"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "一行链接回本页遮盖工具，用「出遮盖草稿」这个动词"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
     "/pricing/": {
       "root": {
         "type": "shell",
@@ -437,45 +500,17 @@
           },
           {
             "type": "hero",
-            "variant": "一行标题加月付年付切换",
-            "source": "plans",
-            "emphasis": "lead"
+            "variant": "一行标题加月付/年付切换，无导语"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "三档并排加单次包，推荐档朱砂边带与唯一实心按钮",
-                    "source": "plans"
-                  }
-                ]
-              }
-            ]
+            "type": "cards",
+            "variant": "三档并排：免费、进阶、专业，进阶档为推荐档用胭脂红边与唯一实心按钮",
+            "source": "plans"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "table",
-                    "source": "comparison",
-                    "mobilePresentation": "cards"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "source": "faq"
+            "type": "table",
+            "variant": "真实对比表，推荐列着色，手机上折成带标签的行卡",
+            "source": "comparison"
           },
           {
             "type": "footer"
@@ -483,7 +518,7 @@
         ]
       }
     },
-    "/refund/": {
+    "/styles/": {
       "root": {
         "type": "shell",
         "children": [
@@ -491,33 +526,18 @@
             "type": "nav"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "cancel"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "refund"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "paid-device"
-                  }
-                ]
-              }
-            ]
+            "type": "prose",
+            "source": "intro"
+          },
+          {
+            "type": "cards",
+            "variant": "风格条目卡：风格名、特点一句、示例描述词一句、直接可复制的描述词",
+            "source": "list",
+            "collapse": "stack"
+          },
+          {
+            "type": "actions",
+            "variant": "一行链接进首页工具出草图"
           },
           {
             "type": "footer"
@@ -541,11 +561,11 @@
                 "children": [
                   {
                     "type": "prose",
-                    "source": "what-to-write"
+                    "source": "cannot-help"
                   },
                   {
                     "type": "prose",
-                    "source": "cannot-help"
+                    "source": "how-to-write"
                   }
                 ]
               }
@@ -565,37 +585,20 @@
             "type": "nav"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "on-device"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "account-purchase"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "messages"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "cookies-rights"
-                  }
-                ]
-              }
-            ]
+            "type": "prose",
+            "source": "collect"
+          },
+          {
+            "type": "prose",
+            "source": "cookies"
+          },
+          {
+            "type": "prose",
+            "source": "rights"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
           },
           {
             "type": "footer"
@@ -611,41 +614,24 @@
             "type": "nav"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "service-scope"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "usage-rules"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "payments"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "liability"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "independence"
-                  }
-                ]
-              }
-            ]
+            "type": "prose",
+            "source": "service"
+          },
+          {
+            "type": "prose",
+            "source": "billing"
+          },
+          {
+            "type": "prose",
+            "source": "license"
+          },
+          {
+            "type": "prose",
+            "source": "disclaimer"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
           },
           {
             "type": "footer"
@@ -661,33 +647,49 @@
             "type": "nav"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-we-use"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "what-we-dont-use"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "managing"
-                  }
-                ]
-              }
-            ]
+            "type": "prose",
+            "source": "how-site-handles-data"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-store"
+          },
+          {
+            "type": "prose",
+            "source": "analytics-and-third-parties"
+          },
+          {
+            "type": "prose",
+            "source": "questions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "cancel-anytime"
+          },
+          {
+            "type": "prose",
+            "source": "pass-refund"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-request"
+          },
+          {
+            "type": "prose",
+            "source": "what-not-covered"
           },
           {
             "type": "footer"
@@ -703,16 +705,11 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "一行标题读作工具的名字，下面紧跟稿纸",
-            "source": "opening",
-            "emphasis": "lead"
-          },
-          {
             "type": "tool",
-            "variant": "墨稿稿纸：左侧想法输入、风格与部位两个下拉、朱砂主按钮；右侧四格，运行前不画，运行时逐格填充",
-            "mobilePresentation": "cards",
-            "capability": "four-sketches"
+            "variant": "稿纸四格：冷白稿纸卡，左输入右四格草图，红图钉标部位",
+            "source": "tool",
+            "capability": "four-sketches",
+            "motion": "结果逐格点亮，入场 240ms，prefers-reduced-motion 直接显示"
           },
           {
             "type": "row",
@@ -720,51 +717,11 @@
               {
                 "type": "group",
                 "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "opening",
-                    "emphasis": "quiet"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "actions",
-                    "source": "start-now"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
                 "children": [
                   {
                     "type": "steps",
+                    "variant": "三步：写想法、选风格部位、下载带走，序号与正文同字号",
                     "source": "how-it-works"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "cards",
-                    "source": "styles"
                   }
                 ]
               },
@@ -774,29 +731,37 @@
                 "children": [
                   {
                     "type": "media",
-                    "source": "styles"
+                    "variant": "竖幅工作室照片，带小字图注",
+                    "source": "how-it-works"
                   }
                 ]
               }
             ]
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "cards",
-                    "source": "limitations"
-                  }
-                ]
-              }
-            ]
+            "type": "cards",
+            "variant": "四张风格卡：风格名、一句话特点、示例描述词，无图标",
+            "source": "styles",
+            "collapse": "stack"
+          },
+          {
+            "type": "cards",
+            "variant": "三档权益卡：免费、进阶、专业，免费档最响，规格小字",
+            "source": "paid",
+            "collapse": "stack"
+          },
+          {
+            "type": "prose",
+            "source": "why-here"
+          },
+          {
+            "type": "actions",
+            "variant": "一行链接回本页工具，用工具自己的动词",
+            "source": "closing"
           },
           {
             "type": "faq",
+            "variant": "问题行点击展开，全站一种样式",
             "source": "faq"
           },
           {
@@ -810,41 +775,42 @@
   "toolSpecs": [
     {
       "id": "four-sketches",
-      "title": "AI 纹身生成：出 4 张草图",
-      "jtbd": "访客输入一句纹身想法并选风格和部位后，在其设备上用开源模型出 4 张 512×512 的纹身草图并显示。",
+      "title": "纹身草图生成",
+      "jtbd": "访客输入一句纹身想法并选风格和部位后，在其设备上用开源模型出 4 张 512×512 的原创纹身设计图并显示，草图与线稿可下载。",
       "inputs": [
         {
           "id": "idea",
           "kind": "text",
-          "label": "纹身想法（一句话）",
+          "label": "你的纹身想法",
           "placeholder": "例如：一枝从手腕长出来的银杏叶，细线，留白多",
-          "required": true
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "一句话中文描述，10–60 字"
+          }
         },
         {
           "id": "style",
           "kind": "select",
-          "label": "纹身风格",
+          "label": "风格",
           "required": true,
           "options": [
             {
-              "value": "minimal",
-              "label": "极简线条"
-            },
-            {
-              "value": "old-school",
-              "label": "传统老派"
-            },
-            {
-              "value": "ink",
-              "label": "水墨"
-            },
-            {
-              "value": "geometric",
-              "label": "几何"
+              "value": "line",
+              "label": "线稿"
             },
             {
               "value": "sketch",
-              "label": "写实素描"
+              "label": "素描草图"
+            },
+            {
+              "value": "mandala",
+              "label": "图腾曼陀罗"
+            },
+            {
+              "value": "dot",
+              "label": "点刺"
             }
           ]
         },
@@ -855,20 +821,8 @@
           "required": true,
           "options": [
             {
-              "value": "forearm",
-              "label": "前臂"
-            },
-            {
-              "value": "wrist",
-              "label": "手腕"
-            },
-            {
-              "value": "calf",
-              "label": "小腿"
-            },
-            {
-              "value": "upper-arm",
-              "label": "上臂"
+              "value": "arm",
+              "label": "手臂"
             },
             {
               "value": "back",
@@ -876,180 +830,172 @@
             },
             {
               "value": "chest",
-              "label": "胸口"
+              "label": "胸前"
+            },
+            {
+              "value": "ankle",
+              "label": "脚踝"
             }
           ]
         }
       ],
       "output": {
-        "label": "4 张 512×512 纹身草图",
-        "description": "页面用 WebGPU 优先、WASM 回退在浏览器里运行 SD 1.5 开放权重（商用许可，首次显示「下载模型」阶段文字和总进度条并缓存，体积以 GB 计、分钟级）；不支持时显示「此设备无法在本机出图」，不显示假图。主按钮是 @primary；结果网格是 [data-sketch-grid]，带 data-state（idle|downloading|running|done|unsupporte"
+        "label": "4 张草图与线稿",
+        "description": "512×512 草图与对应线稿各一张，共 4 组，逐张可下载 PNG。"
       },
       "acceptance": [
         {
-          "id": "four-sketches",
+          "id": "basic",
           "given": {
             "idea": "一枝从手腕长出来的银杏叶，细线，留白多",
-            "style": "minimal",
-            "placement": "wrist"
+            "style": "线稿",
+            "placement": "手臂"
           },
-          "expect": [],
-          "actions": [
+          "expect": [
             {
-              "do": "click",
-              "target": "@primary"
+              "kind": "contains",
+              "value": "下载"
             },
             {
-              "do": "wait-for",
-              "target": "[data-sketch-grid]",
-              "attr": "data-state",
-              "value": "unsupported",
-              "timeoutMs": 8000
+              "kind": "contains",
+              "value": "线稿"
             },
             {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "此设备无法在本机出图"
-            },
-            {
-              "do": "assert-count",
-              "target": "[data-sketch-grid] img[data-sketch]",
-              "max": 0
+              "kind": "non-empty"
             }
           ]
         },
         {
-          "id": "download-first",
+          "id": "needs-idea",
           "given": {
-            "idea": "一枝从手腕长出来的银杏叶，细线，留白多",
-            "style": "ink",
-            "placement": "forearm"
+            "idea": ""
           },
-          "expect": [],
-          "actions": [
+          "expect": [
             {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-sketch-grid]",
-              "attr": "data-state",
-              "value": "unsupported",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "此设备无法在本机出图"
+              "kind": "contains",
+              "value": "先写下你的纹身想法"
             }
-          ]
-        },
-        {
-          "id": "unsupported-device",
-          "given": {
-            "idea": "一条盘起来的蛇，粗黑线",
-            "style": "old-school",
-            "placement": "upper-arm"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-sketch-grid]",
-              "attr": "data-state",
-              "value": "unsupported",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "此设备无法在本机出图"
-            }
-          ]
-        },
-        {
-          "id": "empty-idea",
-          "given": {
-            "style": "geometric",
-            "placement": "wrist"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "assert-text",
-              "target": "@primary",
-              "contains": "先写下"
-            }
-          ]
-        },
-        {
-          "id": "redo",
-          "given": {
-            "idea": "一只停在枝头的燕子，美式传统",
-            "style": "old-school",
-            "placement": "forearm"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-sketch-grid]",
-              "attr": "data-state",
-              "value": "unsupported",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "type",
-              "target": "[name=idea]",
-              "text": "两只燕子围着船锚，美式传统，粗线条"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-sketch-grid]",
-              "attr": "data-state",
-              "value": "unsupported",
-              "timeoutMs": 8000
-            }
-          ]
+          ],
+          "expectedState": "error"
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "免费出图全程在你的设备上完成，你写下的想法不会上传到任何服务器。"
+      "privacyNote": "想法与出图全部在访客浏览器内完成，不上传任何服务器。"
+    },
+    {
+      "id": "huatizi-lettering",
+      "title": "花体字纹身预览",
+      "jtbd": "访客选择花体字字体、输入一段短语并调整字号和间距后，在其设备上渲染出该短语的花体字纹身预览，并以透明背景导出。",
+      "inputs": [
+        {
+          "id": "phrase",
+          "kind": "text",
+          "label": "花体字短语",
+          "placeholder": "例如：Forever",
+          "required": true
+        },
+        {
+          "id": "font",
+          "kind": "select",
+          "label": "花体字体",
+          "required": true,
+          "options": [
+            {
+              "value": "brush",
+              "label": "Brush 手写体"
+            },
+            {
+              "value": "lucida",
+              "label": "Lucida 手写体"
+            },
+            {
+              "value": "serif",
+              "label": "古典衬线体"
+            },
+            {
+              "value": "system",
+              "label": "系统花体"
+            }
+          ]
+        },
+        {
+          "id": "size",
+          "kind": "number",
+          "label": "字号"
+        },
+        {
+          "id": "spacing",
+          "kind": "number",
+          "label": "字间距"
+        }
+      ],
+      "output": {
+        "label": "花体字预览与透明 PNG",
+        "description": "白底预览画布与透明背景 PNG 导出。"
+      },
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {
+            "phrase": "Forever",
+            "font": "古典衬线体",
+            "size": "64",
+            "spacing": "0"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "透明 PNG"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "needs-phrase",
+          "given": {
+            "phrase": "",
+            "font": "古典衬线体"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "输入要渲染的短语"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "短语在访客浏览器内渲染，不上传。"
     }
   ],
   "runtimeRequirements": {
     "requiresCapability": true,
     "requiredCapabilityOperations": [],
     "toolPromises": [
-      "访客输入一句纹身想法并选风格和部位后，在其设备上用开源模型出 4 张 512×512 的纹身草图并显示。"
+      "访客输入一句纹身想法并选风格和部位后，在其设备上用开源模型出 4 张 512×512 的原创纹身设计图并显示，草图与线稿可下载。",
+      "访客选择花体字字体、输入一段短语并调整字号和间距后，在其设备上渲染出该短语的花体字纹身预览，并以透明背景导出。"
     ],
     "requiresAuth": true,
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
   },
-  "demandSelectionHash": "c781896669828ebf97c00b1019682240dd4a41034a7fecd615564f1c4b83250f",
+  "demandSelectionHash": "0d245d7955aa17457516b3a8952cee8192a336d1066fbb7bb9f93e303be1669a",
   "assetPlan": [
     {
       "path": "/images/artist-sketching-stencil.png",
@@ -1063,20 +1009,128 @@
       "kind": "decorative",
       "role": "section-media",
       "route": "/",
-      "sectionId": "styles",
+      "sectionId": "how-it-works",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "按内容列宽度裁成竖长一幅，圆角 14px，下方一行小字说明，不加边框",
-      "shape": "竖长圆角矩形"
+      "treatment": "竖幅放在 how-it-works 步骤旁，冷白细边卡内，小字图注说明草图与转印稿的关系，压暗一档融入墨黑地面"
+    },
+    {
+      "path": "/images/entities/plan-price.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-batch-count.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-batch-count",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-export-px.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-export-px",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-download-format.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-download-format",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-commercial-license.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-commercial-license",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-intro-offer.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-intro-offer",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#17191D;--surface:#24272D;--text:#EDEFF2;--accent:#C2185B;--on-accent:#FFFFFF;--secondary:#AEB3BA;--line:#5B6068;--radius:14px;--paper:#E9ECEF;--ink:#17191D;--muted:#5B6068}\nhtml{background:var(--background);color:var(--text)}\nbody{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.8}\nh1,h2,h3{font-family:'Noto Serif SC','Songti SC',serif;font-weight:600;letter-spacing:0;text-wrap:balance}\np{text-wrap:pretty}\n.ss-tool{background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:24px}\n.ss-tool :is(input,textarea,select,button,summary,a):focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.ss-field-label{color:var(--ink);font-weight:500}\n.ss-field :is(input,textarea,select){min-height:48px;border:1.5px solid var(--line);border-radius:8px;background:#FFFFFF;color:var(--ink);padding:10px 12px;font:inherit;appearance:none}\n.ss-field :is(input,textarea,select):hover{border-color:var(--accent)}\nbutton.ss-primary{min-height:48px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:500;cursor:pointer}\nbutton.ss-primary:hover{background:#A3144C}\nbutton.ss-primary:active{background:#85103E}\nbutton.ss-primary[aria-disabled=\"true\"],button.ss-primary:disabled{background:#E7C9D6;color:#4A0B22;cursor:not-allowed}\n.ss-secondary,a.quiet{color:#85103E;text-decoration:underline;text-underline-offset:3px}\n.ss-secondary:hover{color:var(--accent)}\n.sheet{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n.cell{background:#FFFFFF;border-radius:4px;padding:8px;color:var(--ink)}\n.cell .dl{display:inline-block;color:#85103E;text-underline-offset:3px;margin-top:4px;min-height:24px}\n.cell .dl:hover{color:var(--accent)}\n@keyframes land{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n[data-state=\"result\"] .cell{animation:land 200ms cubic-bezier(0.3,0,0.2,1) both}\n[data-state=\"result\"] .cell:nth-child(2){animation-delay:60ms}\n[data-state=\"result\"] .cell:nth-child(3){animation-delay:120ms}\n[data-state=\"result\"] .cell:nth-child(4){animation-delay:180ms}\n@media (prefers-reduced-motion:reduce){.cell{animation:none!important}}",
+  "recipeCss": ":root{--background:#17191D;--surface:#20242B;--surface-alt:#262B33;--paper:#E9ECEF;--paper-ink:#17191D;--text:#E9ECEF;--muted:#A3A9B3;--line:#3A3F47;--accent:#C2185B;--accent-deep:#A0134C;--accent-press:#8A1040;--accent-faint:#E7C3D0;--accent-ink:#5C0F2C;--radius:8px}body{background:var(--background);color:var(--text);font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.75}h1,h2,h3{font-family:'Noto Serif SC','Songti SC',serif;font-weight:600;letter-spacing:0;text-transform:none}.ss-header{background:var(--surface)} .ss-tool{background:var(--paper);color:var(--paper-ink);border-radius:14px;padding:22px;box-shadow:none} .ss-pin{position:absolute;top:-12px;right:28px;background:var(--accent);color:#fff;font-size:13px;line-height:1;padding:8px 14px;border-radius:999px}.ss-pin::before{content:\"\";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:var(--accent-press)} .ss-tool textarea,.ss-tool select,.ss-tool input{background:#fff;border:1.5px solid #5B6068;border-radius:var(--radius);font:inherit;color:var(--paper-ink);min-height:48px}.ss-tool textarea:hover,.ss-tool select:hover,.ss-tool input:hover{border-color:var(--accent)}.ss-tool textarea:focus-visible,.ss-tool select:focus-visible,.ss-tool input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-faint)}.ss-tool select{appearance:none;background:#fff no-repeat right 12px center;padding-right:36px} button.ss-primary{min-height:52px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font:inherit;font-weight:700}button.ss-primary:hover{background:var(--accent-deep)}button.ss-primary:active{background:var(--accent-press)}button.ss-primary:focus-visible{outline:3px solid #fff;outline-offset:2px}html[data-state=ready] button.ss-primary{background:var(--accent-faint);color:var(--accent-ink);border:1.5px solid var(--accent);cursor:not-allowed}html[data-state=ready] button.ss-primary:hover{background:#DCB3C4}html[data-state=ready] button.ss-primary:active{background:#CF9FB3} button.ss-secondary{min-height:48px;background:transparent;color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius);font:inherit}button.ss-secondary:hover{border-color:var(--muted);background:var(--surface-alt)} .ss-sketch-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ss-sketch{background:#fff;border:1.5px solid #D4D9DF;border-radius:8px;aspect-ratio:1}.ss-sketch a{color:var(--accent-ink);text-decoration:underline}.ss-sketch a:hover{color:var(--accent)} .ss-progress-track{height:8px;background:#D4D9DF;border-radius:4px}.ss-progress-fill{height:100%;background:var(--accent);border-radius:4px} .ss-section{padding:56px 24px}.ss-footer{background:var(--surface)} body{overflow-wrap:anywhere}small,.ss-smallprint{font-size:14px}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "four-sketches"
+      "four-sketches",
+      "huatizi-lettering"
     ],
     "authE2E": false,
     "billingE2E": false,
@@ -1090,27 +1144,37 @@
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
-      "title": "站点",
+      "title": "产品",
       "links": [
         {
           "label": "AI 纹身生成",
           "href": "/"
         },
         {
-          "label": "价格与套餐",
-          "href": "/pricing/"
+          "label": "遮盖纹身",
+          "href": "/cover-up/"
         },
+        {
+          "label": "价格",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "内容",
+      "links": [
         {
           "label": "纹身风格",
           "href": "/styles/"
-        },
+        }
+      ]
+    },
+    {
+      "title": "帮助",
+      "links": [
         {
           "label": "联系我们",
           "href": "/contact/"
-        },
-        {
-          "label": "退款与退订",
-          "href": "/refund/"
         }
       ]
     },
@@ -1126,23 +1190,18 @@
           "href": "/terms/"
         },
         {
-          "label": "Cookie 政策",
+          "label": "Cookie 说明",
           "href": "/cookies/"
+        },
+        {
+          "label": "退款与退订",
+          "href": "/refund/"
         }
       ]
     }
   ],
-  "footerNote": "本站由站长独立运营，与 Tat.Ink、BlackInk AI、TattoosAI 等没有任何关联；生成的草图仅供个人参考，不是转印稿。",
-  "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
+  "footerNote": "本站独立运营，与 Tat.Ink、BlackInk AI、TattoosAI 无关联。生成的图案仅供设计参考，AI 生成内容的权利规则以服务条款为准。",
   "analyticsTags": {
     "ga4": "G-GWL32FB87L"
-  },
-  "googleSiteVerification": "qAyOP2282jjVBbruFy98ZZKZ1Ue2ETL3dr7SElAmYkA"
+  }
 }
