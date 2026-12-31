@@ -43,9 +43,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
         <CopySections sections={after} />
-        {closing?.title ? (
-          <ClosingSection title={closing.title} line={closing.body} id={closing.id} anchor="#tattoo-sketch" />
-        ) : null}
         {faqHead?.title ? (
           <Section id="faq" title={faqHead.title}>
             {faqHead?.body ? <Copy text={faqHead.body} /> : null}
@@ -57,6 +54,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               }))}
             />
           </Section>
+        ) : null}
+        {closing?.title ? (
+          <ClosingSection title={closing.title} line={closing.body} id={closing.id} anchor="#top" />
         ) : null}
       </main>
     </Chrome>

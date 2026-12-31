@@ -149,9 +149,11 @@ html[lang^="zh"] :where(*) { --ss-measure: 50em; }
 .ss-lettering-canvas{width:100%;max-inline-size:560px;height:auto;background:#fff;border:1.5px solid #D4D9DF;border-radius:8px}
 
 /* 遮盖页的自带例子（cover sample）：暗地上的面板，画出来的两张稿放在里面 */
-.ss-cover-sample{display:grid;gap:12px;background:var(--surface);border-radius:14px;padding:22px;max-inline-size:720px}
+.ss-cover-sample{display:grid;gap:10px;background:var(--surface);border-radius:14px;padding:16px;max-inline-size:720px}
 .ss-cover-sample h3{margin:0}
 .ss-cover-sample .ss-sketch figcaption{color:var(--muted)}
+/* 收在一屏里：配方表给 .ss-sketch 定了 aspect-ratio:1，卡片随行宽变方，所以收行宽而不是收图高（A27） */
+.ss-cover-sample .ss-sketch-row{max-inline-size:540px;margin-inline:auto}
 
 /* A copy section's own picture: sits with the text in the reading column, never wider than it. */
 .ss-body > .ss-flow > .ss-figure { margin: var(--space-m, 24px) 0 0; padding: 0; border: 0; max-inline-size: var(--ss-measure); }

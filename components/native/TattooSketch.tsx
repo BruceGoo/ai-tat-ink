@@ -249,7 +249,11 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
   const taskReason = stage === "error" ? error || "run_failed" : fieldError ? "empty_idea" : undefined;
 
   const input = (
-    <form className="ss-stack" onSubmit={run} noValidate>
+    <>
+      {/* The primary action is a direct child of the frame's first .ss-tool-part
+          (the kit's widened-hero-button rule targets that shape); the fields stay
+          in a form the button targets by id. */}
+      <form id={`${id}-form`} className="ss-stack" onSubmit={run} noValidate>
       <Field label={variant === "cover-up" ? t("ideaLabelCover") : t("ideaLabel")} htmlFor={`${id}-idea`}>
         <textarea
           id={`${id}-idea`}
@@ -276,15 +280,17 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
           </select>
         </Field>
       </Fields>
+      </form>
       <PrimaryAction
         type="submit"
+        form={`${id}-form`}
         data-tool-primary
         className={idea.trim() ? undefined : "ss-not-ready"}
       >
         {busy ? t("busy") : idea.trim() ? t("start") : t("startNotReady")}
       </PrimaryAction>
       {busy ? <button type="button" className="ss-secondary" data-tool-stop onClick={stop}>{t("stop")}</button> : null}
-    </form>
+    </>
   );
 
   const result = (
