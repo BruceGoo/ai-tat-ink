@@ -186,6 +186,7 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
     if (running.current) return;
     if (!idea.trim()) {
       setFieldError(t("needIdeaError"));
+      setStage("error");
       requestAnimationFrame(() => document.getElementById(`${id}-idea`)?.focus());
       return;
     }
