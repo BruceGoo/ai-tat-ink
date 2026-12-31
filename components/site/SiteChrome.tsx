@@ -1,4 +1,6 @@
-// AI 纹身生成 参考 Tat Ink: the shared header and footer. Free-first launch: no sign-in, nothing for sale.
+// AI 纹身生成 参考 Tat Ink: the shared header and footer. The site launches
+// free first (freeFirstLaunch), so no sign-in control renders; when accounts
+// open, the header's right end becomes the account area again.
 "use client";
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "../Layout";
@@ -6,7 +8,6 @@ import type { NativeRouteProps } from "../native/registry";
 
 type Config = NativeRouteProps["config"];
 const SHORT: Record<string, string> = { "/refund/": "退款与退订", "/contact/": "联系我们", "/privacy/": "隐私政策", "/terms/": "服务条款", "/cookies/": "Cookie 政策", "/pricing/": "价格与套餐" };
-
 /** One desktop row: the mark and its wordmark on the left, the plan's links grouped beside it. */
 export function SiteHeader({ config, currentPath: _currentPath }: { config: Config; currentPath?: string }) {
   const raw = (usePathname() ?? "/").replace(/\/+$/, "") || "/";
@@ -16,6 +17,8 @@ export function SiteHeader({ config, currentPath: _currentPath }: { config: Conf
     const active = href === "/" ? current === "/" : current === href || current.startsWith(href + "/");
     return <a key={href} href={n.href} {...(active ? { "aria-current": "page" as const } : {})}>{n.label}</a>;
   });
+  // Free first (freeFirstLaunch): the header keeps no sign-in control; when
+  // accounts open, an account area renders at the row's right end here.
   return <Header brand={<Brand name={config.brandName} logo={config.brandLogo} />} links={links} menuLabel="菜单" />;
 }
 

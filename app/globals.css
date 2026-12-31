@@ -107,8 +107,51 @@ html[lang^="zh"] :where(*) { --ss-measure: 50em; }
 .ss-skip:focus { width: auto; height: auto; clip-path: none; z-index: 100; left: 24px; top: 12px; padding: 10px 16px; border-radius: 8px; background: var(--color-ink, #17191D); color: #fff; font-size: 1rem; }
 
 /* 主按钮（primary button）未就绪（not-ready / disabled）：同色同形，只降对比，按下即指向空输入 */
-.ss-primary.ss-not-ready{opacity:.55;cursor:pointer}
+.ss-primary.ss-not-ready{opacity:.55;cursor:pointer;outline:1.5px solid var(--accent);outline-offset:0}
 .ss-primary.ss-not-ready:hover{opacity:.75}
+
+/* 稿纸工具面板（light paper panel）里的次要按钮：继承墨色，别用暗地的浅字。
+   ss-tool scoped so the dark-ground secondary keeps the recipe's colours. */
+.ss-tool button.ss-secondary{color:var(--paper-ink);border-color:#5B6068;background:transparent}
+.ss-tool button.ss-secondary:hover{border-color:var(--accent);background:#fff}
+.ss-tool button.ss-secondary:active{background:#EFF3F6;border-color:var(--accent-deep)}
+.ss-tool button.ss-secondary:focus-visible{outline:2px solid var(--accent-press);outline-offset:2px}
+
+/* 字段错误（field error）：跟着出错的字段，红字，稿纸底上仍到 4.5:1 */
+.ss-field-error{margin:6px 0 0;color:#B3261E;font-weight:600;font-size:max(0.9375rem,1em)}
+
+/* 小行（small note）与兜底说明（honest fallback note） */
+.ss-note{color:#5B6068;font-size:max(0.875rem,1em)}
+.ss-fallback-note{color:#5C0F2C;font-weight:600}
+
+/* 结果行的工具条（view switch）与视图芯片（chips）：纸面上的控件 */
+.ss-sketch-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-block-end:var(--flow-space,12px)}
+.ss-chipset{display:inline-flex;gap:8px;flex-wrap:wrap}
+.ss-chip{min-height:40px;padding:8px 16px;border-radius:999px;border:1.5px solid #5B6068;background:#fff;color:var(--paper-ink);font:inherit;font-size:max(0.875rem,1em);cursor:pointer}
+.ss-chip:hover{border-color:var(--accent)}
+.ss-chip:active{background:#EFF3F6}
+.ss-chip:focus-visible{outline:2px solid var(--accent-press);outline-offset:2px}
+.ss-chip.is-on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.ss-chip.is-on:hover{background:var(--accent-deep)}
+
+/* 草图行（sketch row）与每张下面的下载按钮（sketch actions） */
+.ss-sketch-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ss-sketch-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ss-sketch-actions .ss-secondary{flex:1 1 120px;min-height:44px;font-size:max(0.875rem,1em)}
+
+/* 进度（progress）：条跟阶段文字，填充色用主色 */
+.ss-progress{display:grid;gap:8px}
+.ss-progress progress{width:100%;height:10px;accent-color:var(--accent)}
+
+/* 花体字（huatizi lettering）的预览画布与按钮行 */
+.ss-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ss-lettering{display:grid;gap:10px;justify-items:start}
+.ss-lettering-canvas{width:100%;max-inline-size:560px;height:auto;background:#fff;border:1.5px solid #D4D9DF;border-radius:8px}
+
+/* 遮盖页的自带例子（cover sample）：暗地上的面板，画出来的两张稿放在里面 */
+.ss-cover-sample{display:grid;gap:12px;background:var(--surface);border-radius:14px;padding:22px;max-inline-size:720px}
+.ss-cover-sample h3{margin:0}
+.ss-cover-sample .ss-sketch figcaption{color:var(--muted)}
 
 /* A copy section's own picture: sits with the text in the reading column, never wider than it. */
 .ss-body > .ss-flow > .ss-figure { margin: var(--space-m, 24px) 0 0; padding: 0; border: 0; max-inline-size: var(--ss-measure); }
@@ -122,12 +165,11 @@ html[lang^="zh"] :where(*) { --ss-measure: 50em; }
 .plans-wide .ss-plans { grid-template-columns: minmax(0, 1fr); }
 .plans-wide .ss-plan-terms { max-inline-size: 54em; }
 
-/* 云端出图额度条形图: a code-drawn landing point inside the plans stretch,
-   using the site palette; bar lengths are the quotas, not layout. */
-.quota-chart { margin-top: var(--ss-group, 32px); max-inline-size: 54em; }
-.quota-chart-title { margin: 0 0 10px; font-weight: 600; }
-.quota-chart ul { list-style: none; margin: 0; padding: 0; display: grid; row-gap: 10px; }
-.quota-chart li { display: grid; grid-template-columns: minmax(6.5em, max-content) minmax(0, 1fr) max-content; align-items: center; gap: 12px; }
-.quota-track { display: block; }
-.quota-bar { display: block; block-size: 14px; min-inline-size: 6px; border-radius: 7px; background: var(--accent); }
-.quota-count { font-size: 0.9375rem; white-space: nowrap; }
+/* Pricing cards: two a row on desktop (the kit's auto-fit squeezes four cards
+   to ~199px, 12 characters a line), the terms column capped so its lines stay
+   inside the 45–75 character measure. */
+.plans-pair .ss-plans { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) {
+  .plans-pair .ss-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.plans-pair .ss-plan-terms { max-inline-size: 54em; }

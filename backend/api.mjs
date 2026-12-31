@@ -1,7 +1,7 @@
 // AI 纹身生成 参考 Tat Ink: the Worker's API (backend-contract.md): Google sign-in, the
-// buyer's design library, the contact form, cloud generation (./generate.mjs) and payments (./pay.mjs).
-import { cloudGenerate } from "./generate.mjs";
-import { payStatus, payCheckout, payPortal, payWebhook, payRefresh, TIERS } from "./pay.mjs";
+// buyer's design library, the contact form and payments (./pay.mjs). Generation
+// happens on the visitor's device (backend-contract.md: no generation API routes).
+import { payStatus, payPlan, payCheckout, payPortal, payWebhook, payRefresh, TIERS } from "./pay.mjs";
 
 import { json, hex, sha, HttpError, fail, readJson } from "./util.mjs";
 export { json, hex, sha, HttpError, fail, readJson } from "./util.mjs";
@@ -64,7 +64,7 @@ async function authCallback(request, env) {
   await env.DB.prepare("INSERT INTO users (id, email, provider, provider_account_id) VALUES (?, ?, 'google', ?) ON CONFLICT(email) DO UPDATE SET provider_account_id = excluded.provider_account_id").bind("usr_" + hex(8), email, sub).run();
   const user = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
   const cookieHeader = await createSession(env, user.id);
-  return new Response(null, { status: 302, headers: { location: new URL(back, siteOrigin(request, env)).toString(), "set-cookie": [cookieHeader, "ss_oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"], "cache-control": "no-store" } });
+  return new Response(null, { status: 302, headers: { location: new URL(back, siteOrigin(request, env)).toString(), "set-cookie": [cookieHeader, "shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=2592000", "ss_oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"], "cache-control": "no-store" } });
 }
 async function authSession(request, env) {
   const session = await getSession(request, env);
@@ -72,13 +72,25 @@ async function authSession(request, env) {
   const plan = await env.DB.prepare("SELECT tier_id, period, status, credits_total, credits_used, pack_credits, current_period_end FROM plans WHERE user_id = ?").bind(session.userId).first();
   return json({ user: { email: session.email }, plan: plan || { tier_id: "free", period: "none", status: "active", credits_total: 0, credits_used: 0, pack_credits: 0, current_period_end: null } });
 }
+async function authMe(request, env) {
+  // The header's account area asks this on every load: the signed-in profile,
+  // the plan tier, and whether that plan is a running month/year subscription.
+  // 401 without a session — the client only asks while a readable
+  // shipsite_session_hint cookie says a session is stored.
+  const session = await getSession(request, env);
+  if (!session) return json({ error: "unauthorized" }, 401);
+  const plan = await env.DB.prepare("SELECT tier_id, period, status, current_period_end FROM plans WHERE user_id = ?").bind(session.userId).first();
+  const active = Boolean(plan && plan.status === "active");
+  const subscription = Boolean(active && (plan.period === "month" || plan.period === "year") && plan.current_period_end && plan.current_period_end > now());
+  return json({ signedIn: true, user: { email: session.email, name: null, picture: null }, plan: active ? String(plan.tier_id || "free") : "free", subscription });
+}
 async function authLogout(request, env) {
   const token = cookiesOf(request)[SESSION_COOKIE];
   if (token) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await sha(token)).run();
-  return json({ ok: true }, 200, { "set-cookie": `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
+  return json({ ok: true }, 200, { "set-cookie": [`${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`, `shipsite_session_hint=; Path=/; Secure; SameSite=Lax; Max-Age=0`] });
 }
 
-// ---- designs: the buyer's saved history (cloud results in R2, 7 days; metadata in D1, owner only) ----
+// ---- designs: the buyer's saved history (the visitor's own device-drawn PNGs in R2, 7 days; metadata in D1, owner only) ----
 async function listDesigns(request, env) {
   const session = await requireUser(request, env);
   const { results } = await env.DB.prepare("SELECT id, prompt, style, placement, tier, image_url, created_at FROM designs WHERE user_id = ? AND (expires_at IS NULL OR expires_at > ?) ORDER BY created_at DESC LIMIT 100").bind(session.userId, now()).all();
@@ -96,13 +108,9 @@ async function saveDesign(request, env) {
   if (owned) return json({ design: owned });
   let r2Key = "";
   let url = imageUrl;
-  // A cloud result arrives as its design id (PUT to R2 happened in /api/generate/cloud) or as a same-origin data URL.
-  const match = imageUrl.match(/^\/api\/designs\/(dsg_[a-f0-9]{16})$/);
-  if (match) {
-    const mine = await env.DB.prepare("SELECT r2_key FROM designs WHERE id = ? AND user_id = ?").bind(match[1], session.userId).first();
-    if (!mine) fail(404, "design_not_found");
-    r2Key = mine.r2_key;
-  } else if (/^data:image\/png;base64,/.test(imageUrl) && env.IMAGES) {
+  // A design arrives as a same-origin PNG data URL: the Worker keeps the bytes
+  // in R2 for 7 days and stores the row in D1 (owner-accounts.md).
+  if (/^data:image\/png;base64,/.test(imageUrl) && env.IMAGES) {
     const id = "dsg_" + hex(8);
     r2Key = `designs/${session.userId}/${id}.png`;
     await env.IMAGES.put(r2Key, Uint8Array.from(atob(imageUrl.slice(22)), (c) => c.charCodeAt(0)).buffer, { httpMetadata: { contentType: "image/png" } });
@@ -112,8 +120,8 @@ async function saveDesign(request, env) {
   const createdAt = now();
   const expiresAt = new Date(Date.now() + 7 * 86400000).toISOString();
   await env.DB.prepare("INSERT INTO designs (id, user_id, prompt, style, placement, tier, r2_key, image_url, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    .bind(id, session.userId, prompt, style, placement, String(body.tier || "cloud").slice(0, 20), r2Key, url, createdAt, r2Key ? expiresAt : null).run();
-  return json({ design: { id, prompt, style, placement, tier: String(body.tier || "cloud"), image_url: url, created_at: createdAt } }, 201, { link: '</api/generate/cloud>; rel="continues"' });
+    .bind(id, session.userId, prompt, style, placement, String(body.tier || "free").slice(0, 20), r2Key, url, createdAt, r2Key ? expiresAt : null).run();
+  return json({ design: { id, prompt, style, placement, tier: String(body.tier || "free"), image_url: url, created_at: createdAt } }, 201);
 }
 async function designFile(request, env, id) {
   const session = await requireUser(request, env);
@@ -187,14 +195,15 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/auth/config") return await authConfig(env);
     if (path === "/api/auth/google/start") return await authStart(request, env);
     if (path === "/api/auth/google/callback") return await authCallback(request, env);
+    if (path === "/api/auth/me") return await authMe(request, env);
     if (path === "/api/auth/session") return method === "DELETE" ? await authLogout(request, env) : await authSession(request, env);
     if (path === "/api/auth/logout") return method === "POST" ? await authLogout(request, env) : json({ error: "method_not_allowed" }, 405);
     if (path === "/api/designs") return method === "POST" ? await saveDesign(request, env) : method === "GET" ? await listDesigns(request, env) : json({ error: "method_not_allowed" }, 405);
     const file = path.match(/^\/api\/designs\/(dsg_[a-f0-9]{16})$/);
     if (file) return method === "GET" ? await designFile(request, env, file[1]) : json({ error: "method_not_allowed" }, 405);
-    if (path === "/api/generate/cloud") return method === "POST" ? await cloudGenerate(request, env) : json({ error: "method_not_allowed" }, 405);
+    if (path === "/api/pay/plan") return await payPlan(request, env);
     if (path === "/api/pay/status") return await payStatus(env);
-    if (path === "/api/pay/checkout") return method === "POST" ? await payCheckout(request, env, ctx) : json({ error: "method_not_allowed" }, 405);
+    if (path === "/api/pay/checkout") return method === "GET" || method === "POST" ? await payCheckout(request, env, ctx) : json({ error: "method_not_allowed" }, 405);
     if (path === "/api/pay/portal") return method === "POST" ? await payPortal(request, env) : json({ error: "method_not_allowed" }, 405);
     if (path === "/api/pay/refresh") return method === "POST" ? await payRefresh(request, env) : json({ error: "method_not_allowed" }, 405);
     if (path === "/api/pay/webhook") return method === "POST" ? await payWebhook(request, env, ctx) : json({ error: "method_not_allowed" }, 405);

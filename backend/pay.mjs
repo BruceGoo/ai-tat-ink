@@ -1,14 +1,29 @@
-// AI 纹身生成 参考 Tat Ink: Stripe payments (backend-contract.md, Monetization Contract). Paid tiers only:
-// pro and studio per month or year, and the 40 / 160 generation packs. The free tier is never sold.
+// AI 纹身生成 参考 Tat Ink: Stripe payments (the plan's Monetization Contract).
+// Paid tiers only: pro and expert per month or year, and the 7-day pass — the
+// amounts, periods and entitlement numbers the pricing page shows. Generation
+// happens on the visitor's own device, so a tier buys quantity, export
+// resolution and a commercial licence, never cloud credits (backend-contract.md:
+// no generation API routes). The free tier is never sold.
 import { json, fail, readJson, requireUser, getSession, hex, now } from "./util.mjs";
 
 export const TIERS = {
-  pro_month: { tier: "pro", period: "month", amount: 9.99, credits: 300, intro: 7.99, name: "专业版" },
-  pro_year: { tier: "pro", period: "year", amount: 99.9, credits: 300, name: "专业版 年付" },
-  studio_month: { tier: "studio", period: "month", amount: 19.99, credits: 800, name: "工作室版" },
-  studio_year: { tier: "studio", period: "year", amount: 199.9, credits: 800, name: "工作室版 年付" },
-  pack_40: { tier: "pack", period: "once", amount: 4.99, credits: 40, name: "40 次出图包" },
-  pack_160: { tier: "pack", period: "once", amount: 19.99, credits: 160, name: "160 次出图包" },
+  pro: { tier: "pro", period: "month", amount: 9.9, intro: 4.9, name: "进阶版", batch: 12, exportPx: 2048 },
+  pro_yearly: { tier: "pro", period: "year", amount: 99, name: "进阶版（年付）", batch: 12, exportPx: 2048 },
+  expert: { tier: "expert", period: "month", amount: 19.9, name: "专业版", batch: 36, exportPx: 2048, commercial: true },
+  expert_yearly: { tier: "expert", period: "year", amount: 199, name: "专业版（年付）", batch: 36, exportPx: 2048, commercial: true },
+  pass7: { tier: "pass7", period: "once", amount: 6.9, name: "7 日畅用卡", batch: 12, exportPx: 2048, days: 7, passSketches: 60 },
+};
+
+// The numbers a tier unlocks on the visitor's own device, beside the free tier's.
+const TIER_LIMITS = {
+  free: { batch: 4, exportPx: 512, commercial: false },
+  pro: { batch: 12, exportPx: 2048, commercial: false },
+  expert: { batch: 36, exportPx: 2048, commercial: true },
+  pass7: { batch: 12, exportPx: 2048, commercial: false, passSketches: 60 },
+};
+const tierLimits = (t) => {
+  const l = TIER_LIMITS[t.tier] ?? TIER_LIMITS.free;
+  return { batch: l.batch, exportPx: l.exportPx, commercial: Boolean(l.commercial), ...(t.days ? { days: t.days } : {}) };
 };
 
 const keyOf = (env) => env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : (env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY);
@@ -25,7 +40,41 @@ export async function payStatus(env) {
   const key = keyOf(env);
   const bound = Boolean(key);
   const priceIds = (env.STRIPE_PRICE_IDS ? env.STRIPE_PRICE_IDS.split(",") : []).filter(Boolean);
-  return json({ keysBound: bound, mode: !bound ? "setup" : liveKey(key) ? "live" : "test", ready: bound && env.PUBLIC_SALES_ALLOWED === "true", publicSalesAllowed: env.PUBLIC_SALES_ALLOWED === "true", provider: "stripe", project: env.SHIPSITE_PROJECT_ID || null, products: priceIds, tiers: Object.fromEntries(Object.entries(TIERS).map(([id, t]) => [id, { tier: t.tier, period: t.period, amount: t.amount }])) });
+  return json({ keysBound: bound, mode: !bound ? "setup" : liveKey(key) ? "live" : "test", ready: bound && env.PUBLIC_SALES_ALLOWED === "true", publicSalesAllowed: env.PUBLIC_SALES_ALLOWED === "true", provider: "stripe", project: env.SHIPSITE_PROJECT_ID || null, products: priceIds, tiers: Object.fromEntries(Object.entries(TIERS).map(([id, t]) => [id, { tier: t.tier, period: t.period, amount: t.amount, ...(t.intro ? { intro: t.intro } : {}), limits: tierLimits(t) }])) });
+}
+
+// GET /api/pay/plan — answers every caller, signed in or not, with the tier the
+// Worker stands behind (owner-accounts.md): paid, plan, that tier's entitlement
+// limits beside the free tier's, what the caller has used of the Worker's own
+// stores, and the offers for sale. Generation runs on the visitor's device, so
+// the Worker meters nothing it does not store.
+export async function payPlan(request, env) {
+  const session = await getSession(request, env);
+  let tier = "free";
+  let periodEnd = null;
+  if (session) {
+    const row = await env.DB.prepare("SELECT tier_id, status, current_period_end FROM plans WHERE user_id = ?").bind(session.userId).first();
+    if (row && row.status === "active" && (!row.current_period_end || new Date(row.current_period_end).getTime() > Date.now())) {
+      tier = row.tier_id;
+      periodEnd = row.current_period_end ?? null;
+    }
+  }
+  let savedDesigns = 0;
+  if (session) {
+    try {
+      const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM designs WHERE user_id = ?").bind(session.userId).first();
+      savedDesigns = row?.n ?? 0;
+    } catch { savedDesigns = 0; }
+  }
+  const selling = env.PUBLIC_SALES_ALLOWED === "true";
+  return json({
+    paid: tier !== "free",
+    plan: tier !== "free" ? tier : null,
+    periodEnd,
+    limits: TIER_LIMITS[tier] ?? TIER_LIMITS.free,
+    used: { savedDesigns },
+    offers: selling ? [{ plan: "pro", intro: TIERS.pro.intro, endsAt: null, active: true }] : [],
+  });
 }
 
 const priceFor = (env, id) => {
@@ -44,15 +93,24 @@ async function stripeCustomerId(env, session) {
 }
 
 export async function payCheckout(request, env, ctx) {
-  const session = await requireUser(request, env);
-  const key = keyOf(env);
-  if (!key) fail(503, "payment_not_connected");
-  const body = await readJson(request);
+  // The buy link carries the plan in its address (GET ?plan=…); JSON POST works too.
+  const search = request.method === "GET" ? new URL(request.url).searchParams : null;
+  const body = search ? Object.fromEntries(search) : ((await readJson(request).catch(() => ({}))) || {});
   const id = String(body.plan || body.tier_id || "").replace(/[^a-z0-9_]/gi, "");
   const tier = TIERS[id];
   if (!tier) fail(400, "unknown_plan");
   if (env.PUBLIC_SALES_ALLOWED !== "true") fail(403, "sales_paused");
   const origin = env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
+  // A signed-out visitor first signs in, then comes straight back to this same
+  // checkout (done-criteria: the same plan continues after sign-in). The origin
+  // is only the redirect base; the site's domain binding is the deploy's, not
+  // this file's, and wrangler.toml stays as the deploy agent keeps it.
+  const session = await getSession(request, env);
+  if (!session) {
+    return Response.redirect(`${origin}/api/auth/google/start?returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${id}`)}`, 302);
+  }
+  const key = keyOf(env);
+  if (!key) fail(503, "payment_not_connected");
   const orderId = "ord_" + hex(8);
   const orderKey = hex(16);
   const line = priceFor(env, id);
@@ -138,19 +196,19 @@ async function applyGrant(env, order, data, mode, amountUsd) {
   const tier = TIERS[order.tier_id];
   if (!tier) return;
   if (data.customer) await env.DB.prepare("UPDATE plans SET subscription_id = COALESCE(subscription_id, ?) WHERE user_id = ?").bind(data.subscription || data.customer, order.user_id).run();
-  if (tier.period === "once") {
-    await env.DB.prepare("INSERT INTO plans (user_id, tier_id, period, status, provider, pack_credits, credits_total, updated_at) VALUES (?, 'free', 'none', 'active', 'stripe', ?, 0, ?) ON CONFLICT(user_id) DO UPDATE SET pack_credits = COALESCE(pack_credits, 0) + excluded.pack_credits, updated_at = excluded.updated_at")
-      .bind(order.user_id, tier.credits, now()).run();
+  if (tier.days) {
+    // The 7-day pass is a one-time payment that simply expires; nothing renews.
+    const end = new Date(Date.now() + tier.days * 86400000).toISOString();
+    await env.DB.prepare("INSERT INTO plans (user_id, tier_id, period, status, provider, credits_total, current_period_end, updated_at) VALUES (?, ?, 'pass', 'active', 'stripe', ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET tier_id = excluded.tier_id, period = 'pass', status = 'active', provider = 'stripe', credits_total = excluded.credits_total, current_period_end = excluded.current_period_end, updated_at = excluded.updated_at")
+      .bind(order.user_id, tier.tier, tier.passSketches || 60, end, now()).run();
   } else {
-    await env.DB.prepare("INSERT INTO plans (user_id, tier_id, period, status, provider, subscription_id, credits_total, credits_used, credits_reset_at, current_period_end, updated_at) VALUES (?, ?, ?, 'active', 'stripe', ?, ?, 0, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET tier_id = excluded.tier_id, period = excluded.period, status = 'active', provider = 'stripe', subscription_id = excluded.subscription_id, credits_total = excluded.credits_total, credits_used = 0, credits_reset_at = excluded.credits_at ?? excluded.credits_reset_at, current_period_end = excluded.current_period_end, updated_at = excluded.updated_at")
-      .bind(order.user_id, tier.tier, tier.period, data.subscription || null, tier.credits, now(), data.expires_at ? new Date(data.expires_at * 1000).toISOString() : null, now()).run();
+    await env.DB.prepare("INSERT INTO plans (user_id, tier_id, period, status, provider, subscription_id, current_period_end, updated_at) VALUES (?, ?, ?, 'active', 'stripe', ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET tier_id = excluded.tier_id, period = excluded.period, status = 'active', provider = 'stripe', subscription_id = excluded.subscription_id, current_period_end = excluded.current_period_end, updated_at = excluded.updated_at")
+      .bind(order.user_id, tier.tier, tier.period, data.subscription || null, data.expires_at ? new Date(data.expires_at * 1000).toISOString() : null, now()).run();
   }
   await env.DB.prepare("UPDATE orders SET status = 'paid', provider_order_id = COALESCE(?, provider_order_id) WHERE id = ?").bind(data.id, order.id).run();
-  if (ctxOf(data)) { /* no-op */ }
   const digest = await shaShort(order.id);
   await report(env, "purchase", { provider: "stripe", order: digest, tier: order.tier_id, amount_usd: amountUsd, mode });
 }
-function ctxOf() { return false; }
 
 export async function payWebhook(request, env, ctx) {
   const key = keyOf(env);
@@ -173,10 +231,10 @@ export async function payWebhook(request, env, ctx) {
   if (!order) return json({ received: true, ignored: "unrelated" });
   if (type === "checkout.session.completed") {
     if (order.status === "pending" && (object.payment_status === "paid" || object.payment_status === "no_payment_required")) {
-      if (await grantOrder(env, orderId, liveKey(key) ? "live" : "test")) {
-        await env.DB.prepare("INSERT OR IGNORE INTO webhook_events (provider, order_id, event_kind, tier_id, amount_usd, payload, created_at) VALUES ('stripe', ?, 'purchase', ?, ?, ?, ?)").bind(orderId, order.tier_id, (object.amount_total || 0) / 100, payload.slice(0, 20000), now()).run();
-        await applyGrant(env, order, object, liveKey(key) ? "live" : "test", (object.amount_total || 0) / 100);
-      }
+      const amount = (object.amount_total || 0) / 100;
+      // The webhook_events row is the idempotency gate: one grant per (order, event kind).
+      const gate = await env.DB.prepare("INSERT OR IGNORE INTO webhook_events (provider, order_id, event_kind, tier_id, amount_usd, payload, created_at) VALUES ('stripe', ?, 'purchase', ?, ?, ?, ?)").bind(orderId, order.tier_id, amount, payload.slice(0, 20000), now()).run();
+      if (gate.meta.changes) await applyGrant(env, order, object, liveKey(key) ? "live" : "test", amount);
     }
     return json({ received: true });
   }
