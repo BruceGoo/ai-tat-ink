@@ -155,6 +155,12 @@ html[lang^="zh"] :where(*) { --ss-measure: 50em; }
 /* 收在一屏里：配方表给 .ss-sketch 定了 aspect-ratio:1，卡片随行宽变方，所以收行宽而不是收图高（A27） */
 .ss-cover-sample .ss-sketch-row{max-inline-size:540px;margin-inline:auto}
 
+/* /styles/ 风格卡片顶部的代码示意图（style swatch）：同一个母题按每种风格的画法
+   各画一遍，纯 SVG 装饰图（aria-hidden），墨色跟卡片文字，色块用站点主色。 */
+.ss-swatch { margin: 0 0 var(--flow-space, 12px); }
+.ss-swatch svg { display: block; inline-size: min(150px, 100%); height: auto; color: var(--text); }
+.ss-swatch .sw-color { fill: var(--accent); }
+
 /* A copy section's own picture: sits with the text in the reading column, never wider than it. */
 .ss-body > .ss-flow > .ss-figure { margin: var(--space-m, 24px) 0 0; padding: 0; border: 0; max-inline-size: var(--ss-measure); }
 .ss-body > .ss-flow > .ss-figure > picture { display: block; }
