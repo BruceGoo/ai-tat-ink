@@ -53,7 +53,7 @@ function CopyTable({ table }: { table: CopyTable }) {
 }
 
 /** One copy section in its own order: prose, a table, step list or item cards. */
-export function CopySectionView({ section, level = 2 }: { section: CopySection; level?: 2 | 3 }) {
+export function CopySectionView({ section, level = 2, swatches }: { section: CopySection; level?: 2 | 3; swatches?: Record<string, ReactNode> }) {
   const title = section.title ?? section.lead;
   return (
     <Section id={section.id} title={title} level={level}>
@@ -76,6 +76,7 @@ export function CopySectionView({ section, level = 2 }: { section: CopySection; 
         <Cards>
           {section.items.map((item, i) => (
             <article className="ss-card" key={item.id ?? i}>
+              {swatches && item.title && swatches[item.title] ? <div className="ss-swatch">{swatches[item.title]}</div> : null}
               {item.title ? <h3>{inline(item.title)}</h3> : null}
               <Copy text={item.body ?? item.text} />
             </article>
