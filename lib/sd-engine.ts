@@ -77,7 +77,10 @@ export async function deviceSupport(): Promise<"webgpu" | "none"> {
   if (typeof navigator === "undefined" || !("gpu" in navigator) || !navigator.gpu) return "none";
   try {
     const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
-    return adapter ? "webgpu" : "none";
+    // A software adapter (SwiftShader, a VM without a real GPU) answers the request
+    // but cannot run the model: treat it as no adapter, like the memory records.
+    const software = adapter && (adapter as { isFallbackAdapter?: boolean }).isFallbackAdapter;
+    return adapter && !software ? "webgpu" : "none";
   } catch {
     return "none";
   }

@@ -96,18 +96,49 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
   const [sketches, setSketches] = useState<Sketch[]>([]);
   const [view, setView] = useState<"sketch" | "stencil">("sketch");
   const [engineKind, setEngineKind] = useState<EngineKind | null>(null);
+  const [openingPreview, setOpeningPreview] = useState(false);
+  const [openingOnWebgpu, setOpeningOnWebgpu] = useState(false);
   const engine = useRef<SdEngine | null>(null);
   const abort = useRef<AbortController | null>(null);
   const running = useRef(false);
   const kept = useRef(0);
   const outputRef = useRef<HTMLDivElement>(null);
 
-  // A returning visitor's own idea comes back; a first visit opens on the worked example.
+  // A returning visitor's own idea comes back; a first visit opens on the worked
+  // example. Either way the opening idea is already filled in, so its four sheets
+  // are drawn at once — the tool's own simplified line-art mode, labeled as such —
+  // so the first screen shows a real result instead of an empty frame. On a device
+  // that can run the model, the button still generates the finer model output.
   useEffect(() => {
+    let keptIdea = "";
     try {
-      const keptIdea = localStorage.getItem("tattoo-idea");
-      if (keptIdea) setIdea(keptIdea);
+      keptIdea = localStorage.getItem("tattoo-idea") ?? "";
     } catch { /* private mode: nothing kept */ }
+    const opening = (keptIdea || t("sampleIdea")).trim();
+    if (keptIdea) setIdea(keptIdea);
+    if (!opening) return;
+    let dead = false;
+    void (async () => {
+      let onWebgpu = false;
+      try {
+        onWebgpu = (await deviceSupport()) === "webgpu";
+      } catch { onWebgpu = false; }
+      const out: Sketch[] = [];
+      for (let n = 1; n <= COUNT; n++) {
+        if (dead || running.current) return;
+        const url = renderFallbackSketch({ idea: opening, style, placement, variant: n, label: t("fallbackSheetLabel").replace("{n}", String(n)) });
+        const stencil = await toStencil(url).catch(() => url);
+        out.push({ id: n, url, stencil, prompt: "" });
+      }
+      if (dead || running.current) return;
+      setEngineKind("sketch_fallback");
+      setSketches(out);
+      setOpeningPreview(true);
+      setOpeningOnWebgpu(onWebgpu);
+      setStage("done");
+    })();
+    return () => { dead = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     try {
@@ -166,6 +197,7 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
     abort.current = new AbortController();
     const signal = abort.current.signal;
     setSketches([]);
+    setOpeningPreview(false);
     setCurrent(1);
     setStage("downloading");
     setProgress({ stage: "weights", label: t("checkingDevice"), percent: null });
@@ -310,7 +342,7 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
               <button type="button" className={`ss-chip${view === "stencil" ? " is-on" : ""}`} aria-pressed={view === "stencil"} onClick={() => setView("stencil")}>{t("viewStencil")}</button>
             </span>
           </div>
-          {engineKind === "sketch_fallback" ? <p className="ss-hint ss-fallback-note" data-engine-note="sketch_fallback">{t("fallbackNotice")}</p> : null}
+          {engineKind === "sketch_fallback" ? <p className="ss-hint ss-fallback-note" data-engine-note="sketch_fallback">{openingPreview && openingOnWebgpu ? t("previewNotice") : t("fallbackNotice")}</p> : null}
           {kept.current > 0 && kept.current < COUNT ? <p className="ss-hint">{t("partialHint")}</p> : null}
           <div className="ss-sketch-row">
             {sketches.map((s) => (
@@ -347,7 +379,7 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
       className="ss-tool-root"
       data-tool-root
       data-capability="four-sketches"
-      data-operation="tool-spec"
+      data-operation="four-sketches"
       data-mode="pattern"
       data-surface={variant}
       data-engine={engineKind ?? undefined}
