@@ -59,6 +59,7 @@ const primary = {
   needIdeaError: "先写下你的纹身想法",
   // Simplified line-art fallback (no WebGPU adapter): honest, labeled as such.
   fallbackNotice: "这台设备没有本机出图需要的网页显卡（WebGPU），已切换到简化线稿模式：下面 4 张是按你的想法绘制的简化示意线稿（非模型出图），可以直接下载带给纹身师讨论。",
+  previewNotice: "打开时先按你的想法画好了 4 张简化示意线稿（非模型出图）。这台设备可以本机出图：按「生成草图」，会用开源模型在你的设备上生成更精细的 4 张草图（首次使用需先下载约 2.1 GB 模型）。",
   fallbackStage: "简化线稿模式：正在画第 {n} / 4 张…",
   fallbackSheetLabel: "简化示意 · {n}",
   fallbackEngine: "简化线稿模式",

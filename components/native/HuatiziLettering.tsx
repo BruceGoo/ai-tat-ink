@@ -184,7 +184,7 @@ export default function HuatiziLettering({ strings }: { strings: Strings }) {
       className="ss-tool-root"
       data-tool-root
       data-capability="huatizi-lettering"
-      data-operation="tool-spec"
+      data-operation="huatizi-lettering"
       data-engine="canvas"
       data-mode="lettering"
       data-state={rootState}
