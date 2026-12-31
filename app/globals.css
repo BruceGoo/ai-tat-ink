@@ -153,7 +153,7 @@ html[lang^="zh"] :where(*) { --ss-measure: 50em; }
 .ss-cover-sample h3{margin:0}
 .ss-cover-sample .ss-sketch figcaption{color:var(--muted)}
 /* 收在一屏里：配方表给 .ss-sketch 定了 aspect-ratio:1，卡片随行宽变方，所以收行宽而不是收图高（A27） */
-.ss-cover-sample .ss-sketch-row{max-inline-size:540px;margin-inline:auto}
+.ss-cover-sample .ss-sketch-row{max-inline-size:420px;margin-inline:auto}
 
 /* /styles/ 风格卡片顶部的代码示意图（style swatch）：同一个母题按每种风格的画法
    各画一遍，纯 SVG 装饰图（aria-hidden），墨色跟卡片文字，色块用站点主色。 */
