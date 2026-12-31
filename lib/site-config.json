@@ -130,6 +130,33 @@
       "lastModified": "2026-12-30"
     },
     {
+      "path": "/ai/",
+      "contentKey": "ai",
+      "title": "AI 纹身生成要花钱吗？免费能做到哪一步｜AI 纹身生成 参考 Tat Ink",
+      "description": "AI 纹身生成要花钱吗：本站免注册免费出草图与线稿；免费能做到哪一步、什么情况才值得付费、按次与包月怎么选、市面工具的价格套路，一篇算清。",
+      "index": true,
+      "canonical": "/ai/",
+      "navLabel": "要花钱吗",
+      "role": "directory",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/ai/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "联系我们｜AI 纹身生成 参考 Tat Ink",
@@ -291,6 +318,10 @@
         {
           "label": "纹身风格",
           "href": "/styles/"
+        },
+        {
+          "label": "要花钱吗",
+          "href": "/ai/"
         }
       ]
     }
@@ -984,13 +1015,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1166,6 +1190,10 @@
         {
           "label": "纹身风格",
           "href": "/styles/"
+        },
+        {
+          "label": "要花钱吗",
+          "href": "/ai/"
         }
       ]
     },
@@ -1201,7 +1229,15 @@
     }
   ],
   "footerNote": "本站独立运营，与 Tat.Ink、BlackInk AI、TattoosAI 无关联。生成的图案仅供设计参考，AI 生成内容的权利规则以服务条款为准。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-GWL32FB87L"
-  }
+  },
+  "googleSiteVerification": "qAyOP2282jjVBbruFy98ZZKZ1Ue2ETL3dr7SElAmYkA"
 }
