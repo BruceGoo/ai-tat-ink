@@ -357,8 +357,12 @@ export default function TattooSketch({ strings, variant = "home" }: { strings: S
                   decoding="async"
                 />
                 <figcaption className="ss-sketch-actions">
-                  <button type="button" className="ss-secondary" data-shipsite-export="sketch" onClick={() => download(s.url, `tattoo-sketch-${s.id}.png`)}>{t("download")}</button>
-                  <button type="button" className="ss-secondary" data-shipsite-export="stencil" onClick={() => download(s.stencil, `tattoo-stencil-${s.id}.png`)}>{t("downloadStencil")}</button>
+                  <button
+                    type="button"
+                    className="ss-secondary"
+                    data-shipsite-export={view === "stencil" ? "stencil" : "sketch"}
+                    onClick={() => view === "stencil" ? download(s.stencil, `tattoo-stencil-${s.id}.png`) : download(s.url, `tattoo-sketch-${s.id}.png`)}
+                  >{t("download")}</button>
                 </figcaption>
               </figure>
             ))}
