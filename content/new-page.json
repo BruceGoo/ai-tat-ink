@@ -5,7 +5,7 @@
   "heroText": "输入名字、日期或一句短语，选一种花体字字体，浏览器里即时预览，满意就导出透明背景的字图带给纹身师。",
   "ctas": [
     {
-      "label": "回到生成器换个短语再试",
+      "label": "换个花体字短语，再预览一次",
       "href": "#huatizi-lettering",
       "primary": true
     }
