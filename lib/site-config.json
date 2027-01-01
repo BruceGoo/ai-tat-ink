@@ -73,6 +73,33 @@
       "lastModified": "2026-12-30"
     },
     {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "title": "花体字纹身生成器：名字、日期、短句先看效果，导出透明字图｜AI 纹身生成",
+      "description": "花体字纹身生成器：输入名字、日期或一句短语，选花体字字体，调字号与间距，浏览器本地预览并导出透明背景字图，免注册、中文界面，可直接带给纹身师。",
+      "index": true,
+      "canonical": "/new-page/",
+      "navLabel": "花体字纹身",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/new-page/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "价格与会员方案｜AI 纹身生成 参考 Tat Ink",
@@ -322,6 +349,10 @@
         {
           "label": "要花钱吗",
           "href": "/ai/"
+        },
+        {
+          "label": "花体字纹身",
+          "href": "/new-page/"
         }
       ]
     }
