@@ -10,8 +10,13 @@ import { PageRenderer } from "../../components/PageRenderer";
 
 export const dynamic = "force-static";
 
-const route = siteConfig.routes.find((r) => r.path === "/huatizi-wenshen/");
-if (!route) throw new Error("missing_route:/huatizi-wenshen/");
+function requireHuatiziRoute() {
+  const found = siteConfig.routes.find((r) => r.path === "/huatizi-wenshen/");
+  if (!found) throw new Error("missing_route:/huatizi-wenshen/");
+  return found;
+}
+
+const route = requireHuatiziRoute();
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await loadPageContent(route.contentKey, route);
